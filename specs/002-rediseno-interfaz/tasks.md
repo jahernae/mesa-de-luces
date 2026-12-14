@@ -10,9 +10,9 @@
 
 ## Phase 1: Setup
 
-- [ ] T001 Instalar `@fontsource-variable/inter` y añadirlo a las fuentes sin retirar aún las antiguas — package.json, src/styles/fonts.css
-- [ ] T002 [P] Preferencias de interfaz `UiPrefs` (clave `mesa-luces-ui`, valores por defecto, lectura de `mesa-luces-tema`) según data-model.md § Preferencias — src/ui/prefs.ts
-- [ ] T003 [P] Tests de preferencias: por defecto, valores inválidos, migración del tema antiguo — tests/unit/prefs.test.ts
+- [x] T001 Instalar `@fontsource-variable/inter` y añadirlo a las fuentes sin retirar aún las antiguas — package.json, src/styles/fonts.css
+- [x] T002 [P] Preferencias de interfaz `UiPrefs` (clave `mesa-luces-ui`, valores por defecto, lectura de `mesa-luces-tema`) según data-model.md § Preferencias — src/ui/prefs.ts
+- [x] T003 [P] Tests de preferencias: por defecto, valores inválidos, migración del tema antiguo — tests/unit/prefs.test.ts
 
 ---
 
