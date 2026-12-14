@@ -23,12 +23,14 @@ export interface CommandDeps {
   dialogs: Dialogs
   view: HTMLElement
   fixtures: FixtureLayer | null
+  /** Función de instalación de la PWA, si el navegador la ofrece. */
+  install: () => (() => void) | null
   /** Abre el selector de archivos y devuelve el texto elegido (o `null` si se cancela). */
   pickFile: () => Promise<string | null>
 }
 
 /** Definición de los menús: cada elemento ejecuta una acción sobre el modelo o la interfaz. */
-export function buildMenus({ store, ui, vp, dialogs, view, fixtures, pickFile }: CommandDeps): MenuDef[] {
+export function buildMenus({ store, ui, vp, dialogs, view, fixtures, pickFile, install }: CommandDeps): MenuDef[] {
   let theme: ThemeMode = loadTheme()
   const setTheme = (m: ThemeMode) => () => {
     theme = m
@@ -151,6 +153,20 @@ export function buildMenus({ store, ui, vp, dialogs, view, fixtures, pickFile }:
         { label: 'Tema del sistema', checked: () => theme === 'system', run: setTheme('system') },
       ],
     },
-    { title: 'Ayuda', items: [{ label: 'Cómo se usa', run: () => dialogs.openHelp() }] },
+    {
+      title: 'Ayuda',
+      items: [
+        { label: 'Cómo se usa', run: () => dialogs.openHelp() },
+        { label: 'Descargar versión de un solo archivo', run: () => window.open('./mesa-de-luces.html', '_blank') },
+        {
+          label: 'Instalar como aplicación',
+          run: () => {
+            const go = install()
+            if (go) go()
+            else toast('Tu navegador no ofrece instalar ahora; usa su menú «Instalar» si existe')
+          },
+        },
+      ],
+    },
   ]
 }

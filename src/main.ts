@@ -14,6 +14,7 @@ import { mountDialogs } from './ui/dialogs'
 import { mountKeyboard } from './ui/keyboard'
 import { buildLayout } from './ui/layout'
 import { mountMenu } from './ui/menu'
+import { mountPwa } from './ui/pwa'
 import { mountPanel } from './ui/panel'
 import { mountActorsPanel } from './ui/panel-actors'
 import { mountCatalogPanel } from './ui/panel-catalog'
@@ -57,6 +58,7 @@ if (app) {
   const dialogs = mountDialogs(store)
 
   let vp: Viewport | null = null
+  let installFn: (() => void) | null = null
   let fixtureLayer: FixtureLayer | null = null
   if (hasWebGL()) {
     const viewport = new Viewport(layout.view)
@@ -100,6 +102,7 @@ if (app) {
     toast('Se han recuperado tus datos de la versión anterior')
   }
 
-  const menu = mountMenu(layout.menu, buildMenus({ store, ui, vp, dialogs, view: layout.view, fixtures: fixtureLayer, pickFile }))
+  mountPwa((fn) => (installFn = fn))
+  const menu = mountMenu(layout.menu, buildMenus({ store, ui, vp, dialogs, view: layout.view, fixtures: fixtureLayer, pickFile, install: () => installFn }))
   mountKeyboard(ui, [dialogs.close, menu.close])
 }

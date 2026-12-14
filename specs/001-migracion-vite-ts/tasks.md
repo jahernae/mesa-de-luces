@@ -98,17 +98,17 @@ Formato: `- [ ] Txxx [P] [USn] descripción — ruta`. `[P]` = paralelizable.
 
 **Prueba independiente**: quickstart.md escenario 5.
 
-- [ ] T052 [US4] Configurar vite-plugin-pwa (manifest en español, iconos, precache completo, autoUpdate) — vite.config.ts, public/manifest
-- [ ] T053 [US4] Aviso discreto "Nueva versión disponible" y botón Instalar — src/ui/pwa.ts
-- [ ] T054 [US4] Verificar que no hay peticiones de red en ejecución (FR-011) — vite.config.ts, index.html
+- [x] T052 [US4] Configurar vite-plugin-pwa (manifest en español, iconos, precache completo, autoUpdate) — vite.config.ts, public/manifest
+- [x] T053 [US4] Aviso discreto "Nueva versión disponible" y botón Instalar — src/ui/pwa.ts
+- [x] T054 [US4] Verificar que no hay peticiones de red en ejecución (FR-011) — vite.config.ts, index.html
 - [ ] T055 [US4] Activar GitHub Pages (origen: Actions) y verificar despliegue — .github/workflows/deploy.yml
 
 ## Fase 9: US5 — Único archivo (P3)
 
 **Prueba independiente**: quickstart.md escenario 6.
 
-- [ ] T056 [US5] Modo de build `single` con vite-plugin-singlefile, sin service worker, fuentes inline — vite.config.ts
-- [ ] T057 [US5] Publicar `mesa-de-luces.html` como artefacto del workflow y enlazarlo desde la app — .github/workflows/deploy.yml, src/ui/menu.ts
+- [x] T056 [US5] Modo de build `single` con vite-plugin-singlefile, sin service worker, fuentes inline — vite.config.ts
+- [x] T057 [US5] Publicar `mesa-de-luces.html` como artefacto del workflow y enlazarlo desde la app — .github/workflows/deploy.yml, src/ui/menu.ts
 
 ## Fase 10: Pulido
 

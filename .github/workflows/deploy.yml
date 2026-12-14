@@ -30,6 +30,8 @@ jobs:
       - run: npm run build
         env:
           VITE_BASE: /mesa-de-luces/
+      - name: Versión de un solo archivo
+        run: npx vite build --mode single && cp dist-single/index.html dist/mesa-de-luces.html
       - uses: actions/upload-pages-artifact@v3
         if: github.ref == 'refs/heads/main'
         with:
