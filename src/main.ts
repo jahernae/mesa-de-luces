@@ -3,6 +3,7 @@ import './styles/tokens.css'
 import './styles/base.css'
 import { createSeedMontaje } from './model/seed'
 import { createStore } from './model/store'
+import { ActorLayer } from './render3d/actors'
 import { FixtureLayer } from './render3d/fixtures'
 import { Interaction } from './render3d/interaction'
 import { hasWebGL, Viewport } from './render3d/scene'
@@ -15,6 +16,7 @@ if (app) {
     const vp = new Viewport(app)
     vp.setStage(store.getState().stage)
     new FixtureLayer(vp, store, () => ({ ids: new Set(), primary: null }))
+    new ActorLayer(vp, store, () => null)
     new Interaction(vp)
     vp.start()
   } else {
