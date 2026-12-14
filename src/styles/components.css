@@ -78,8 +78,8 @@ input[type='range']:focus-visible::-webkit-slider-thumb {
 /* Geles: marcos cuadrados como los de un portagelatinas */
 .sw button {
   border-radius: var(--r-1) !important;
-  width: 22px;
-  height: 22px;
+  width: 24px;
+  height: 24px;
   border: 1px solid #000;
   box-shadow: var(--bevel);
   padding: 0;
@@ -91,8 +91,8 @@ input[type='range']:focus-visible::-webkit-slider-thumb {
 .sw input[type='color'] {
   border-radius: var(--r-1);
   border: 1px solid var(--c-line-strong);
-  width: 22px;
-  height: 22px;
+  width: 24px;
+  height: 24px;
   padding: 0;
   background: none;
 }
@@ -167,4 +167,10 @@ h2::after {
 }
 .vc-house input[type='range'] {
   width: 110px;
+}
+
+/* Objetivo táctil mínimo de 24 px */
+button {
+  min-height: 24px;
+  min-width: 24px;
 }

@@ -9,7 +9,7 @@ import type { UiState } from './ui-state'
 
 const slider = (k: string, label: string, min: number, max: number, step: number, value: number, unit = ''): string =>
   `<label class="sl"><span>${label}</span><output>${value}${unit}</output>` +
-  `<input type="range" data-k="${k}" min="${min}" max="${max}" step="${step}" value="${value}"></label>`
+  `<input type="range" aria-label="${label}" data-k="${k}" min="${min}" max="${max}" step="${step}" value="${value}"></label>`
 
 const UNITS: Record<string, string> = { i: '%', a: '°' }
 
