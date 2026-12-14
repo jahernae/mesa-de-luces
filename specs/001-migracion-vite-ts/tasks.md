@@ -69,11 +69,11 @@ Formato: `- [ ] Txxx [P] [USn] descripción — ruta`. `[P]` = paralelizable.
 **Objetivo**: guardado automático y migración desde `mesa-luces-v1`.
 **Prueba independiente**: quickstart.md escenario 2.
 
-- [ ] T038 [P] [US2] Fixtures de test: montajes legacy reales (por defecto, con escenas/personajes, sin `actors`, con campos extra, corrupto) — tests/fixtures/legacy-*.json
-- [ ] T039 [P] [US2] Tests de migración v1→v2 y de carga/guardado (incluye no borrar clave antigua, almacenamiento lleno, versión futura) — tests/unit/storage.test.ts
-- [ ] T040 [US2] Migración v1→v2 según data-model.md § Migración (`Fixture.extra` preserva campos desconocidos, actores por defecto si faltan, `Montaje.counters`) — src/storage/migrations.ts
-- [ ] T041 [US2] Persistencia: carga (clave `mesa-luces`, fallback `mesa-luces-v1`) → migrar → validar; guardado con debounce 300 ms; aviso si falla; nunca borrar `mesa-luces-v1` — src/storage/persistence.ts
-- [ ] T042 [US2] Integrar persistencia en el arranque y avisar de datos dañados sin perderlos — src/main.ts
+- [x] T038 [P] [US2] Fixtures de test: montajes legacy reales (por defecto, con escenas/personajes, sin `actors`, con campos extra, corrupto) — tests/fixtures/legacy-*.json
+- [x] T039 [P] [US2] Tests de migración v1→v2 y de carga/guardado (incluye no borrar clave antigua, almacenamiento lleno, versión futura) — tests/unit/storage.test.ts
+- [x] T040 [US2] Migración v1→v2 según data-model.md § Migración (`Fixture.extra` preserva campos desconocidos, actores por defecto si faltan, `Montaje.counters`) — src/storage/migrations.ts
+- [x] T041 [US2] Persistencia: carga (clave `mesa-luces`, fallback `mesa-luces-v1`) → migrar → validar; guardado con debounce 300 ms; aviso si falla; nunca borrar `mesa-luces-v1` — src/storage/persistence.ts
+- [x] T042 [US2] Integrar persistencia en el arranque y avisar de datos dañados sin perderlos — src/main.ts
 
 ## Fase 6: US3 — Exportar/importar JSON (P2)
 

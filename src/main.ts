@@ -4,6 +4,7 @@ import './styles/base.css'
 import './styles/layout.css'
 import { createSeedMontaje } from './model/seed'
 import { createStore } from './model/store'
+import { autosave, keepBrokenCopy, loadMontaje } from './storage/persistence'
 import { ActorLayer } from './render3d/actors'
 import { FixtureLayer } from './render3d/fixtures'
 import { Interaction } from './render3d/interaction'
@@ -20,13 +21,16 @@ import { mountFixturesPanel } from './ui/panel-fixtures'
 import { dropFixture } from './ui/place'
 import { mountSceneBar } from './ui/scene-bar'
 import { applyTheme, loadTheme } from './ui/theme'
+import { toast } from './ui/toast'
 import { UiState } from './ui/ui-state'
 import { mountViewControls } from './ui/view-controls'
 
 const app = document.querySelector<HTMLDivElement>('#app')
 if (app) {
   const layout = buildLayout(app)
-  const store = createStore(createSeedMontaje())
+  const loaded = loadMontaje()
+  if (!loaded.ok && loaded.reason === 'invalid') keepBrokenCopy()
+  const store = createStore(loaded.ok ? loaded.montaje : createSeedMontaje())
   const ui = new UiState()
   applyTheme(loadTheme())
 
@@ -73,6 +77,13 @@ if (app) {
   } else {
     layout.view.innerHTML =
       '<p class="label" style="padding:16px">Este navegador no puede mostrar la vista 3D (WebGL no disponible).</p>'
+  }
+
+  autosave(store, () => toast('No se pudo guardar: el navegador no deja escribir datos locales'))
+  if (!loaded.ok && loaded.reason === 'invalid') {
+    toast('No se pudieron leer los datos guardados (' + loaded.message + ') Se conserva una copia aparte.')
+  } else if (loaded.ok && loaded.source === 'legacy') {
+    toast('Se han recuperado tus datos de la versión anterior')
   }
 
   const menu = mountMenu(layout.menu, buildMenus({ store, ui, vp, dialogs, view: layout.view }))
