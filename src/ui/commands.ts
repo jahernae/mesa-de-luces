@@ -84,8 +84,14 @@ export function buildMenus({ store, ui, vp, dialogs, view, fixtures, pickFile, i
       title: 'Archivo',
       items: [
         { label: 'Exportar PDF (una página por escena)', run: () => void exportPdf() },
-        { label: 'Exportar CSV para mesa u hoja de cálculo', run: () => downloadFile('escenas-luces.csv', montajeToCsv(store.getState()), 'text/csv;charset=utf-8') },
-        { label: 'Copia de seguridad (JSON)', run: () => downloadFile(`${file()}-montaje.json`, montajeToJson(store.getState()), 'application/json') },
+        {
+          label: 'Exportar CSV para mesa u hoja de cálculo',
+          run: () => downloadFile('escenas-luces.csv', montajeToCsv(store.getState()), 'text/csv;charset=utf-8'),
+        },
+        {
+          label: 'Copia de seguridad (JSON)',
+          run: () => downloadFile(`${file()}-montaje.json`, montajeToJson(store.getState()), 'application/json'),
+        },
         { label: 'Restaurar copia…', run: () => void restore() },
       ],
     },

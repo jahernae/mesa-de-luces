@@ -9,7 +9,9 @@ describe('CSV', () => {
   const lines = csv.slice(1).split('\n')
   it('lleva BOM, cabecera original y una fila por foco y escena', () => {
     expect(csv.charCodeAt(0)).toBe(0xfeff)
-    expect(lines[0]).toBe('"escena","foco","tipo","x","y","z","encendido","intensidad_pct","nivel_0_255","color_hex","R","G","B","apertura_grados","apunta_x","apunta_z"')
+    expect(lines[0]).toBe(
+      '"escena","foco","tipo","x","y","z","encendido","intensidad_pct","nivel_0_255","color_hex","R","G","B","apertura_grados","apunta_x","apunta_z"',
+    )
     expect(lines).toHaveLength(1 + m.scenes.length * m.fixtures.length)
   })
   it('calcula nivel y RGB', () => {
@@ -38,7 +40,14 @@ describe('JSON', () => {
     expect(() => jsonToMontaje('[]')).toThrow()
   })
   it('importa copias del formato antiguo', () => {
-    const legacy = { rig: [{ id: 'f1', type: 'frontal', name: 'F', x: 0, y: 1, z: 2, tx: 0, ty: 0, tz: 0 }], scenes: [{ name: 'A', st: {} }], active: 0, uid: 1, aid: 0, dim: { w: 16, d: 12.5, h: 10 } }
+    const legacy = {
+      rig: [{ id: 'f1', type: 'frontal', name: 'F', x: 0, y: 1, z: 2, tx: 0, ty: 0, tz: 0 }],
+      scenes: [{ name: 'A', st: {} }],
+      active: 0,
+      uid: 1,
+      aid: 0,
+      dim: { w: 16, d: 12.5, h: 10 },
+    }
     expect(jsonToMontaje(JSON.stringify(legacy)).fixtures[0]?.position.z).toBe(2)
   })
 })

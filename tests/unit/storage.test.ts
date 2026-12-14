@@ -72,7 +72,11 @@ describe('persistencia', () => {
     expect(loadMontaje()).toEqual({ ok: false, reason: 'empty' })
   })
   it('almacenamiento lleno: devuelve false', () => {
-    const full = { setItem: () => { throw new Error('quota') } } as unknown as Storage
+    const full = {
+      setItem: () => {
+        throw new Error('quota')
+      },
+    } as unknown as Storage
     expect(saveMontaje(createSeedMontaje(), full)).toBe(false)
   })
   it('autosave espera el debounce y avisa una vez si falla', async () => {

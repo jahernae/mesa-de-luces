@@ -18,11 +18,21 @@ function makeScene(name: string, fixtures: Fixture[], rules: Rules, counters: Mo
 }
 
 const SEED_TYPES = [
-  'frontal', 'frontal', 'frontal',
-  'contra', 'contra', 'contra',
-  'lateral', 'lateral', 'lateral', 'lateral',
-  'cenital', 'cenital',
-  'ciclorama', 'ciclorama', 'ciclorama',
+  'frontal',
+  'frontal',
+  'frontal',
+  'contra',
+  'contra',
+  'contra',
+  'lateral',
+  'lateral',
+  'lateral',
+  'lateral',
+  'cenital',
+  'cenital',
+  'ciclorama',
+  'ciclorama',
+  'ciclorama',
 ]
 
 /** Montaje inicial: 15 focos y 4 escenas de ejemplo, igual que la versión original. */
@@ -35,9 +45,32 @@ export function createSeedMontaje(): Montaje {
     return makeFixture(type, n, 'f' + ++counters.fixture)
   })
   const scenes = [
-    makeScene('1 · Apertura', fixtures, { frontal: { color: '#ffd9a0', intensity: 70 }, ciclorama: { color: '#4a7bff', intensity: 60 } }, counters),
-    makeScene('2 · Noche azul', fixtures, { contra: { color: '#5b8cff', intensity: 75 }, lateral: { color: '#8a5bff', intensity: 55 }, ciclorama: { color: '#1d3fb0', intensity: 55 } }, counters),
-    makeScene('3 · Atardecer', fixtures, { frontal: { color: '#ffb066', intensity: 60 }, lateral: { color: '#ff6a3d', intensity: 70 }, ciclorama: { color: '#ff5a2a', intensity: 80 } }, counters),
+    makeScene(
+      '1 · Apertura',
+      fixtures,
+      { frontal: { color: '#ffd9a0', intensity: 70 }, ciclorama: { color: '#4a7bff', intensity: 60 } },
+      counters,
+    ),
+    makeScene(
+      '2 · Noche azul',
+      fixtures,
+      {
+        contra: { color: '#5b8cff', intensity: 75 },
+        lateral: { color: '#8a5bff', intensity: 55 },
+        ciclorama: { color: '#1d3fb0', intensity: 55 },
+      },
+      counters,
+    ),
+    makeScene(
+      '3 · Atardecer',
+      fixtures,
+      {
+        frontal: { color: '#ffb066', intensity: 60 },
+        lateral: { color: '#ff6a3d', intensity: 70 },
+        ciclorama: { color: '#ff5a2a', intensity: 80 },
+      },
+      counters,
+    ),
     makeScene('4 · Foco cenital', fixtures, { cenital: { color: '#ffffff', intensity: 95 } }, counters),
   ]
   return {

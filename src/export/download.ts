@@ -12,4 +12,9 @@ export function downloadFile(name: string, data: BlobPart, type: string): void {
 
 /** Nombre de archivo seguro a partir de un título libre. */
 export const slug = (s: string): string =>
-  s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-zA-Z0-9]+/g, '-').replace(/^-|-$/g, '').toLowerCase() || 'montaje'
+  s
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .replace(/[^a-zA-Z0-9]+/g, '-')
+    .replace(/^-|-$/g, '')
+    .toLowerCase() || 'montaje'

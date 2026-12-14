@@ -120,7 +120,10 @@ export class FixtureLayer {
       light.position.copy(g.position)
       this.group.add(light, light.target, g, cone)
       if (f.type === 'lateral') {
-        const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, f.position.y, 6), new THREE.MeshLambertMaterial({ color: 0x6a6a7c }))
+        const pole = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.04, 0.04, f.position.y, 6),
+          new THREE.MeshLambertMaterial({ color: 0x6a6a7c }),
+        )
         pole.position.set(f.position.x, f.position.y / 2, f.position.z)
         this.group.add(pole)
       }

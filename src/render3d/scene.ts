@@ -134,7 +134,15 @@ export class Viewport {
       { k: 'cabina', z: 0.88 * d, y: 0.74 * h, w: 0.1875 * w },
     ]
 
-    const zone = (k: string, g: THREE.BufferGeometry, x: number, y: number, z: number, rot: [number, number, number], opacity: number): void => {
+    const zone = (
+      k: string,
+      g: THREE.BufferGeometry,
+      x: number,
+      y: number,
+      z: number,
+      rot: [number, number, number],
+      opacity: number,
+    ): void => {
       const m = new THREE.Mesh(
         g,
         new THREE.MeshBasicMaterial({ color: 0xf2c46d, transparent: true, opacity, side: THREE.DoubleSide, depthWrite: false }),

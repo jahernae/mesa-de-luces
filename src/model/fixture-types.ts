@@ -51,8 +51,17 @@ export function typeDef(type: FixtureType): FixtureTypeDef {
 
 /** Geles (colores rápidos) del inspector. */
 export const GELS = [
-  '#ffffff', '#ffd9a0', '#ffb066', '#ff5a2a', '#e8304a', '#ff7ab8',
-  '#8a5bff', '#4a7bff', '#1d3fb0', '#2bc4c4', '#3fd16a',
+  '#ffffff',
+  '#ffd9a0',
+  '#ffb066',
+  '#ff5a2a',
+  '#e8304a',
+  '#ff7ab8',
+  '#8a5bff',
+  '#4a7bff',
+  '#1d3fb0',
+  '#2bc4c4',
+  '#3fd16a',
 ] as const
 
 /** Colores de personajes. */

@@ -32,7 +32,8 @@ export function montajeToPdf(m: Montaje, images: string[], ratio: number): Blob 
     P.text('Personajes', 10, y2)
     P.setFontSize(8)
     sc.actors.forEach((a, j) => {
-      if (y2 + 6 + j * 4.6 < 205) P.text(`${a.name}  (x ${a.position.x.toFixed(1)}, fondo ${a.position.z.toFixed(1)})`, 10, y2 + 6 + j * 4.6)
+      if (y2 + 6 + j * 4.6 < 205)
+        P.text(`${a.name}  (x ${a.position.x.toFixed(1)}, fondo ${a.position.z.toFixed(1)})`, 10, y2 + 6 + j * 4.6)
     })
   })
   return P.output('blob')

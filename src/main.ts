@@ -92,8 +92,7 @@ if (app) {
     })
     viewport.start()
   } else {
-    layout.view.innerHTML =
-      '<p class="label" style="padding:16px">Este navegador no puede mostrar la vista 3D (WebGL no disponible).</p>'
+    layout.view.innerHTML = '<p class="label" style="padding:16px">Este navegador no puede mostrar la vista 3D (WebGL no disponible).</p>'
   }
 
   autosave(store, () => toast('No se pudo guardar: el navegador no deja escribir datos locales'))
@@ -104,6 +103,9 @@ if (app) {
   }
 
   mountPwa((fn) => (installFn = fn))
-  const menu = mountMenu(layout.menu, buildMenus({ store, ui, vp, dialogs, view: layout.view, fixtures: fixtureLayer, pickFile, install: () => installFn }))
+  const menu = mountMenu(
+    layout.menu,
+    buildMenus({ store, ui, vp, dialogs, view: layout.view, fixtures: fixtureLayer, pickFile, install: () => installFn }),
+  )
   mountKeyboard(ui, [dialogs.close, menu.close])
 }

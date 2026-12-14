@@ -1,0 +1,8 @@
+dist
+dist-single
+legacy
+node_modules
+specs
+.specify
+.claude
+package-lock.json

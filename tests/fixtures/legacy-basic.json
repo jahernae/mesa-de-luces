@@ -1,3 +1,21 @@
-{"rig":[{"id":"f1","type":"frontal","name":"Frontal 1","x":-3,"y":6.6,"z":10,"tx":-3,"ty":1.5,"tz":0,"foo":"bar"},{"id":"f2","type":"par64","name":"PAR 64 1","x":2,"y":7,"z":-2,"tx":2,"ty":0,"tz":1,"zone":"vara"}],
-"scenes":[{"name":"Uno","st":{"f1":{"on":true,"c":"#FFD9A0","i":70,"a":30,"tx":-3,"tz":0},"f2":{"on":false,"c":"#ffffff","i":50,"a":20,"tx":2,"tz":1}},"actors":[{"id":"a4","name":"Ana","x":1,"z":2,"c":"#ff0000"}]},{"name":"Dos","st":{"f1":{"on":false,"c":"#ffffff","i":0,"a":30,"tx":0,"tz":0}}}],
-"active":1,"uid":2,"aid":4,"dim":{"w":20,"d":10,"h":8}}
+{
+  "rig": [
+    { "id": "f1", "type": "frontal", "name": "Frontal 1", "x": -3, "y": 6.6, "z": 10, "tx": -3, "ty": 1.5, "tz": 0, "foo": "bar" },
+    { "id": "f2", "type": "par64", "name": "PAR 64 1", "x": 2, "y": 7, "z": -2, "tx": 2, "ty": 0, "tz": 1, "zone": "vara" }
+  ],
+  "scenes": [
+    {
+      "name": "Uno",
+      "st": {
+        "f1": { "on": true, "c": "#FFD9A0", "i": 70, "a": 30, "tx": -3, "tz": 0 },
+        "f2": { "on": false, "c": "#ffffff", "i": 50, "a": 20, "tx": 2, "tz": 1 }
+      },
+      "actors": [{ "id": "a4", "name": "Ana", "x": 1, "z": 2, "c": "#ff0000" }]
+    },
+    { "name": "Dos", "st": { "f1": { "on": false, "c": "#ffffff", "i": 0, "a": 30, "tx": 0, "tz": 0 } } }
+  ],
+  "active": 1,
+  "uid": 2,
+  "aid": 4,
+  "dim": { "w": 20, "d": 10, "h": 8 }
+}

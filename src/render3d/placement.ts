@@ -10,7 +10,11 @@ export interface Spot {
   z: number
 }
 
-export function rayFromClient(vp: Viewport, clientX: number, clientY: number): { ray: THREE.Raycaster; nx: number; ny: number; rect: DOMRect } {
+export function rayFromClient(
+  vp: Viewport,
+  clientX: number,
+  clientY: number,
+): { ray: THREE.Raycaster; nx: number; ny: number; rect: DOMRect } {
   const rect = vp.canvas.getBoundingClientRect()
   const nx = ((clientX - rect.left) / rect.width) * 2 - 1
   const ny = -(((clientY - rect.top) / rect.height) * 2 - 1)

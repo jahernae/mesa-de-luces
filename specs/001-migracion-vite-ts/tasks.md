@@ -9,7 +9,7 @@ Formato: `- [ ] Txxx [P] [USn] descripción — ruta`. `[P]` = paralelizable.
 
 - [x] T001 Inicializar proyecto Vite + TypeScript vanilla con `package.json` (scripts `dev`, `build`, `build:single`, `test`, `lint`, `preview`) — package.json, index.html, vite.config.ts
 - [x] T002 [P] Configurar TypeScript estricto (`strict`, `noUncheckedIndexedAccess`) — tsconfig.json
-- [ ] T003 [P] Configurar ESLint + Prettier — eslint.config.js, .prettierrc
+- [x] T003 [P] Configurar ESLint + Prettier — eslint.config.js, .prettierrc
 - [x] T004 [P] Configurar Vitest con entorno jsdom para tests de UI puntuales — vitest.config.ts
 - [ ] T005 Instalar dependencias: three, @types/three, jspdf, vite-plugin-pwa, vite-plugin-singlefile, @fontsource/barlow-condensed, @fontsource/jetbrains-mono — package.json
 - [x] T006 Crear estructura de carpetas del plan (`src/model`, `src/storage`, `src/catalog`, `src/render3d`, `src/ui`, `src/export`, `src/styles`, `tests/unit`, `tests/fixtures`) — src/, tests/
@@ -112,9 +112,9 @@ Formato: `- [ ] Txxx [P] [USn] descripción — ruta`. `[P]` = paralelizable.
 
 ## Fase 10: Pulido
 
-- [ ] T058 [P] Fixture de 150 focos/50 escenas y medición de cambio de escena (< 500 ms) — tests/fixtures/big.json, tests/unit/perf.test.ts
-- [ ] T059 [P] Revisión de accesibilidad (ARIA, foco visible, contraste) — src/ui/
-- [ ] T060 [P] README con capturas, uso, enlace a Pages y desarrollo — README.md
+- [x] T058 [P] Fixture de 150 focos/50 escenas y medición de cambio de escena (< 500 ms) — tests/fixtures/big.json, tests/unit/perf.test.ts
+- [x] T059 [P] Revisión de accesibilidad (ARIA, foco visible, contraste) — src/ui/
+- [x] T060 [P] README con capturas, uso, enlace a Pages y desarrollo — README.md
 - [ ] T061 Recorrer quickstart.md completo y marcar paridad — specs/001-migracion-vite-ts/quickstart.md
 
 ## Dependencias

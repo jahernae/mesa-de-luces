@@ -103,7 +103,10 @@ export function mountFixturesPanel(root: HTMLElement, store: Store, ui: UiState)
     else if (a === 'none' || a === 'clr') ui.clear()
     else if (a === 'sel' && b.dataset.id) ui.select(b.dataset.id, mod)
     else if (a === 'grp') {
-      ui.toggleGroup(m.fixtures.filter((f) => f.type === b.dataset.t).map((f) => f.id), mod)
+      ui.toggleGroup(
+        m.fixtures.filter((f) => f.type === b.dataset.t).map((f) => f.id),
+        mod,
+      )
     } else if (a === 'gel' && b.dataset.c) {
       store.dispatch(setFixtureState([...ui.selected], { color: b.dataset.c, on: true }))
       renderInspector(true)
