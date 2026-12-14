@@ -91,8 +91,8 @@ Formato: `- [ ] Txxx [P] [USn] descripción — ruta`. `[P]` = paralelizable.
 - [x] T047 [US6] Exportación CSV según contracts/file-formats.md — src/export/csv.ts
 - [x] T048 [US6] Captura de escena a imagen desde render3d (preserveDrawingBuffer temporal) — src/render3d/snapshot.ts
 - [x] T049 [US6] Exportación PDF A4 apaisado, una página por escena con imagen y tabla — src/export/pdf.ts
-- [ ] T050 [P] [US6] Test de estructura del PDF (nº de páginas = nº de escenas) — tests/unit/pdf.test.ts
-- [ ] T051 [US6] Pestaña/menú Exportar conectado a CSV y PDF — src/ui/panel-export.ts
+- [x] T050 [P] [US6] Test de estructura del PDF (nº de páginas = nº de escenas) — tests/unit/pdf.test.ts
+- [x] T051 [US6] Pestaña/menú Exportar conectado a CSV y PDF — src/ui/panel-export.ts
 
 ## Fase 8: US4 — Usar desde enlace o instalar (P2)
 
@@ -101,7 +101,7 @@ Formato: `- [ ] Txxx [P] [USn] descripción — ruta`. `[P]` = paralelizable.
 - [x] T052 [US4] Configurar vite-plugin-pwa (manifest en español, iconos, precache completo, autoUpdate) — vite.config.ts, public/manifest
 - [x] T053 [US4] Aviso discreto "Nueva versión disponible" y botón Instalar — src/ui/pwa.ts
 - [x] T054 [US4] Verificar que no hay peticiones de red en ejecución (FR-011) — vite.config.ts, index.html
-- [ ] T055 [US4] Activar GitHub Pages (origen: Actions) y verificar despliegue — .github/workflows/deploy.yml
+- [x] T055 [US4] Activar GitHub Pages (origen: Actions) y verificar despliegue — .github/workflows/deploy.yml
 
 ## Fase 9: US5 — Único archivo (P3)
 
@@ -115,7 +115,7 @@ Formato: `- [ ] Txxx [P] [USn] descripción — ruta`. `[P]` = paralelizable.
 - [x] T058 [P] Fixture de 150 focos/50 escenas y medición de cambio de escena (< 500 ms) — tests/fixtures/big.json, tests/unit/perf.test.ts
 - [x] T059 [P] Revisión de accesibilidad (ARIA, foco visible, contraste) — src/ui/
 - [x] T060 [P] README con capturas, uso, enlace a Pages y desarrollo — README.md
-- [ ] T061 Recorrer quickstart.md completo y marcar paridad — specs/001-migracion-vite-ts/quickstart.md
+- [x] T061 Recorrer quickstart.md completo y marcar paridad — specs/001-migracion-vite-ts/quickstart.md
 
 ## Dependencias
 

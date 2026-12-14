@@ -6,7 +6,7 @@ import type { UiState } from './ui-state'
 
 const slider = (k: string, label: string, min: number, max: number, value: number): string =>
   `<label class="sl"><span>${label}</span><output>${value}</output>` +
-  `<input type="range" data-p="${k}" min="${min}" max="${max}" step="0.1" value="${value}"></label>`
+  `<input type="range" aria-label="${label}" data-p="${k}" min="${min}" max="${max}" step="0.1" value="${value}"></label>`
 
 /** Pestaña Personajes: lista de la escena activa, nombre, color y posición. */
 export function mountActorsPanel(root: HTMLElement, store: Store, ui: UiState): void {
