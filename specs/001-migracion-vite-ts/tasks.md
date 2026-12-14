@@ -13,7 +13,7 @@ Formato: `- [ ] Txxx [P] [USn] descripción — ruta`. `[P]` = paralelizable.
 - [x] T004 [P] Configurar Vitest con entorno jsdom para tests de UI puntuales — vitest.config.ts
 - [ ] T005 Instalar dependencias: three, @types/three, jspdf, vite-plugin-pwa, vite-plugin-singlefile, @fontsource/barlow-condensed, @fontsource/jetbrains-mono — package.json
 - [x] T006 Crear estructura de carpetas del plan (`src/model`, `src/storage`, `src/catalog`, `src/render3d`, `src/ui`, `src/export`, `src/styles`, `tests/unit`, `tests/fixtures`) — src/, tests/
-- [ ] T007 Workflow de CI: `npm ci` → `npm test` → `npm run build` → deploy a GitHub Pages en push a `main`; `base: '/mesa-de-luces/'` — .github/workflows/deploy.yml, vite.config.ts
+- [x] T007 Workflow de CI: `npm ci` → `npm test` → `npm run build` → deploy a GitHub Pages en push a `main`; `base: '/mesa-de-luces/'` — .github/workflows/deploy.yml, vite.config.ts
 
 ## Fase 2: Fundacional (bloquea todas las historias)
 
