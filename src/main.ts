@@ -9,6 +9,9 @@ import { FixtureLayer } from './render3d/fixtures'
 import { Interaction } from './render3d/interaction'
 import { hasWebGL, Viewport } from './render3d/scene'
 import { buildLayout } from './ui/layout'
+import { mountPanel } from './ui/panel'
+import { mountFixturesPanel } from './ui/panel-fixtures'
+import { UiState } from './ui/ui-state'
 import { mountSceneBar } from './ui/scene-bar'
 import { mountViewControls } from './ui/view-controls'
 
@@ -16,13 +19,17 @@ const app = document.querySelector<HTMLDivElement>('#app')
 if (app) {
   const layout = buildLayout(app)
   const store = createStore(createSeedMontaje())
+  const ui = new UiState()
   mountSceneBar(layout.bar, store)
+  const sections = mountPanel(layout.panel, ui, [{ id: 'f', label: 'Focos' }])
+  mountFixturesPanel(sections.f!, store, ui)
 
   if (hasWebGL()) {
     const vp = new Viewport(layout.view)
     vp.setStage(store.getState().stage)
-    const fixtures = new FixtureLayer(vp, store, () => ({ ids: new Set(), primary: null }))
-    new ActorLayer(vp, store, () => null)
+    const fixtures = new FixtureLayer(vp, store, () => ({ ids: ui.selected, primary: ui.primary }))
+    const actors = new ActorLayer(vp, store, () => ui.actor)
+    ui.subscribe(() => actors.refresh())
     new Interaction(vp)
     mountViewControls(layout.view, vp, fixtures)
     vp.start()
