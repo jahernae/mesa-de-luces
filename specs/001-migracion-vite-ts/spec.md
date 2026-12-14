@@ -78,6 +78,17 @@ El usuario exporta todas las escenas a PDF (una página por escena) y a CSV para
 1. **Dado** un montaje con N escenas, **cuando** exporta PDF, **entonces** obtiene N páginas con la vista y los datos de cada escena.
 2. **Dado** un montaje, **cuando** exporta CSV, **entonces** obtiene las mismas columnas que la versión anterior, abribles en una hoja de cálculo con tildes correctas.
 
+### Historia 7 — Una interfaz con oficio, propia del mundo del teatro (Prioridad: P1)
+
+La app tiene una identidad visual propia, inspirada en las mesas de luces y la cabina técnica: fondo oscuro que no deslumbra en sala, acentos ámbar tipo gel, tipografía técnica legible, controles con aspecto de fader y botón de mesa. No debe parecer una plantilla genérica.
+
+**Por qué esta prioridad**: el usuario la enseñará y usará en contexto profesional; la estética genérica resta credibilidad.
+
+**Escenarios de aceptación**:
+1. **Dada** la pantalla principal, **cuando** la ve un técnico de iluminación, **entonces** reconoce el lenguaje visual de una mesa o cabina, no el de un panel web genérico.
+2. **Dado** el uso en sala a oscuras, **cuando** se usa el modo oscuro, **entonces** no hay zonas blancas grandes ni brillos que molesten.
+3. **Dado** cualquier control, **cuando** se pasa por encima, se pulsa o tiene el foco, **entonces** responde visualmente de forma coherente en toda la app.
+
 ### Casos límite
 
 - Almacenamiento del navegador lleno o bloqueado (modo privado): avisar y seguir funcionando sin guardar.
@@ -100,6 +111,8 @@ El usuario exporta todas las escenas a PDF (una página por escena) y a CSV para
 - **FR-008**: DEBE generarse también una versión en un único archivo autocontenido que funcione sin conexión.
 - **FR-009**: La lógica de datos, conversiones de formato y exportaciones DEBE estar cubierta por pruebas automáticas que se ejecuten antes de publicar.
 - **FR-010**: La interfaz DEBE estar en español, ser usable con ratón, teclado y pantalla táctil, y respetar el tema claro/oscuro.
+- **FR-012**: La interfaz DEBE seguir un sistema visual propio y documentado (colores, tipografía, espaciados, componentes), inspirado en el equipamiento de iluminación escénica, aplicado de forma coherente en todas las pantallas.
+- **FR-013**: La interfaz NO DEBE usar recursos visuales genéricos de plantilla: degradados morados/azules decorativos, tarjetas con sombra suave por todas partes, emojis como iconos, ni textos de relleno.
 - **FR-011**: La app NO DEBE depender de servicios externos en tiempo de ejecución (fuentes, librerías o servidores remotos).
 
 ### Entidades clave
@@ -119,6 +132,7 @@ El usuario exporta todas las escenas a PDF (una página por escena) y a CSV para
 - **SC-004**: Un usuario nuevo empieza a usar la app en menos de 30 segundos desde que recibe el enlace, sin instalar nada.
 - **SC-005**: Tras la primera visita, la app abre sin conexión en menos de 3 segundos.
 - **SC-006**: Un cambio en la rama principal está publicado en menos de 10 minutos sin pasos manuales.
+- **SC-008**: En una revisión con al menos 3 personas del mundo escénico, la mayoría valora la interfaz como "propia del oficio" y prefiere la nueva estética a la anterior.
 - **SC-007**: Con 150 focos y 50 escenas, cambiar de escena tarda menos de medio segundo.
 
 ## Supuestos
