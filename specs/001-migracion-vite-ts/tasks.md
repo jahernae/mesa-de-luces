@@ -34,20 +34,20 @@ Formato: `- [ ] Txxx [P] [USn] descripción — ruta`. `[P]` = paralelizable.
 **Objetivo**: paridad funcional completa en una app modular.
 **Prueba independiente**: quickstart.md escenario 1 frente a `legacy/mesa-de-luces.html`.
 
-- [ ] T017 [US1] Escena three.js: renderer, cámara, luces ambiente, suelo, escenario con medidas de `Montaje.stage`, ciclorama, rejilla; `SRGBColorSpace` — src/render3d/scene.ts
-- [ ] T018 [US1] Controles de cámara: girar, zoom (rueda/pellizco), desplazar (Mayús, clic derecho, dos dedos), vistas Sala/Cenital, botones +/− — src/render3d/camera.ts
-- [ ] T019 [US1] Focos 3D: cuerpo, SpotLight con intensidad recalibrada para three actual (research.md), cono volumétrico aditivo, etiqueta sprite; reconciliación por id con el store — src/render3d/fixtures.ts
-- [ ] T020 [P] [US1] Personajes 3D por escena con color y nombre, reconciliados con `Scene.actors` — src/render3d/actors.ts
-- [ ] T021 [US1] Picking y arrastre: seleccionar foco (Mayús/Ctrl multi), mover personajes, mover punto de mira, soltar desde catálogo sobre zonas resaltadas válidas — src/render3d/interaction.ts
-- [ ] T022 [US1] Mensaje cuando no hay WebGL — src/render3d/scene.ts
-- [ ] T023 [US1] Layout principal (barra de menú, vista, barra de escenas, panel lateral; responsive móvil como legacy) — index.html, src/ui/layout.ts, src/styles/layout.css
-- [ ] T024 [US1] Menú principal y diálogos (ayuda, tamaño de escenario) — src/ui/menu.ts, src/ui/dialogs.ts
-- [ ] T025 [US1] Barra de escenas: chips, ◀ ▶, flechas de teclado, renombrar, añadir/borrar escena — src/ui/scene-bar.ts
-- [ ] T026 [US1] Pestaña Focos: lista agrupada por tipo, selección múltiple/todos/ninguno, apagar todos, inspector (encendido, intensidad, color/gel, apertura) — src/ui/panel-fixtures.ts
-- [ ] T027 [P] [US1] Pestaña Catálogo con búsqueda, arrastrar o pulsar+colocar — src/ui/panel-catalog.ts
-- [ ] T028 [P] [US1] Pestaña Personajes: añadir, renombrar, color, borrar, posición — src/ui/panel-actors.ts
-- [ ] T029 [US1] Tema claro/oscuro/sistema, toast, Esc cierra menús y selección — src/ui/theme.ts, src/ui/toast.ts, src/ui/keyboard.ts
-- [ ] T030 [US1] Arranque: store + seed + render3d + ui cableados — src/main.ts
+- [x] T017 [US1] Escena three.js: renderer, cámara, luces ambiente, suelo, escenario con medidas de `Montaje.stage`, ciclorama, rejilla; `SRGBColorSpace` — src/render3d/scene.ts
+- [x] T018 [US1] Controles de cámara: girar, zoom (rueda/pellizco), desplazar (Mayús, clic derecho, dos dedos), vistas Sala/Cenital, botones +/− — src/render3d/camera.ts
+- [x] T019 [US1] Focos 3D: cuerpo, SpotLight con intensidad recalibrada para three actual (research.md), cono volumétrico aditivo, etiqueta sprite; reconciliación por id con el store — src/render3d/fixtures.ts
+- [x] T020 [P] [US1] Personajes 3D por escena con color y nombre, reconciliados con `Scene.actors` — src/render3d/actors.ts
+- [x] T021 [US1] Picking y arrastre: seleccionar foco (Mayús/Ctrl multi), mover personajes, mover punto de mira, soltar desde catálogo sobre zonas resaltadas válidas — src/render3d/interaction.ts
+- [x] T022 [US1] Mensaje cuando no hay WebGL — src/render3d/scene.ts
+- [x] T023 [US1] Layout principal (barra de menú, vista, barra de escenas, panel lateral; responsive móvil como legacy) — index.html, src/ui/layout.ts, src/styles/layout.css
+- [x] T024 [US1] Menú principal y diálogos (ayuda, tamaño de escenario) — src/ui/menu.ts, src/ui/dialogs.ts
+- [x] T025 [US1] Barra de escenas: chips, ◀ ▶, flechas de teclado, renombrar, añadir/borrar escena — src/ui/scene-bar.ts
+- [x] T026 [US1] Pestaña Focos: lista agrupada por tipo, selección múltiple/todos/ninguno, apagar todos, inspector (encendido, intensidad, color/gel, apertura) — src/ui/panel-fixtures.ts
+- [x] T027 [P] [US1] Pestaña Catálogo con búsqueda, arrastrar o pulsar+colocar — src/ui/panel-catalog.ts
+- [x] T028 [P] [US1] Pestaña Personajes: añadir, renombrar, color, borrar, posición — src/ui/panel-actors.ts
+- [x] T029 [US1] Tema claro/oscuro/sistema, toast, Esc cierra menús y selección — src/ui/theme.ts, src/ui/toast.ts, src/ui/keyboard.ts
+- [x] T030 [US1] Arranque: store + seed + render3d + ui cableados — src/main.ts
 
 **Checkpoint**: la app funciona igual que el legacy (sin persistencia aún).
 

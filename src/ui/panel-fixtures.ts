@@ -1,7 +1,8 @@
-import { allOff, copyStateToType, getActive, removeFixtures, setFixtureState, type StatePatch } from '../model/actions'
+import { allOff, copyStateToType, getActive, setFixtureState, type StatePatch } from '../model/actions'
 import { FIXTURE_TYPES, GELS, typeDef } from '../model/fixture-types'
 import type { Store } from '../model/store'
 import { esc, q } from './dom'
+import { deleteSelectedFixtures } from './selection-actions'
 import { toast } from './toast'
 import type { UiState } from './ui-state'
 
@@ -113,12 +114,7 @@ export function mountFixturesPanel(root: HTMLElement, store: Store, ui: UiState)
     } else if (a === 'type' && ui.primary) {
       store.dispatch(copyStateToType(ui.primary))
     } else if (a === 'del') {
-      if (!ui.selected.size) {
-        toast('Selecciona antes algún foco')
-        return
-      }
-      store.dispatch(removeFixtures([...ui.selected]))
-      ui.prune(new Set(store.getState().fixtures.map((f) => f.id)))
+      deleteSelectedFixtures(store, ui)
     }
   })
 

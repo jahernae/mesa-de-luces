@@ -8,15 +8,19 @@ import { ActorLayer } from './render3d/actors'
 import { FixtureLayer } from './render3d/fixtures'
 import { Interaction } from './render3d/interaction'
 import { hasWebGL, Viewport } from './render3d/scene'
+import { buildMenus } from './ui/commands'
+import { mountDialogs } from './ui/dialogs'
 import { mountKeyboard } from './ui/keyboard'
 import { buildLayout } from './ui/layout'
+import { mountMenu } from './ui/menu'
+import { mountPanel } from './ui/panel'
 import { mountActorsPanel } from './ui/panel-actors'
 import { mountCatalogPanel } from './ui/panel-catalog'
-import { dropFixture } from './ui/place'
-import { mountPanel } from './ui/panel'
 import { mountFixturesPanel } from './ui/panel-fixtures'
-import { UiState } from './ui/ui-state'
+import { dropFixture } from './ui/place'
 import { mountSceneBar } from './ui/scene-bar'
+import { applyTheme, loadTheme } from './ui/theme'
+import { UiState } from './ui/ui-state'
 import { mountViewControls } from './ui/view-controls'
 
 const app = document.querySelector<HTMLDivElement>('#app')
@@ -24,6 +28,8 @@ if (app) {
   const layout = buildLayout(app)
   const store = createStore(createSeedMontaje())
   const ui = new UiState()
+  applyTheme(loadTheme())
+
   mountSceneBar(layout.bar, store)
   const sections = mountPanel(layout.panel, ui, [
     { id: 'f', label: 'Focos' },
@@ -32,29 +38,43 @@ if (app) {
   ])
   mountFixturesPanel(sections.f!, store, ui)
   mountActorsPanel(sections.p!, store, ui)
+  const dialogs = mountDialogs(store)
 
-  mountKeyboard(ui)
-
+  let vp: Viewport | null = null
   if (hasWebGL()) {
-    const vp = new Viewport(layout.view)
-    vp.setStage(store.getState().stage)
-    const fixtures = new FixtureLayer(vp, store, () => ({ ids: ui.selected, primary: ui.primary }))
-    const actors = new ActorLayer(vp, store, () => ui.actor)
+    const viewport = new Viewport(layout.view)
+    vp = viewport
+    viewport.setStage(store.getState().stage)
+    const fixtures = new FixtureLayer(viewport, store, () => ({ ids: ui.selected, primary: ui.primary }))
+    const actors = new ActorLayer(viewport, store, () => ui.actor)
     ui.subscribe(() => actors.refresh())
     const interaction = new Interaction({
-      vp,
+      vp: viewport,
       store,
       ui,
       fixtures,
       actors,
-      onDrop: (type, spot) => dropFixture(store, ui, vp, type, spot),
+      onDrop: (type, spot) => dropFixture(store, ui, viewport, type, spot),
     })
     interaction.syncZones()
-    mountCatalogPanel(sections.c!, store, ui, vp)
-    mountViewControls(layout.view, vp, fixtures)
-    vp.start()
+    mountCatalogPanel(sections.c!, store, ui, viewport)
+    mountViewControls(layout.view, viewport, fixtures)
+
+    // Al cambiar las medidas del escenario se reconstruye y se recoloca la cámara.
+    const stageKey = (s: { width: number; depth: number; height: number }): string => `${s.width}|${s.depth}|${s.height}`
+    let lastStage = stageKey(store.getState().stage)
+    store.subscribe((m) => {
+      if (stageKey(m.stage) === lastStage) return
+      lastStage = stageKey(m.stage)
+      viewport.setStage(m.stage)
+      viewport.rig.setView('sala', viewport.sx, viewport.sy, viewport.sz)
+    })
+    viewport.start()
   } else {
     layout.view.innerHTML =
       '<p class="label" style="padding:16px">Este navegador no puede mostrar la vista 3D (WebGL no disponible).</p>'
   }
+
+  const menu = mountMenu(layout.menu, buildMenus({ store, ui, vp, dialogs, view: layout.view }))
+  mountKeyboard(ui, [dialogs.close, menu.close])
 }
