@@ -12,6 +12,10 @@
 
 La spec 001 migró la aplicación sin perder funciones, pero su interfaz conserva el patrón de programa de escritorio: seis menús desplegables, un panel lateral con tres pestañas, listas largas y un inspector con todos los controles a la vez, con un estilo retro. Esta spec rediseña **solo la capa de interfaz**. No cambia el modelo de datos, el guardado, las migraciones ni las exportaciones.
 
+## Decisión de diseño
+
+Tras comparar tres maquetas (`mockup/`), se elige la **opción C: carril de herramientas y hojas inferiores**. El escenario ocupa toda la pantalla; un carril lateral lleva las herramientas (Montar, Luz, Escenas, Presentar, Exportar) y cada una abre una hoja desde la parte inferior. En móvil el carril pasa a la parte inferior. Los temas claro y oscuro se mantienen. Lo descrito en las historias como "tarjeta contextual", "tira de miniaturas" o "modos" se materializa como hojas del carril; las funciones no cambian.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Empezar a trabajar sin aprender la interfaz (Priority: P1)
@@ -171,7 +175,7 @@ La barra superior solo tiene el nombre del montaje (editable), Deshacer, Rehacer
 
 - **FR-001**: La aplicación MUST mantener todas las funciones existentes de la spec 001; cada una MUST seguir alcanzable desde la interfaz nueva.
 - **FR-002**: La barra de menús actual MUST sustituirse por una barra superior con nombre del montaje editable, Deshacer, Rehacer, Exportar y un menú "más".
-- **FR-003**: La interfaz MUST ofrecer tres modos (Montar, Iluminar, Presentar), mostrar solo los controles propios del modo activo y recordar el modo al recargar.
+- **FR-003**: La interfaz MUST ofrecer un carril de herramientas (Montar, Luz, Escenas, Presentar, Exportar) cuyas hojas inferiores muestran solo los controles de la herramienta activa; la herramienta activa MUST recordarse al recargar y la hoja MUST poder cerrarse para ver el escenario completo.
 - **FR-004**: Al seleccionar uno o varios focos MUST aparecer una tarjeta contextual con encendido, intensidad y color, y una opción "Más ajustes" con el resto de controles; en pantallas estrechas MUST ser un panel inferior deslizante.
 - **FR-005**: Añadir un foco MUST hacerse desde una galería con tarjetas visuales, filtros por categoría y búsqueda, con colocación por arrastre o por toque en una zona resaltada, respetando el límite de focos.
 - **FR-006**: Las escenas MUST mostrarse como tira de miniaturas actualizadas tras los cambios, con acciones de nueva, duplicar, renombrar y eliminar (con confirmación).
