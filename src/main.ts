@@ -10,6 +10,7 @@ import { Interaction } from './render3d/interaction'
 import { hasWebGL, Viewport } from './render3d/scene'
 import { mountKeyboard } from './ui/keyboard'
 import { buildLayout } from './ui/layout'
+import { mountActorsPanel } from './ui/panel-actors'
 import { mountCatalogPanel } from './ui/panel-catalog'
 import { dropFixture } from './ui/place'
 import { mountPanel } from './ui/panel'
@@ -27,8 +28,10 @@ if (app) {
   const sections = mountPanel(layout.panel, ui, [
     { id: 'f', label: 'Focos' },
     { id: 'c', label: 'Catálogo' },
+    { id: 'p', label: 'Personajes' },
   ])
   mountFixturesPanel(sections.f!, store, ui)
+  mountActorsPanel(sections.p!, store, ui)
 
   mountKeyboard(ui)
 

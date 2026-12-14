@@ -372,3 +372,13 @@ input[type='color'] {
   font-weight: 600;
   transform: translate(12px, 12px);
 }
+
+.wide {
+  width: 100%;
+}
+.sw.spaced {
+  margin: 10px 0;
+}
+.plist {
+  margin-top: var(--s-3);
+}
