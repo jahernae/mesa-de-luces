@@ -1,0 +1,167 @@
+/* Estructura de la aplicación */
+#app {
+  height: 100%;
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  grid-template-rows: auto 1fr auto;
+}
+
+.menubar {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 38px;
+  padding: 0 var(--s-2);
+  background: var(--c-panel);
+  border-bottom: 1px solid var(--c-line);
+  position: relative;
+  z-index: 30;
+}
+
+.view {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  background: #0a0910;
+}
+.view canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.scenebar {
+  grid-column: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  padding: var(--s-2) var(--s-3);
+  background: var(--c-panel);
+  border-top: 1px solid var(--c-line);
+  flex-wrap: wrap;
+}
+.scenebar .chips {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  flex: 1;
+  min-width: 180px;
+  padding-bottom: 2px;
+}
+.sname {
+  width: 170px;
+}
+
+.panel {
+  grid-column: 2;
+  grid-row: 2 / 4;
+  background: var(--c-panel);
+  border-left: 1px solid var(--c-line);
+  overflow-y: auto;
+  padding: var(--s-4);
+}
+
+/* Controles flotantes sobre la vista */
+.vc {
+  position: absolute;
+  display: flex;
+  gap: var(--s-2);
+  align-items: center;
+  /* Sobre la vista 3D, que siempre es oscura: colores fijos, independientes del tema */
+  background: rgb(14 15 17 / 0.82);
+  color: #e6e2d8;
+  border: 1px solid #2a2d32;
+  border-radius: var(--r-2);
+  padding: 5px var(--s-2);
+  font-size: 0.8125rem;
+}
+.vc button {
+  color: inherit;
+  border-color: #3a3e45;
+}
+.vc button:hover {
+  background: rgb(255 255 255 / 0.08);
+}
+.vc-house {
+  top: 10px;
+  left: 10px;
+  gap: 10px;
+}
+.vc-house input {
+  width: 110px;
+  accent-color: var(--c-amber);
+  vertical-align: middle;
+}
+.vc-zoom {
+  bottom: 10px;
+  right: 10px;
+  gap: 4px;
+}
+.hint {
+  position: absolute;
+  left: 12px;
+  bottom: 10px;
+  max-width: calc(100% - 330px);
+  color: #8b877d;
+  font-size: 0.75rem;
+  pointer-events: none;
+}
+
+/* Controles básicos */
+button,
+select,
+input[type='text'],
+input[type='number'] {
+  font: inherit;
+  color: var(--c-text);
+  background: transparent;
+  border: 1px solid var(--c-line-strong);
+  border-radius: var(--r-2);
+  padding: 4px 10px;
+  cursor: pointer;
+}
+input[type='text'],
+input[type='number'] {
+  cursor: text;
+  background: var(--c-panel-2);
+}
+button:hover {
+  background: var(--c-panel-2);
+}
+.chip {
+  white-space: nowrap;
+}
+.chip.on {
+  border-color: var(--c-amber);
+  color: var(--c-amber);
+  font-weight: 600;
+}
+
+@media (max-width: 800px) {
+  #app {
+    display: block;
+    height: auto;
+  }
+  .menubar {
+    position: sticky;
+    top: 0;
+  }
+  .view {
+    height: 46vh;
+    position: sticky;
+    top: 38px;
+    z-index: 5;
+  }
+  .scenebar {
+    position: sticky;
+    top: calc(46vh + 38px);
+    z-index: 5;
+  }
+  .panel {
+    border-left: 0;
+  }
+  .hint {
+    display: none;
+  }
+}

@@ -1,25 +1,33 @@
 import './styles/fonts.css'
 import './styles/tokens.css'
 import './styles/base.css'
+import './styles/layout.css'
 import { createSeedMontaje } from './model/seed'
 import { createStore } from './model/store'
 import { ActorLayer } from './render3d/actors'
 import { FixtureLayer } from './render3d/fixtures'
 import { Interaction } from './render3d/interaction'
 import { hasWebGL, Viewport } from './render3d/scene'
+import { buildLayout } from './ui/layout'
+import { mountSceneBar } from './ui/scene-bar'
+import { mountViewControls } from './ui/view-controls'
 
 const app = document.querySelector<HTMLDivElement>('#app')
 if (app) {
-  app.style.cssText = 'position:fixed;inset:0'
+  const layout = buildLayout(app)
+  const store = createStore(createSeedMontaje())
+  mountSceneBar(layout.bar, store)
+
   if (hasWebGL()) {
-    const store = createStore(createSeedMontaje())
-    const vp = new Viewport(app)
+    const vp = new Viewport(layout.view)
     vp.setStage(store.getState().stage)
-    new FixtureLayer(vp, store, () => ({ ids: new Set(), primary: null }))
+    const fixtures = new FixtureLayer(vp, store, () => ({ ids: new Set(), primary: null }))
     new ActorLayer(vp, store, () => null)
     new Interaction(vp)
+    mountViewControls(layout.view, vp, fixtures)
     vp.start()
   } else {
-    app.innerHTML = '<p class="label" style="padding:16px">Este navegador no puede mostrar la vista 3D (WebGL no disponible).</p>'
+    layout.view.innerHTML =
+      '<p class="label" style="padding:16px">Este navegador no puede mostrar la vista 3D (WebGL no disponible).</p>'
   }
 }
