@@ -56,12 +56,12 @@ Formato: `- [ ] Txxx [P] [USn] descripción — ruta`. `[P]` = paralelizable.
 **Objetivo**: sistema visual "Cabina" aplicado en todas las pantallas.
 **Prueba independiente**: quickstart.md escenario 8.
 
-- [ ] T031 [US7] Dirección visual detallada con el plugin frontend-design a partir de contracts/design-tokens.md; ajustar tokens — src/styles/tokens.css
-- [ ] T032 [P] [US7] Componente fader vertical accesible (teclado, táctil, valor mono 0–100 y 0–255) — src/ui/components/fader.ts, src/styles/components/fader.css
-- [ ] T033 [P] [US7] Botón de mesa con LED y fila de geles — src/ui/components/console-button.ts, src/ui/components/gel-row.ts, src/styles/components/
-- [ ] T034 [P] [US7] Chips de escena estilo memoria de cue, pestañas serigrafía, toast LCD — src/styles/components/
-- [ ] T035 [US7] Aplicar componentes en paneles de US1 y revisar estados hover/pulsado/foco — src/ui/*.ts
-- [ ] T036 [US7] Iconos y favicon propios en SVG (sin emojis) — public/icons/
+- [x] T031 [US7] Dirección visual detallada con el plugin frontend-design a partir de contracts/design-tokens.md; ajustar tokens — src/styles/tokens.css
+- [x] T032 [P] [US7] Componente fader vertical accesible (teclado, táctil, valor mono 0–100 y 0–255) — src/ui/components/fader.ts, src/styles/components/fader.css
+- [x] T033 [P] [US7] Botón de mesa con LED y fila de geles — src/ui/components/console-button.ts, src/ui/components/gel-row.ts, src/styles/components/
+- [x] T034 [P] [US7] Chips de escena estilo memoria de cue, pestañas serigrafía, toast LCD — src/styles/components/
+- [x] T035 [US7] Aplicar componentes en paneles de US1 y revisar estados hover/pulsado/foco — src/ui/*.ts
+- [x] T036 [US7] Iconos y favicon propios en SVG (sin emojis) — public/icons/
 - [ ] T037 [US7] Revisión con UI Design Review en móvil y escritorio y corrección de hallazgos — src/styles/
 
 ## Fase 5: US2 — No perder montajes guardados (P1)

@@ -1,3 +1,4 @@
+import { icon } from './icons'
 import { categories, searchCatalog, ZONE_NAMES } from '../catalog/catalog'
 import { typeDef } from '../model/fixture-types'
 import type { Store } from '../model/store'
@@ -34,7 +35,7 @@ export function mountCatalogPanel(root: HTMLElement, store: Store, ui: UiState, 
               .map(
                 (i) =>
                   `<div class="card${ui.arm === i.key ? ' on' : ''}" data-t="${i.key}">` +
-                  `<span class="grip" title="Arrastrar">⠿</span><span class="pic">${fixtureIcon(i.key)}</span>` +
+                  `<span class="grip" title="Arrastrar">${icon.grip}</span><span class="pic">${fixtureIcon(i.key)}</span>` +
                   `<div><b>${esc(i.name)}</b><small>${esc(i.description)}</small>` +
                   `<div class="tags">${i.zones.map((z) => `<i>${esc(ZONE_NAMES[z] ?? z)}</i>`).join('')}</div></div></div>`,
               )

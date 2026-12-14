@@ -1,3 +1,4 @@
+import { icon } from './icons'
 import { renameScene, setActiveScene } from '../model/actions'
 import type { Store } from '../model/store'
 import { esc, isTyping, q } from './dom'
@@ -5,9 +6,9 @@ import { esc, isTyping, q } from './dom'
 /** Barra inferior: escena anterior/siguiente, memorias de escena y nombre de la activa. */
 export function mountSceneBar(root: HTMLElement, store: Store): void {
   root.innerHTML = `
-    <button type="button" data-a="prev" aria-label="Escena anterior">◀</button>
+    <button type="button" data-a="prev" aria-label="Escena anterior">${icon.prev}</button>
     <div class="chips" role="tablist" aria-label="Escenas"></div>
-    <button type="button" data-a="next" aria-label="Escena siguiente">▶</button>
+    <button type="button" data-a="next" aria-label="Escena siguiente">${icon.next}</button>
     <input class="sname" type="text" aria-label="Nombre de la escena">`
   const chips = q(root, '.chips')
   const name = q<HTMLInputElement>(root, '.sname')

@@ -1,3 +1,4 @@
+import { icon } from './icons'
 import { allOff, copyStateToType, getActive, setFixtureState, type StatePatch } from '../model/actions'
 import { FIXTURE_TYPES, GELS, typeDef } from '../model/fixture-types'
 import type { Store } from '../model/store'
@@ -73,7 +74,7 @@ export function mountFixturesPanel(root: HTMLElement, store: Store, ui: UiState)
     const many = ui.selected.size > 1
     insp.innerHTML = `
       <div class="ih"><h2>${many ? `${ui.selected.size} focos seleccionados` : esc(f.name)} · en esta escena</h2>
-        <button type="button" data-a="clr" aria-label="Cerrar" title="Cerrar (Esc)">×</button></div>
+        <button type="button" data-a="clr" aria-label="Cerrar" title="Cerrar (Esc)">${icon.close}</button></div>
       ${many ? '<small>Los cambios se aplican a todos los seleccionados.</small>' : ''}
       <label class="tog"><input type="checkbox" data-k="on" ${s.on ? 'checked' : ''}> Encendido</label>
       <div class="sw">${GELS.map((g) => `<button type="button" data-a="gel" data-c="${g}" style="background:${g}" aria-label="Color ${g}"></button>`).join('')}
