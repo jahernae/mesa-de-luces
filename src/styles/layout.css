@@ -311,3 +311,64 @@ input[type='color'] {
   font-size: 0.8125rem;
   z-index: 60;
 }
+
+/* Catálogo */
+.card {
+  display: flex;
+  gap: 10px;
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-2);
+  padding: 8px 10px;
+  margin: 6px 0;
+  cursor: grab;
+  user-select: none;
+}
+.card.on {
+  border-color: var(--c-amber);
+  background: var(--c-panel-2);
+}
+.card b {
+  display: block;
+}
+.card small {
+  display: block;
+}
+.grip {
+  color: var(--c-muted);
+  align-self: center;
+}
+.pic svg {
+  display: block;
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 4px;
+}
+.tags i {
+  font-style: normal;
+  font-size: 0.6875rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--c-muted);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-1);
+  padding: 0 5px;
+}
+.q {
+  width: 100%;
+  margin-bottom: var(--s-1);
+}
+#dg {
+  position: fixed;
+  z-index: 50;
+  pointer-events: none;
+  background: var(--c-amber);
+  color: var(--c-amber-ink);
+  padding: 4px 9px;
+  border-radius: var(--r-2);
+  font-size: 0.75rem;
+  font-weight: 600;
+  transform: translate(12px, 12px);
+}

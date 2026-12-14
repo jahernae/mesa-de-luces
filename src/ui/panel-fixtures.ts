@@ -20,7 +20,8 @@ export function mountFixturesPanel(root: HTMLElement, store: Store, ui: UiState)
     <div class="list"></div>
     <div class="insp"></div>
     <h2>Montaje</h2>
-    <div class="row first"><button type="button" data-a="off">Apagar todos</button></div>
+    <div class="row first"><button type="button" data-a="off">Apagar todos</button>
+      <button type="button" data-a="cat">+ Añadir desde el catálogo</button></div>
     <small class="warn"></small>`
   const list = q(root, '.list')
   const insp = q(root, '.insp')
@@ -104,6 +105,8 @@ export function mountFixturesPanel(root: HTMLElement, store: Store, ui: UiState)
     } else if (a === 'gel' && b.dataset.c) {
       store.dispatch(setFixtureState([...ui.selected], { color: b.dataset.c, on: true }))
       renderInspector(true)
+    } else if (a === 'cat') {
+      ui.setTab('c')
     } else if (a === 'off') {
       store.dispatch(allOff)
       renderInspector(true)

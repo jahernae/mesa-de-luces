@@ -8,7 +8,9 @@ import { ActorLayer } from './render3d/actors'
 import { FixtureLayer } from './render3d/fixtures'
 import { Interaction } from './render3d/interaction'
 import { hasWebGL, Viewport } from './render3d/scene'
+import { mountKeyboard } from './ui/keyboard'
 import { buildLayout } from './ui/layout'
+import { mountCatalogPanel } from './ui/panel-catalog'
 import { dropFixture } from './ui/place'
 import { mountPanel } from './ui/panel'
 import { mountFixturesPanel } from './ui/panel-fixtures'
@@ -22,8 +24,13 @@ if (app) {
   const store = createStore(createSeedMontaje())
   const ui = new UiState()
   mountSceneBar(layout.bar, store)
-  const sections = mountPanel(layout.panel, ui, [{ id: 'f', label: 'Focos' }])
+  const sections = mountPanel(layout.panel, ui, [
+    { id: 'f', label: 'Focos' },
+    { id: 'c', label: 'Catálogo' },
+  ])
   mountFixturesPanel(sections.f!, store, ui)
+
+  mountKeyboard(ui)
 
   if (hasWebGL()) {
     const vp = new Viewport(layout.view)
@@ -40,6 +47,7 @@ if (app) {
       onDrop: (type, spot) => dropFixture(store, ui, vp, type, spot),
     })
     interaction.syncZones()
+    mountCatalogPanel(sections.c!, store, ui, vp)
     mountViewControls(layout.view, vp, fixtures)
     vp.start()
   } else {
