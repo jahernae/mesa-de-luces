@@ -13,6 +13,9 @@ export function mountPanel(root: HTMLElement, ui: UiState, tabs: Array<{ id: Tab
     `</div>` +
     tabs.map((t) => `<section data-s="${t.id}" role="tabpanel"></section>`).join('')
 
+  ui.available = new Set(tabs.map((t) => t.id))
+  if (!ui.available.has(ui.tab)) ui.tab = tabs[0]?.id ?? 'f'
+
   const sync = (): void => {
     root.querySelectorAll<HTMLButtonElement>('.tabs button').forEach((b) => {
       const on = b.dataset.t === ui.tab

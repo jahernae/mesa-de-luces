@@ -42,6 +42,12 @@ export class Viewport {
   readonly ambient = new THREE.AmbientLight(0xffffff, 0.05)
   readonly sun = new THREE.DirectionalLight(0xffffff, 0)
 
+  /** Marcador que muestra dónde se colocaría un foco. */
+  private readonly ghost = new THREE.Mesh(
+    new THREE.BoxGeometry(0.5, 0.5, 0.7),
+    new THREE.MeshBasicMaterial({ color: 0xf2c46d, transparent: true, opacity: 0.75 }),
+  )
+
   bars: Bar[] = []
   stage: Stage = { width: 16, depth: 12.5, height: 10 }
 
@@ -69,6 +75,8 @@ export class Viewport {
     this.scene.add(outer)
 
     this.zonesGroup.visible = false
+    this.ghost.visible = false
+    this.scene.add(this.ghost)
     this.setHouseLight(0.55)
     this.setStage(this.stage)
     this.rig = new CameraRig(this.camera)
@@ -165,6 +173,12 @@ export class Viewport {
   showZones(zones: readonly string[] | null): void {
     this.zonesGroup.visible = zones !== null
     if (zones) this.zonesGroup.children.forEach((m) => (m.visible = zones.includes(m.userData.k as string)))
+  }
+
+  /** Muestra el marcador de colocación en una posición, o lo oculta con `null`. */
+  setGhost(spot: { x: number; y: number; z: number } | null): void {
+    this.ghost.visible = spot !== null
+    if (spot) this.ghost.position.set(spot.x, spot.y, spot.z)
   }
 
   onFrame(fn: (dt: number) => void): () => void {

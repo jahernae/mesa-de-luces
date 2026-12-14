@@ -9,6 +9,7 @@ import { FixtureLayer } from './render3d/fixtures'
 import { Interaction } from './render3d/interaction'
 import { hasWebGL, Viewport } from './render3d/scene'
 import { buildLayout } from './ui/layout'
+import { dropFixture } from './ui/place'
 import { mountPanel } from './ui/panel'
 import { mountFixturesPanel } from './ui/panel-fixtures'
 import { UiState } from './ui/ui-state'
@@ -30,7 +31,15 @@ if (app) {
     const fixtures = new FixtureLayer(vp, store, () => ({ ids: ui.selected, primary: ui.primary }))
     const actors = new ActorLayer(vp, store, () => ui.actor)
     ui.subscribe(() => actors.refresh())
-    new Interaction(vp)
+    const interaction = new Interaction({
+      vp,
+      store,
+      ui,
+      fixtures,
+      actors,
+      onDrop: (type, spot) => dropFixture(store, ui, vp, type, spot),
+    })
+    interaction.syncZones()
     mountViewControls(layout.view, vp, fixtures)
     vp.start()
   } else {

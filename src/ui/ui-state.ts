@@ -10,6 +10,8 @@ export class UiState {
   /** Tipo de foco del catálogo elegido para colocar con un toque. */
   arm: string | null = null
   tab: Tab = 'f'
+  /** Pestañas que existen en el panel; las demás se ignoran. */
+  available = new Set<Tab>(['f'])
 
   private readonly listeners = new Set<() => void>()
 
@@ -97,6 +99,7 @@ export class UiState {
   }
 
   setTab(tab: Tab): void {
+    if (!this.available.has(tab) || tab === this.tab) return
     this.tab = tab
     this.emit()
   }
