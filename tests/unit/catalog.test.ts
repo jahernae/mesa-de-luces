@@ -3,9 +3,9 @@ import { CATALOG, categories, searchCatalog } from '../../src/catalog/catalog'
 import { FIXTURE_TYPES, typeDef } from '../../src/model/fixture-types'
 
 describe('catálogo', () => {
-  it('tiene los 20 focos del original, con claves únicas', () => {
-    expect(CATALOG).toHaveLength(20)
-    expect(new Set(CATALOG.map((i) => i.key)).size).toBe(20)
+  it('tiene los 21 focos del original, con claves únicas', () => {
+    expect(CATALOG).toHaveLength(21)
+    expect(new Set(CATALOG.map((i) => i.key)).size).toBe(21)
   })
 
   it('todos los focos del catálogo son tipos válidos con zonas', () => {
@@ -28,7 +28,7 @@ describe('catálogo', () => {
   })
 
   it('consulta vacía devuelve todo; sin coincidencias, nada', () => {
-    expect(searchCatalog('')).toHaveLength(20)
+    expect(searchCatalog('')).toHaveLength(21)
     expect(searchCatalog('zzzz')).toHaveLength(0)
   })
 })
