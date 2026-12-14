@@ -25,6 +25,18 @@ import { toast } from './ui/toast'
 import { UiState } from './ui/ui-state'
 import { mountViewControls } from './ui/view-controls'
 
+/** Selector de archivo de texto; resuelve `null` si se cancela. */
+function pickFile(): Promise<string | null> {
+  return new Promise((resolve) => {
+    const input = document.createElement('input')
+    input.type = 'file'
+    input.accept = '.json,application/json'
+    input.addEventListener('change', () => resolve(input.files?.[0] ? input.files[0].text() : null))
+    input.addEventListener('cancel', () => resolve(null))
+    input.click()
+  })
+}
+
 const app = document.querySelector<HTMLDivElement>('#app')
 if (app) {
   const layout = buildLayout(app)
@@ -45,11 +57,13 @@ if (app) {
   const dialogs = mountDialogs(store)
 
   let vp: Viewport | null = null
+  let fixtureLayer: FixtureLayer | null = null
   if (hasWebGL()) {
     const viewport = new Viewport(layout.view)
     vp = viewport
     viewport.setStage(store.getState().stage)
     const fixtures = new FixtureLayer(viewport, store, () => ({ ids: ui.selected, primary: ui.primary }))
+    fixtureLayer = fixtures
     const actors = new ActorLayer(viewport, store, () => ui.actor)
     ui.subscribe(() => actors.refresh())
     const interaction = new Interaction({
@@ -86,6 +100,6 @@ if (app) {
     toast('Se han recuperado tus datos de la versión anterior')
   }
 
-  const menu = mountMenu(layout.menu, buildMenus({ store, ui, vp, dialogs, view: layout.view }))
+  const menu = mountMenu(layout.menu, buildMenus({ store, ui, vp, dialogs, view: layout.view, fixtures: fixtureLayer, pickFile }))
   mountKeyboard(ui, [dialogs.close, menu.close])
 }

@@ -79,18 +79,18 @@ Formato: `- [ ] Txxx [P] [USn] descripción — ruta`. `[P]` = paralelizable.
 
 **Prueba independiente**: quickstart.md escenario 3.
 
-- [ ] T043 [P] [US3] Tests de ida y vuelta, import legacy, versión futura y archivo inválido — tests/unit/json.test.ts
-- [ ] T044 [US3] Exportar/importar JSON según contracts/file-formats.md (reutiliza migrations y validate) — src/export/json.ts
-- [ ] T045 [US3] Menú: "Copia de seguridad (JSON)" y "Restaurar copia…" con selector de archivo y confirmación — src/ui/menu.ts
+- [x] T043 [P] [US3] Tests de ida y vuelta, import legacy, versión futura y archivo inválido — tests/unit/json.test.ts
+- [x] T044 [US3] Exportar/importar JSON según contracts/file-formats.md (reutiliza migrations y validate) — src/export/json.ts
+- [x] T045 [US3] Menú: "Copia de seguridad (JSON)" y "Restaurar copia…" con selector de archivo y confirmación — src/ui/menu.ts
 
 ## Fase 7: US6 — Exportar hojas de trabajo (P2)
 
 **Prueba independiente**: quickstart.md escenario 4.
 
-- [ ] T046 [P] [US6] Tests de CSV: columnas y valores idénticos al `expCSV` legacy para fixture conocido, BOM y comillas — tests/unit/csv.test.ts
-- [ ] T047 [US6] Exportación CSV según contracts/file-formats.md — src/export/csv.ts
-- [ ] T048 [US6] Captura de escena a imagen desde render3d (preserveDrawingBuffer temporal) — src/render3d/snapshot.ts
-- [ ] T049 [US6] Exportación PDF A4 apaisado, una página por escena con imagen y tabla — src/export/pdf.ts
+- [x] T046 [P] [US6] Tests de CSV: columnas y valores idénticos al `expCSV` legacy para fixture conocido, BOM y comillas — tests/unit/csv.test.ts
+- [x] T047 [US6] Exportación CSV según contracts/file-formats.md — src/export/csv.ts
+- [x] T048 [US6] Captura de escena a imagen desde render3d (preserveDrawingBuffer temporal) — src/render3d/snapshot.ts
+- [x] T049 [US6] Exportación PDF A4 apaisado, una página por escena con imagen y tabla — src/export/pdf.ts
 - [ ] T050 [P] [US6] Test de estructura del PDF (nº de páginas = nº de escenas) — tests/unit/pdf.test.ts
 - [ ] T051 [US6] Pestaña/menú Exportar conectado a CSV y PDF — src/ui/panel-export.ts
 

@@ -51,6 +51,18 @@ export class CameraRig {
     }
   }
 
+  /** Copia de la posición actual de la cámara, para restaurarla tras una captura. */
+  save(): { theta: number; phi: number; radius: number; target: THREE.Vector3 } {
+    return { theta: this.theta, phi: this.phi, radius: this.radius, target: this.target.clone() }
+  }
+
+  restore(s: { theta: number; phi: number; radius: number; target: THREE.Vector3 }): void {
+    this.theta = s.theta
+    this.phi = s.phi
+    this.radius = s.radius
+    this.target.copy(s.target)
+  }
+
   apply(): void {
     const { theta, phi, radius, target } = this
     this.camera.position.set(

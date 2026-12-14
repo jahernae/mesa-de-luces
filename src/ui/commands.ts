@@ -1,4 +1,11 @@
-import { addActor, addScene, allOff, deleteActiveScene, removeActor, setActiveScene } from '../model/actions'
+import { montajeToCsv } from '../export/csv'
+import { downloadFile, slug } from '../export/download'
+import { jsonToMontaje, montajeToJson } from '../export/json'
+import { montajeToPdf } from '../export/pdf'
+import { captureScenes } from '../render3d/snapshot'
+import type { FixtureLayer } from '../render3d/fixtures'
+import { MontajeError } from '../model/validate'
+import { replaceMontaje, addActor, addScene, allOff, deleteActiveScene, removeActor, setActiveScene } from '../model/actions'
 import type { Store } from '../model/store'
 import type { Viewport } from '../render3d/scene'
 import type { Dialogs } from './dialogs'
@@ -15,10 +22,13 @@ export interface CommandDeps {
   vp: Viewport | null
   dialogs: Dialogs
   view: HTMLElement
+  fixtures: FixtureLayer | null
+  /** Abre el selector de archivos y devuelve el texto elegido (o `null` si se cancela). */
+  pickFile: () => Promise<string | null>
 }
 
 /** Definición de los menús: cada elemento ejecuta una acción sobre el modelo o la interfaz. */
-export function buildMenus({ store, ui, vp, dialogs, view }: CommandDeps): MenuDef[] {
+export function buildMenus({ store, ui, vp, dialogs, view, fixtures, pickFile }: CommandDeps): MenuDef[] {
   let theme: ThemeMode = loadTheme()
   const setTheme = (m: ThemeMode) => () => {
     theme = m
@@ -40,7 +50,43 @@ export function buildMenus({ store, ui, vp, dialogs, view }: CommandDeps): MenuD
     store.dispatch(deleteActiveScene)
   }
 
+  const file = (): string => slug(store.getState().scenes[0]?.name ?? 'montaje')
+  const exportPdf = async (): Promise<void> => {
+    if (!vp || !fixtures) return toast('El PDF necesita la vista 3D, que este navegador no puede mostrar')
+    toast('Generando PDF…')
+    await new Promise((r) => setTimeout(r, 40))
+    try {
+      const { images, ratio } = await captureScenes(vp, store, fixtures)
+      downloadFile('escenas-luces.pdf', montajeToPdf(store.getState(), images, ratio), 'application/pdf')
+      toast('PDF generado')
+    } catch {
+      toast('No se pudo generar el PDF')
+    }
+  }
+  const restore = async (): Promise<void> => {
+    const text = await pickFile()
+    if (text === null) return
+    try {
+      const m = jsonToMontaje(text)
+      store.dispatch(replaceMontaje(m))
+      ui.clear()
+      vp?.rig.setView('sala', vp.sx, vp.sy, vp.sz)
+      toast('Copia restaurada')
+    } catch (e) {
+      toast(e instanceof MontajeError ? e.message : 'El archivo no es una copia válida.')
+    }
+  }
+
   return [
+    {
+      title: 'Archivo',
+      items: [
+        { label: 'Exportar PDF (una página por escena)', run: () => void exportPdf() },
+        { label: 'Exportar CSV para mesa u hoja de cálculo', run: () => downloadFile('escenas-luces.csv', montajeToCsv(store.getState()), 'text/csv;charset=utf-8') },
+        { label: 'Copia de seguridad (JSON)', run: () => downloadFile(`${file()}-montaje.json`, montajeToJson(store.getState()), 'application/json') },
+        { label: 'Restaurar copia…', run: () => void restore() },
+      ],
+    },
     {
       title: 'Escena',
       items: [
