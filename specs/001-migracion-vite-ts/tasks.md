@@ -7,25 +7,25 @@ Formato: `- [ ] Txxx [P] [USn] descripción — ruta`. `[P]` = paralelizable.
 
 ## Fase 1: Setup
 
-- [ ] T001 Inicializar proyecto Vite + TypeScript vanilla con `package.json` (scripts `dev`, `build`, `build:single`, `test`, `lint`, `preview`) — package.json, index.html, vite.config.ts
-- [ ] T002 [P] Configurar TypeScript estricto (`strict`, `noUncheckedIndexedAccess`) — tsconfig.json
+- [x] T001 Inicializar proyecto Vite + TypeScript vanilla con `package.json` (scripts `dev`, `build`, `build:single`, `test`, `lint`, `preview`) — package.json, index.html, vite.config.ts
+- [x] T002 [P] Configurar TypeScript estricto (`strict`, `noUncheckedIndexedAccess`) — tsconfig.json
 - [ ] T003 [P] Configurar ESLint + Prettier — eslint.config.js, .prettierrc
-- [ ] T004 [P] Configurar Vitest con entorno jsdom para tests de UI puntuales — vitest.config.ts
+- [x] T004 [P] Configurar Vitest con entorno jsdom para tests de UI puntuales — vitest.config.ts
 - [ ] T005 Instalar dependencias: three, @types/three, jspdf, vite-plugin-pwa, vite-plugin-singlefile, @fontsource/barlow-condensed, @fontsource/jetbrains-mono — package.json
-- [ ] T006 Crear estructura de carpetas del plan (`src/model`, `src/storage`, `src/catalog`, `src/render3d`, `src/ui`, `src/export`, `src/styles`, `tests/unit`, `tests/fixtures`) — src/, tests/
-- [ ] T007 Workflow de CI: `npm ci` → `npm test` → `npm run build` → deploy a GitHub Pages en push a `main`; `base: '/mesa-de-luces/'` — .github/workflows/deploy.yml, vite.config.ts
+- [x] T006 Crear estructura de carpetas del plan (`src/model`, `src/storage`, `src/catalog`, `src/render3d`, `src/ui`, `src/export`, `src/styles`, `tests/unit`, `tests/fixtures`) — src/, tests/
+- [x] T007 Workflow de CI: `npm ci` → `npm test` → `npm run build` → deploy a GitHub Pages en push a `main`; `base: '/mesa-de-luces/'` — .github/workflows/deploy.yml, vite.config.ts
 
 ## Fase 2: Fundacional (bloquea todas las historias)
 
-- [ ] T008 Tipos del modelo v2: Montaje, Fixture, FixtureType, FixtureState, Scene, Actor, Vec3 según data-model.md (`Montaje.schemaVersion`, `Montaje.stage`, `Montaje.activeScene`, `FixtureState.intensity`, `FixtureState.color`, `FixtureState.beam`, `Fixture.extra`) — src/model/types.ts
-- [ ] T009 [P] Tabla de tipos de foco (nombre, apertura, intensidad, color por defecto, zonas válidas) portada del legacy `TYPES` y lista de geles `GELS` — src/model/fixture-types.ts
-- [ ] T010 [P] Catálogo de focos y búsqueda por texto (PAR, LED, perfil, suelo…) portado del legacy — src/catalog/catalog.ts
-- [ ] T011 Store mínimo: estado, `dispatch`, `subscribe`, selectores — src/model/store.ts
-- [ ] T012 Acciones puras de data-model.md § Transiciones (addFixture con posiciones por tipo como `addFx` legacy, removeFixture, moveFixture, setFixtureState multi, allOff, add/rename/delete/setActive scene, add/move/remove actor, resizeStage con escalado proporcional, importMontaje) — src/model/actions.ts
-- [ ] T013 Montaje por defecto equivalente a `seed()` legacy (15 focos, escenas iniciales, 3 personajes) — src/model/seed.ts
-- [ ] T014 Validador/normalizador de Montaje v2 según data-model.md § Reglas (Scene.states completos, `FixtureState.intensity` 0–100, `FixtureState.color` `#rrggbb`, ids únicos, `Montaje.counters`) — src/model/validate.ts
-- [ ] T015 [P] Tests de acciones, seed y validador — tests/unit/model.test.ts
-- [ ] T016 Tokens de diseño "Cabina" (color oscuro y claro, tipografía, espacio, radios, bisel) según contracts/design-tokens.md, fuentes autoalojadas — src/styles/tokens.css, src/styles/fonts.css, src/styles/base.css
+- [x] T008 Tipos del modelo v2: Montaje, Fixture, FixtureType, FixtureState, Scene, Actor, Vec3 según data-model.md (`Montaje.schemaVersion`, `Montaje.stage`, `Montaje.activeScene`, `FixtureState.intensity`, `FixtureState.color`, `FixtureState.beam`, `Fixture.extra`) — src/model/types.ts
+- [x] T009 [P] Tabla de tipos de foco (nombre, apertura, intensidad, color por defecto, zonas válidas) portada del legacy `TYPES` y lista de geles `GELS` — src/model/fixture-types.ts
+- [x] T010 [P] Catálogo de focos y búsqueda por texto (PAR, LED, perfil, suelo…) portado del legacy — src/catalog/catalog.ts
+- [x] T011 Store mínimo: estado, `dispatch`, `subscribe`, selectores — src/model/store.ts
+- [x] T012 Acciones puras de data-model.md § Transiciones (addFixture con posiciones por tipo como `addFx` legacy, removeFixture, moveFixture, setFixtureState multi, allOff, add/rename/delete/setActive scene, add/move/remove actor, resizeStage con escalado proporcional, importMontaje) — src/model/actions.ts
+- [x] T013 Montaje por defecto equivalente a `seed()` legacy (15 focos, escenas iniciales, 3 personajes) — src/model/seed.ts
+- [x] T014 Validador/normalizador de Montaje v2 según data-model.md § Reglas (Scene.states completos, `FixtureState.intensity` 0–100, `FixtureState.color` `#rrggbb`, ids únicos, `Montaje.counters`) — src/model/validate.ts
+- [x] T015 [P] Tests de acciones, seed y validador — tests/unit/model.test.ts
+- [x] T016 Tokens de diseño "Cabina" (color oscuro y claro, tipografía, espacio, radios, bisel) según contracts/design-tokens.md, fuentes autoalojadas — src/styles/tokens.css, src/styles/fonts.css, src/styles/base.css
 
 **Checkpoint**: modelo y tokens listos; `npm test` en verde.
 
