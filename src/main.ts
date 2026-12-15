@@ -24,6 +24,7 @@ import { mountTopbar } from './ui/shell/topbar'
 import { mountTour, type Tour } from './ui/shell/tour'
 import { mountBuildSheet, type BuildSheet } from './ui/shell/sheets/build'
 import { mountLightSheet } from './ui/shell/sheets/light'
+import { mountScenesSheet } from './ui/shell/sheets/scenes'
 import { mountExportSheet, mountPresentSheet } from './ui/shell/sheets/simple'
 import { loadPrefs, savePrefs } from './ui/prefs'
 import type { Closer } from './ui/keyboard'
@@ -86,7 +87,8 @@ if (app) {
       b.showCatalog()
     }
     mountLightSheet(shell.sheets.luz, store, ui, openCatalog)
-    mountSceneBar(shell.sheets.escenas, store)
+    const renderScenes = mountScenesSheet(shell.sheets.escenas, store, () => t.get() === 'escenas')
+    t.onChange((tool) => tool === 'escenas' && renderScenes())
     mountPresentSheet(shell.sheets.presentar, store)
     renderExport = mountExportSheet(shell.sheets.exportar, () => commands)
     t.onChange((tool) => tool === 'exportar' && renderExport())

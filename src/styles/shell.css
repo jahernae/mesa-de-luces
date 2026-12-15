@@ -248,6 +248,7 @@
   cursor: default;
 }
 .btn2 {
+  white-space: nowrap;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -726,4 +727,65 @@
     bottom: 90px;
     transform: none;
   }
+}
+
+/* Hoja Escenas */
+.sc-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.sc-name input {
+  width: 200px;
+}
+.strip2 {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 4px 2px 8px;
+}
+.th2 {
+  flex: none;
+  width: 168px;
+  padding: 6px;
+  text-align: left;
+  background: var(--s2);
+  border: 2px solid transparent !important;
+  border-radius: 12px;
+  transition: transform var(--mv);
+}
+.th2:hover {
+  transform: translateY(-2px);
+}
+.shell .th2.on {
+  border-color: var(--ac) !important;
+}
+.th2 svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+.th2 b {
+  display: block;
+  font-size: 13px;
+  margin: 6px 4px 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.th2 .mu {
+  display: block;
+  font-size: 12px;
+  margin: 0 4px 2px;
+}
+
+/* La regla antigua de botones de solo icono no ve el texto: dentro del armazón manda .btn2 */
+.shell .btn2 {
+  display: inline-flex;
+  padding: 8px 14px;
+}
+.shell .rail button {
+  display: flex;
+  padding: 9px 2px;
 }

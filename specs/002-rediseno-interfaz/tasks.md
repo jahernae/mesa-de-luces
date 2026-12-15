@@ -76,9 +76,9 @@
 
 **Independent test**: quickstart § 5.
 
-- [ ] T025 [P] [US5] Tests de miniaturas: una mancha por foco encendido con su color, ninguna con focos apagados, personajes presentes, determinista — tests/unit/thumbnails.test.ts
-- [ ] T026 [US5] `thumbnailSvg(montaje, i)` según research.md D3 — src/ui/thumbnails.ts
-- [ ] T027 [US5] Hoja Escenas: tira de miniaturas con debounce, activa visible, nueva (vacía/copia), duplicar, renombrar, eliminar con confirmación — src/ui/shell/sheets/scenes.ts
+- [x] T025 [P] [US5] Tests de miniaturas: una mancha por foco encendido con su color, ninguna con focos apagados, personajes presentes, determinista — tests/unit/thumbnails.test.ts
+- [x] T026 [US5] `thumbnailSvg(montaje, i)` según research.md D3 — src/ui/thumbnails.ts
+- [x] T027 [US5] Hoja Escenas: tira de miniaturas con debounce, activa visible, nueva (vacía/copia), duplicar, renombrar, eliminar con confirmación — src/ui/shell/sheets/scenes.ts
 
 ---
 
