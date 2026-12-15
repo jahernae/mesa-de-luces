@@ -10,6 +10,8 @@ import { ActorLayer } from './render3d/actors'
 import { FixtureLayer } from './render3d/fixtures'
 import { Interaction } from './render3d/interaction'
 import { hasWebGL, Viewport } from './render3d/scene'
+import { MAX_IMPORT_BYTES, TOO_BIG } from './export/json'
+import { MontajeError } from './model/validate'
 import { buildCommands } from './ui/commands'
 import { mountDialogs } from './ui/dialogs'
 import { mountKeyboard } from './ui/keyboard'
@@ -34,11 +36,17 @@ import { mountViewControls } from './ui/view-controls'
 
 /** Selector de archivo de texto; resuelve `null` si se cancela. */
 function pickFile(): Promise<string | null> {
-  return new Promise((resolve) => {
+  return new Promise((resolve, reject) => {
     const input = document.createElement('input')
     input.type = 'file'
     input.accept = '.json,application/json'
-    input.addEventListener('change', () => resolve(input.files?.[0] ? input.files[0].text() : null))
+    input.addEventListener('change', () => {
+      const file = input.files?.[0]
+      if (!file) return resolve(null)
+      // Un archivo enorme no se llega a leer: no puede ser una copia de la aplicación.
+      if (file.size > MAX_IMPORT_BYTES) return reject(new MontajeError(TOO_BIG))
+      resolve(file.text())
+    })
     input.addEventListener('cancel', () => resolve(null))
     input.click()
   })

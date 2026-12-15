@@ -91,9 +91,9 @@ export function buildCommands(d: CommandDeps): Command[] {
     }
   }
   const restore = async (): Promise<void> => {
-    const text = await pickFile()
-    if (text === null) return
     try {
+      const text = await pickFile()
+      if (text === null) return
       const m = jsonToMontaje(text)
       store.dispatch(replaceMontaje(m))
       ui.clear()
