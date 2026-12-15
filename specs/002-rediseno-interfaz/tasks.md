@@ -35,8 +35,8 @@
 
 **Independent test**: quickstart § 3.
 
-- [ ] T012 [US3] Botones Deshacer/Rehacer con estado desactivado en la interfaz actual — src/ui/layout.ts, src/main.ts
-- [ ] T013 [US3] Limpiar la selección y cerrar inspectores si el foco o personaje seleccionado desaparece tras deshacer — src/ui/ui-state.ts, src/main.ts
+- [x] T012 [US3] Botones Deshacer/Rehacer con estado desactivado en la interfaz actual — src/ui/layout.ts, src/main.ts
+- [x] T013 [US3] Limpiar la selección y cerrar inspectores si el foco o personaje seleccionado desaparece tras deshacer — src/ui/ui-state.ts, src/main.ts
 
 ---
 
@@ -44,8 +44,8 @@
 
 **Independent test**: quickstart § 6.
 
-- [ ] T014 [US6] Diálogo del buscador: campo, lista filtrada, flechas, Enter, Esc, atajo mostrado, roles ARIA combobox/listbox, foco devuelto — src/ui/shell/palette.ts, src/styles/shell.css
-- [ ] T015 [US6] Botón de búsqueda en la barra actual y comando `buscar` — src/ui/layout.ts, src/ui/commands.ts
+- [x] T014 [US6] Diálogo del buscador: campo, lista filtrada, flechas, Enter, Esc, atajo mostrado, roles ARIA combobox/listbox, foco devuelto — src/ui/shell/palette.ts, src/styles/shell.css
+- [x] T015 [US6] Botón de búsqueda en la barra actual y comando `buscar` — src/ui/layout.ts, src/ui/commands.ts
 
 ---
 

@@ -33,7 +33,9 @@ export function mountSceneBar(root: HTMLElement, store: Store): void {
     else if (b.dataset.a === 'next') store.dispatch(setActiveScene(m.activeScene + 1))
     else if (b.dataset.i !== undefined) store.dispatch(setActiveScene(+b.dataset.i))
   })
-  name.addEventListener('input', () => store.dispatch(renameScene(store.getState().activeScene, name.value), { group: `scene-name:${store.getState().activeScene}` }))
+  name.addEventListener('input', () =>
+    store.dispatch(renameScene(store.getState().activeScene, name.value), { group: `scene-name:${store.getState().activeScene}` }),
+  )
 
   store.subscribe(render)
   render()

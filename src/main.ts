@@ -3,6 +3,7 @@ import './styles/tokens.css'
 import './styles/base.css'
 import './styles/layout.css'
 import './styles/components.css'
+import './styles/shell.css'
 import { createSeedMontaje } from './model/seed'
 import { createStore } from './model/store'
 import { autosave, keepBrokenCopy, loadMontaje } from './storage/persistence'
@@ -16,6 +17,8 @@ import { mountKeyboard } from './ui/keyboard'
 import { buildLayout } from './ui/layout'
 import { mountMenu } from './ui/menu'
 import { mountPwa } from './ui/pwa'
+import { mountPalette } from './ui/shell/palette'
+import { mountQuickActions } from './ui/shell/quick'
 import { mountPanel } from './ui/panel'
 import { mountActorsPanel } from './ui/panel-actors'
 import { mountCatalogPanel } from './ui/panel-catalog'
@@ -103,7 +106,21 @@ if (app) {
   }
 
   mountPwa((fn) => (installFn = fn))
-  const commands = buildCommands({ store, ui, vp, dialogs, view: layout.view, fixtures: fixtureLayer, pickFile, install: () => installFn })
+  const commands = buildCommands({
+    store,
+    ui,
+    vp,
+    dialogs,
+    view: layout.view,
+    fixtures: fixtureLayer,
+    pickFile,
+    install: () => installFn,
+    openPalette: () => palette.open(),
+  })
+  const palette = mountPalette(() => commands)
+  mountQuickActions(layout.quick, store, () => palette.open())
+  // Si deshacer quita un foco seleccionado, se limpia la selección.
+  store.subscribe((m) => ui.prune(new Set(m.fixtures.map((f) => f.id))))
   const menu = mountMenu(layout.menu, () => commandsToMenus(commands))
-  mountKeyboard(ui, [dialogs.close, menu.close], () => commands)
+  mountKeyboard(ui, [palette.close, dialogs.close, menu.close], () => commands)
 }

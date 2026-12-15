@@ -1,0 +1,122 @@
+/* Piezas de la interfaz nueva (spec 002). */
+
+/* Botones rápidos junto al menú actual */
+.menus {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.quick {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.qb {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border-color: transparent;
+  box-shadow: none;
+}
+.qb:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.qb kbd,
+.pal kbd {
+  font: 11px/1.4 var(--f-mono, ui-monospace, monospace);
+  color: var(--c-muted);
+  border: 1px solid var(--c-line);
+  border-radius: 5px;
+  padding: 0 5px;
+}
+
+/* Buscador de acciones */
+.pal-ov {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  background: rgb(0 0 0 / 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 12vh;
+}
+.pal-ov[hidden] {
+  display: none;
+}
+.pal {
+  width: min(560px, 92vw);
+  background: var(--c-panel);
+  color: var(--c-text);
+  border: 1px solid var(--c-line-strong);
+  border-radius: 16px;
+  box-shadow: 0 20px 50px rgb(0 0 0 / 0.45);
+  overflow: hidden;
+  font-family: 'Inter Variable', system-ui, sans-serif;
+  animation: pal-in 0.15s cubic-bezier(0.2, 0, 0, 1);
+}
+@keyframes pal-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+.pal-in {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--c-line);
+  color: var(--c-muted);
+}
+.pal-in input {
+  flex: 1;
+  border: 0;
+  background: none;
+  color: var(--c-text);
+  font:
+    17px/1 'Inter Variable',
+    system-ui,
+    sans-serif;
+  padding: 16px 0;
+  outline: none;
+  box-shadow: none;
+}
+.pal ul {
+  list-style: none;
+  margin: 0;
+  padding: 6px;
+  max-height: 50vh;
+  overflow: auto;
+}
+.pal li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 15px;
+}
+.pal li[aria-selected='true'] {
+  background: var(--c-panel-2);
+  box-shadow: inset 3px 0 var(--c-amber);
+}
+.pal-g {
+  color: var(--c-muted);
+  font-size: 13px;
+}
+.pal-empty {
+  color: var(--c-muted);
+  cursor: default;
+}
+@media (max-width: 700px) {
+  .qs span,
+  .qs kbd {
+    display: none;
+  }
+}
