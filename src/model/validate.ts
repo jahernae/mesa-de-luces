@@ -1,4 +1,4 @@
-import { defaultState, STAGE_LIMITS } from './actions'
+import { CHANNEL_MAX, defaultState, STAGE_LIMITS } from './actions'
 import { ACTOR_COLORS, MAX_FIXTURES, typeDef } from './fixture-types'
 import { SCHEMA_VERSION, type Actor, type Fixture, type FixtureState, type Montaje, type Scene, type Vec2, type Vec3 } from './types'
 
@@ -57,6 +57,7 @@ function fixture(raw: unknown, i: number): Fixture {
     id: str(o.id, `foco ${i + 1}: id`),
     type: str(o.type, `foco ${i + 1}: tipo`),
     name: name(o.name, `Foco ${i + 1}`),
+    channel: Number.isInteger(o.channel) && (o.channel as number) >= 1 && (o.channel as number) <= CHANNEL_MAX ? (o.channel as number) : 0,
     position: vec3(o.position, `foco ${i + 1}: posición`),
     target: vec3(o.target, `foco ${i + 1}: punto de mira`),
   }
@@ -116,7 +117,8 @@ export function normalizeMontaje(raw: unknown): Montaje {
   if (isNum(o.schemaVersion) && o.schemaVersion > SCHEMA_VERSION) {
     throw new MontajeError('Este archivo se creó con una versión más nueva de la aplicación.')
   }
-  if (o.schemaVersion !== SCHEMA_VERSION) throw new MontajeError('Formato de montaje no reconocido.')
+  // La versión 2 solo difiere en que los focos no tienen canal: se asignan abajo.
+  if (o.schemaVersion !== SCHEMA_VERSION && o.schemaVersion !== 2) throw new MontajeError('Formato de montaje no reconocido.')
 
   const st = obj(o.stage, 'escenario')
   const raw3 = { width: num(st.width, 'ancho'), depth: num(st.depth, 'fondo'), height: num(st.height, 'alto') }
@@ -138,6 +140,19 @@ export function normalizeMontaje(raw: unknown): Montaje {
   if (fixtures.length === 0) throw new MontajeError('El montaje no tiene ningún foco.')
   if (new Set(fixtures.map((f) => f.id)).size !== fixtures.length) {
     throw new MontajeError('Datos no válidos: hay focos con el mismo id.')
+  }
+  // Canales: se conservan los válidos y únicos; el resto recibe el menor libre, en orden.
+  const used = new Set<number>()
+  const fix: Fixture[] = []
+  for (const f of fixtures) {
+    if (f.channel && !used.has(f.channel)) used.add(f.channel)
+    else fix.push(f)
+  }
+  let free = 1
+  for (const f of fix) {
+    while (used.has(free)) free++
+    f.channel = free
+    used.add(free)
   }
 
   const rawScenes = arr(o.scenes, 'escenas')
