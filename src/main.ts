@@ -21,6 +21,7 @@ import { mountPalette } from './ui/shell/palette'
 import { mountQuickActions } from './ui/shell/quick'
 import { buildShell, mountTools, type Tools } from './ui/shell/shell'
 import { mountTopbar } from './ui/shell/topbar'
+import { mountTour, type Tour } from './ui/shell/tour'
 import { mountBuildSheet, type BuildSheet } from './ui/shell/sheets/build'
 import { mountLightSheet } from './ui/shell/sheets/light'
 import { mountExportSheet, mountPresentSheet } from './ui/shell/sheets/simple'
@@ -70,6 +71,7 @@ if (app) {
   let tools: Tools | null = null
   let build: BuildSheet | null = null
   let renderExport = (): void => {}
+  let tour: Tour | null = null
 
   if (v2) {
     const shell = buildShell(app)
@@ -95,7 +97,9 @@ if (app) {
       onTitle: (title) => savePrefs({ title }),
       openPalette: () => palette.open(),
     })
-    closers.push(...pops.map((p) => p.close), () => b.back())
+    tour = mountTour(shell.root, () => savePrefs({ tourSeen: true }))
+    closers.push(...pops.map((p) => p.close), () => b.back(), tour.close)
+    if (!prefs.tourSeen) tour.open()
     // Elegir un foco en el escenario abre la hoja Luz (en Montar se queda para moverlo).
     let lastPrimary: string | null = null
     ui.subscribe(() => {
@@ -174,6 +178,7 @@ if (app) {
     pickFile,
     install: () => installFn,
     openPalette: () => palette.open(),
+    openTour: tour ? () => tour?.open() : undefined,
     setTool: tools ? (t) => tools?.set(t) : undefined,
     openCatalog: tools && b ? () => (tools?.set('montar'), b.showCatalog()) : undefined,
   })

@@ -688,3 +688,42 @@
     display: none;
   }
 }
+
+/* Guía de primer uso */
+.tour {
+  position: fixed;
+  left: 96px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 50;
+  width: min(380px, calc(100vw - 120px));
+  padding: 18px 20px;
+  color: var(--tx);
+  font-family: var(--f-ui);
+  animation: pal-in var(--mv);
+}
+.tour h2 {
+  margin: 0 0 6px;
+  font-size: 18px;
+}
+.tour p {
+  margin: 0 0 14px;
+}
+.tour .tour-n {
+  margin: 0 0 4px;
+  font-size: 13px;
+}
+.tour-mark {
+  outline: 3px solid var(--ac);
+  outline-offset: 2px;
+}
+@media (max-width: 700px) {
+  .tour {
+    left: 10px;
+    right: 10px;
+    width: auto;
+    top: auto;
+    bottom: 90px;
+    transform: none;
+  }
+}

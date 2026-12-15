@@ -57,8 +57,8 @@
 - [x] T017 [US1] Carril: 5 herramientas, `aria-current`, cerrar al pulsar la activa o Esc, recordar herramienta en `UiPrefs.tool`; carril inferior en ≤ 700 px — src/ui/shell/rail.ts, src/styles/shell.css
 - [x] T018 [US1] Menú "más" desde los comandos con `menu: true` — src/ui/shell/topbar.ts
 - [x] T019 [US1] Hoja Montar: añadir foco (abre galería), lista compacta de focos y personajes, añadir/quitar personaje — src/ui/shell/sheets/build.ts
-- [ ] T020 [US1] Estados vacíos con botón de acción (sin focos, sin personajes, escena sin focos encendidos) — src/ui/shell/sheets/*.ts
-- [ ] T021 [US1] Guía de primer uso de 3 pasos, saltable, `UiPrefs.tourSeen`, reabrible con `ayuda.guia` — src/ui/shell/tour.ts
+- [x] T020 [US1] Estados vacíos con botón de acción (sin focos, sin personajes, escena sin focos encendidos) — src/ui/shell/sheets/*.ts
+- [x] T021 [US1] Guía de primer uso de 3 pasos, saltable, `UiPrefs.tourSeen`, reabrible con `ayuda.guia` — src/ui/shell/tour.ts
 
 ---
 

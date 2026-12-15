@@ -42,7 +42,11 @@ export function mountLightSheet(root: HTMLElement, store: Store, ui: UiState, op
     }
     if (!f) {
       root.innerHTML = `
-        <p class="hint2">Elige un foco en el escenario o aquí para ajustar su luz en esta escena.</p>
+        <p class="hint2">${
+          Object.values(getActive(m).states).some((s) => s.on)
+            ? 'Elige un foco en el escenario o aquí para ajustar su luz en esta escena.'
+            : 'En esta escena no hay ninguna luz encendida. Elige un foco para encenderlo.'
+        }</p>
         <div class="chips2">${chips()}</div>
         <div class="acts"><button type="button" class="btn2" data-a="off">Apagar todos</button></div>`
       return
