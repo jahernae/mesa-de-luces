@@ -133,7 +133,7 @@ export function mountFixturesPanel(root: HTMLElement, store: Store, ui: UiState)
     else if (k === 'a') patch.beam = +t.value
     else if (k === 'tx') patch.target = { x: +t.value }
     else if (k === 'tz') patch.target = { z: +t.value }
-    store.dispatch(setFixtureState([...ui.selected], patch))
+    store.dispatch(setFixtureState([...ui.selected], patch), { group: `fx:${k}:${[...ui.selected].join(',')}` })
     const out = t.parentElement?.querySelector('output')
     if (out) out.textContent = t.value + (UNITS[k] ?? '')
   })
