@@ -22,9 +22,9 @@
 - [x] T005 Historial según data-model.md § Historial (`History.past`, `History.future`, `History.lastGroup`) — src/model/history.ts
 - [x] T006 Integrar el historial en el store: `dispatch(action, { group?, record? })`, `undo()`, `redo()`, `canUndo()`, `canRedo()`; compatibilidad con llamadas actuales — src/model/store.ts
 - [x] T007 Marcar navegación de escena como no registrable y agrupar gestos continuos (arrastres 3D, deslizadores) — src/render3d/interaction.ts, src/ui/panel-fixtures.ts, src/ui/panel-actors.ts, src/ui/scene-bar.ts
-- [ ] T008 Tests del registro de comandos: todo id de contracts/commands.md existe; filtro sin mayúsculas ni tildes; `enabled` respetado — tests/unit/commands.test.ts
-- [ ] T009 Registro de comandos `Command[]` según data-model.md § Comando y contracts/commands.md; el menú actual se genera desde el registro — src/ui/commands.ts, src/ui/menu.ts
-- [ ] T010 Atajos globales desde el registro (Ctrl/Cmd+Z, Ctrl+Mayús+Z, Ctrl+Y, Ctrl+K, flechas, Supr, 1–5), ignorados en campos de texto — src/ui/keyboard.ts
+- [x] T008 Tests del registro de comandos: todo id de contracts/commands.md existe; filtro sin mayúsculas ni tildes; `enabled` respetado — tests/unit/commands.test.ts
+- [x] T009 Registro de comandos `Command[]` según data-model.md § Comando y contracts/commands.md; el menú actual se genera desde el registro — src/ui/commands.ts, src/ui/menu.ts
+- [x] T010 Atajos globales desde el registro (Ctrl/Cmd+Z, Ctrl+Mayús+Z, Ctrl+Y, Ctrl+K, flechas, Supr, 1–5), ignorados en campos de texto — src/ui/keyboard.ts
 - [ ] T011 Nuevos tokens según contracts/design-tokens.md, aplicados a la interfaz actual sin romperla — src/styles/tokens.css, src/styles/base.css
 
 **Checkpoint**: deshacer/rehacer y Ctrl+K funcionan en la interfaz actual; tests en verde.

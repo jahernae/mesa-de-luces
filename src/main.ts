@@ -10,7 +10,7 @@ import { ActorLayer } from './render3d/actors'
 import { FixtureLayer } from './render3d/fixtures'
 import { Interaction } from './render3d/interaction'
 import { hasWebGL, Viewport } from './render3d/scene'
-import { buildMenus } from './ui/commands'
+import { buildCommands, commandsToMenus } from './ui/commands'
 import { mountDialogs } from './ui/dialogs'
 import { mountKeyboard } from './ui/keyboard'
 import { buildLayout } from './ui/layout'
@@ -103,9 +103,7 @@ if (app) {
   }
 
   mountPwa((fn) => (installFn = fn))
-  const menu = mountMenu(
-    layout.menu,
-    buildMenus({ store, ui, vp, dialogs, view: layout.view, fixtures: fixtureLayer, pickFile, install: () => installFn }),
-  )
-  mountKeyboard(ui, [dialogs.close, menu.close])
+  const commands = buildCommands({ store, ui, vp, dialogs, view: layout.view, fixtures: fixtureLayer, pickFile, install: () => installFn })
+  const menu = mountMenu(layout.menu, () => commandsToMenus(commands))
+  mountKeyboard(ui, [dialogs.close, menu.close], () => commands)
 }

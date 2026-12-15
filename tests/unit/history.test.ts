@@ -1,5 +1,15 @@
 import { describe, expect, it } from 'vitest'
-import { addFixture, addScene, allOff, deleteActiveScene, renameScene, replaceMontaje, resizeStage, setActiveScene, setFixtureState } from '../../src/model/actions'
+import {
+  addFixture,
+  addScene,
+  allOff,
+  deleteActiveScene,
+  renameScene,
+  replaceMontaje,
+  resizeStage,
+  setActiveScene,
+  setFixtureState,
+} from '../../src/model/actions'
 import { HISTORY_LIMIT } from '../../src/model/history'
 import { createSeedMontaje } from '../../src/model/seed'
 import { createStore } from '../../src/model/store'
@@ -44,8 +54,16 @@ describe('historial', () => {
     const start = store.getState()
     const ids = start.fixtures.map((f) => f.id)
     const steps = [
-      allOff, addScene('copy'), renameScene(0, 'Uno'), resizeStage(20, 14, 9), addFixture('par64'),
-      setFixtureState([ids[0]!], { intensity: 10 }), addScene('blank'), deleteActiveScene, setFixtureState([ids[1]!], { color: '#ff0000' }), addFixture('fresnel'),
+      allOff,
+      addScene('copy'),
+      renameScene(0, 'Uno'),
+      resizeStage(20, 14, 9),
+      addFixture('par64'),
+      setFixtureState([ids[0]!], { intensity: 10 }),
+      addScene('blank'),
+      deleteActiveScene,
+      setFixtureState([ids[1]!], { color: '#ff0000' }),
+      addFixture('fresnel'),
     ]
     for (let i = 0; i < 20; i++) {
       store.dispatch(steps[i % steps.length]!)

@@ -7,6 +7,7 @@ export interface MenuItem {
   kbd?: string
   /** Si devuelve `true`, el elemento aparece marcado. */
   checked?: () => boolean
+  disabled?: boolean
 }
 
 export interface MenuDef {
@@ -15,10 +16,12 @@ export interface MenuDef {
 }
 
 /** Barra de menús desplegables. Devuelve `close`, que cierra el menú abierto y dice si había alguno. */
-export function mountMenu(root: HTMLElement, menus: MenuDef[]): { close: () => boolean } {
+export function mountMenu(root: HTMLElement, source: MenuDef[] | (() => MenuDef[])): { close: () => boolean } {
   let open: number | null = null
+  let menus: MenuDef[] = []
 
   const render = (): void => {
+    menus = typeof source === 'function' ? source() : source
     root.innerHTML = menus
       .map((m, i) => {
         const items =
@@ -28,7 +31,7 @@ export function mountMenu(root: HTMLElement, menus: MenuDef[]): { close: () => b
                 .map((it, j) =>
                   it === '-'
                     ? '<hr>'
-                    : `<button type="button" role="menuitem" data-i="${i}" data-j="${j}">` +
+                    : `<button type="button" role="menuitem" data-i="${i}" data-j="${j}"${it.disabled ? ' disabled' : ''}>` +
                       `${it.checked?.() ? '✓ ' : ''}${esc(it.label)}${it.kbd ? `<kbd>${esc(it.kbd)}</kbd>` : ''}</button>`,
                 )
                 .join('') +

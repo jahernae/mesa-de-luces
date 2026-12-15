@@ -40,5 +40,8 @@ export function undo(h: History, current: Montaje): { history: History; state: M
 export function redo(h: History, current: Montaje): { history: History; state: Montaje } | null {
   const next = h.future[0]
   if (!next) return null
-  return { history: { past: [...h.past, current].slice(-HISTORY_LIMIT), future: h.future.slice(1) }, state: keepScene(next, current.activeScene) }
+  return {
+    history: { past: [...h.past, current].slice(-HISTORY_LIMIT), future: h.future.slice(1) },
+    state: keepScene(next, current.activeScene),
+  }
 }

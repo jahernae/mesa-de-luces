@@ -1,7 +1,7 @@
 import { icon } from './icons'
 import { renameScene, setActiveScene } from '../model/actions'
 import type { Store } from '../model/store'
-import { esc, isTyping, q } from './dom'
+import { esc, q } from './dom'
 
 /** Barra inferior: escena anterior/siguiente, memorias de escena y nombre de la activa. */
 export function mountSceneBar(root: HTMLElement, store: Store): void {
@@ -34,12 +34,6 @@ export function mountSceneBar(root: HTMLElement, store: Store): void {
     else if (b.dataset.i !== undefined) store.dispatch(setActiveScene(+b.dataset.i))
   })
   name.addEventListener('input', () => store.dispatch(renameScene(store.getState().activeScene, name.value), { group: `scene-name:${store.getState().activeScene}` }))
-  document.addEventListener('keydown', (e) => {
-    if (isTyping(e.target)) return
-    const m = store.getState()
-    if (e.key === 'ArrowLeft') store.dispatch(setActiveScene(m.activeScene - 1))
-    else if (e.key === 'ArrowRight') store.dispatch(setActiveScene(m.activeScene + 1))
-  })
 
   store.subscribe(render)
   render()
