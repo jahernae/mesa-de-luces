@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import { actorBounds, getActive, moveActor, moveFixture } from '../model/actions'
+import { actorBounds, getActive, moveActor, moveFixture, setFixtureState } from '../model/actions'
 import { typeDef } from '../model/fixture-types'
 import type { Store } from '../model/store'
 import type { UiState } from '../ui/ui-state'
@@ -9,6 +9,8 @@ import { placeAt, rayFromClient, type Spot } from './placement'
 import type { Viewport } from './scene'
 
 const MOVED = 6
+/** Radio (m) alrededor del punto de mira en el que se puede agarrar para arrastrarlo. */
+const AIM_GRAB = 0.9
 
 interface Drag {
   pan: boolean
@@ -21,6 +23,8 @@ interface Drag {
   /** Se pulsó con Mayús/Ctrl o en modo múltiple. */
   mod: boolean
   actorPos?: { x: number; z: number }
+  /** Foco cuyo punto de mira se está arrastrando. */
+  aim?: string
   fixturePos?: Spot
 }
 
@@ -76,7 +80,40 @@ export class Interaction {
     return (hit?.object.userData.aid as string | undefined) ?? null
   }
 
+  private floorPoint(e: { clientX: number; clientY: number }): THREE.Vector3 | null {
+    const p = new THREE.Vector3()
+    return rayFromClient(this.vp, e.clientX, e.clientY).ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), p)
+  }
+
+  /** ¿El puntero está sobre el punto de mira (círculo ámbar) del foco principal? */
+  private hitAim(e: { clientX: number; clientY: number }): string | null {
+    const id = this.ui.primary
+    if (!id || this.ui.arm) return null
+    const s = getActive(this.store.getState()).states[id]
+    const p = this.floorPoint(e)
+    if (!s || !p) return null
+    return Math.hypot(p.x - s.target.x, p.z - s.target.z) <= AIM_GRAB ? id : null
+  }
+
+  private dragAim(e: PointerEvent, id: string): void {
+    const p = this.floorPoint(e)
+    if (!p) return
+    const { width: w, depth: dd } = this.store.getState().stage
+    // Mismos límites que los deslizadores de la hoja Luz.
+    const x = +Math.max(-w / 2, Math.min(w / 2, p.x)).toFixed(2)
+    const z = +Math.max(-0.6 * dd, Math.min(0.72 * dd + 1, p.z)).toFixed(2)
+    this.store.dispatch(setFixtureState([id], { target: { x, z } }), { group: `aim:${id}` })
+  }
+
   private down = (e: PointerEvent): void => {
+    const aim = e.button === 0 && !e.shiftKey ? this.hitAim(e) : null
+    if (aim) {
+      this.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY })
+      this.drag = { pan: false, x: e.clientX, y: e.clientY, moved: 0, actor: null, fixture: null, mod: false, aim }
+      this.vp.canvas.setPointerCapture(e.pointerId)
+      this.vp.canvas.style.cursor = 'grabbing'
+      return
+    }
     const actor = this.hitActor(e)
     const fixture = !actor && !this.ui.arm ? this.hitFixture(e) : null
     this.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY })
@@ -120,7 +157,9 @@ export class Interaction {
     d.x = e.clientX
     d.y = e.clientY
     d.moved += Math.abs(dx) + Math.abs(dy)
-    if (d.actor) {
+    if (d.aim) {
+      if (d.moved >= MOVED) this.dragAim(e, d.aim)
+    } else if (d.actor) {
       if (d.moved >= MOVED) this.dragActor(e, d)
     } else if (d.fixture) {
       if (d.moved >= MOVED) this.dragFixture(e, d)
@@ -135,6 +174,7 @@ export class Interaction {
     const d = this.drag
     this.drag = null
     if (!d) return
+    if (d.aim) return
     const click = d.moved < MOVED
 
     if (click && this.ui.arm) {
@@ -193,7 +233,7 @@ export class Interaction {
       cv.style.cursor = spot ? 'copy' : 'not-allowed'
       return
     }
-    cv.style.cursor = this.hitFixture(e) || this.hitActor(e) ? 'pointer' : 'grab'
+    cv.style.cursor = this.hitAim(e) ? 'move' : this.hitFixture(e) || this.hitActor(e) ? 'pointer' : 'grab'
   }
 
   private dragActor(e: PointerEvent, d: Drag): void {

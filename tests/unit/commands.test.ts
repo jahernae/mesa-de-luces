@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest'
 import { createSeedMontaje } from '../../src/model/seed'
 import { createStore } from '../../src/model/store'
 import { searchCommands } from '../../src/ui/command-search'
-import { buildCommands, matchesShortcut, type CommandDeps } from '../../src/ui/commands'
+import { buildCommands, matchesShortcut, shortcutLabel, type CommandDeps } from '../../src/ui/commands'
 import type { Dialogs } from '../../src/ui/dialogs'
 import { UiState } from '../../src/ui/ui-state'
 
@@ -90,6 +90,11 @@ describe('buscador de acciones', () => {
 })
 
 describe('atajos', () => {
+  it('etiqueta legible, también para la tecla +', () => {
+    expect(shortcutLabel('+')).toBe('+')
+    expect(shortcutLabel('Ctrl+Shift+Z')).toBe('Ctrl+Mayús+Z')
+    expect(shortcutLabel('ArrowLeft')).toBe('←')
+  })
   const ev = (key: string, mods: Partial<{ ctrlKey: boolean; metaKey: boolean; shiftKey: boolean; altKey: boolean }> = {}) => ({
     key,
     ctrlKey: false,

@@ -57,7 +57,7 @@ export function mountLightSheet(root: HTMLElement, store: Store, ui: UiState, op
     const { width: w, depth: d } = m.stage
     root.innerHTML = `
       <div class="subh"><b>${many ? `${ui.selected.size} focos` : esc(f.name)}</b>
-        <span class="mu">en «${esc(getActive(m).name)}»${many ? ' · los cambios se aplican a todos' : ''}</span>
+        <span class="mu">en «${esc(getActive(m).name)}»${many ? ' · los cambios se aplican a todos' : ' · arrastra el círculo del suelo para apuntarlo'}</span>
         <button type="button" class="lnk" data-a="clr">Elegir otro</button></div>
       <div class="cols2">
         <div>

@@ -370,7 +370,7 @@ const isMac = (): boolean => typeof navigator !== 'undefined' && /Mac|iPhone|iPa
 
 /** Texto de un atajo para mostrar: `Ctrl+Shift+Z` → `Ctrl+Mayús+Z` (o `⌘⇧Z` en Mac). */
 export function shortcutLabel(s: string): string {
-  const parts = s.split('+').map((p) => (p === '' ? '+' : p))
+  const parts = s === '+' ? ['+'] : s.endsWith('++') ? [...s.slice(0, -2).split('+'), '+'] : s.split('+')
   if (isMac()) return parts.map((p) => (p === 'Ctrl' ? '⌘' : p === 'Shift' ? '⇧' : (KEY_NAMES[p] ?? p))).join('')
   return parts.map((p) => KEY_NAMES[p] ?? p).join('+')
 }
