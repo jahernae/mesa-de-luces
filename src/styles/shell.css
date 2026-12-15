@@ -1013,3 +1013,6 @@
 #app.shell .rail .pop button:disabled {
   color: var(--mu);
 }
+.shell.more-open .sheet {
+  visibility: hidden;
+}

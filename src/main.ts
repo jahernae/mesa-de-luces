@@ -94,6 +94,8 @@ if (app) {
     onTitle: (title) => savePrefs({ title }),
     openPalette: () => palette.open(),
     moreButton: shell.more,
+    // Mientras el menú Más está abierto, la hoja de debajo se oculta para que no se vean dos paneles a la vez.
+    onMoreToggle: (open) => shell.root.classList.toggle('more-open', open),
   })
   const tour = mountTour(shell.root, () => savePrefs({ tourSeen: true }))
   closers.push(...pops.map((p) => p.close), () => b.back(), tour.close, exitPresent)

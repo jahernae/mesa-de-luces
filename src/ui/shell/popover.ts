@@ -14,6 +14,7 @@ export function mountPopover(
   button: HTMLButtonElement,
   items: () => Array<Command | '-'>,
   align: 'left' | 'right' | 'rail' = 'right',
+  onOpenChange?: (open: boolean) => void,
 ): Popover {
   const menu = document.createElement('div')
   menu.className = `pop glass pop-${align}`
@@ -36,12 +37,14 @@ export function mountPopover(
       .join('')
     menu.hidden = false
     button.setAttribute('aria-expanded', 'true')
+    onOpenChange?.(true)
     menu.querySelector<HTMLButtonElement>('button:not([disabled])')?.focus()
   }
   const close = (): boolean => {
     if (menu.hidden) return false
     menu.hidden = true
     button.setAttribute('aria-expanded', 'false')
+    onOpenChange?.(false)
     return true
   }
   button.addEventListener('click', () => (menu.hidden ? open() : close()))

@@ -12,6 +12,8 @@ export interface TopbarDeps {
   openPalette: () => void
   /** Botón "Más" del carril, que abre el menú de opciones. */
   moreButton: HTMLButtonElement
+  /** Se abre o se cierra el menú "Más". */
+  onMoreToggle?: (open: boolean) => void
 }
 
 /** Barra flotante: nombre del montaje, deshacer/rehacer y buscar. El menú "Más" se ancla al carril. */
@@ -50,7 +52,7 @@ export function mountTopbar(bar: HTMLElement, d: TopbarDeps): Popover[] {
   d.store.subscribe(sync)
   sync()
 
-  return [mountPopover(d.moreButton, () => commandMenu(d.commands(), (c) => c.menu === true), 'rail')]
+  return [mountPopover(d.moreButton, () => commandMenu(d.commands(), (c) => c.menu === true), 'rail', d.onMoreToggle)]
 }
 
 /** Lista de comandos para un menú, con separadores entre grupos. */
