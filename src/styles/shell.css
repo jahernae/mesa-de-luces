@@ -1017,7 +1017,7 @@
   visibility: hidden;
 }
 
-/* Montar: barra compacta; lo elegido se edita en una tarjeta junto al objeto */
+/* Montar: barra compacta con «+ Foco» y «+ Personaje» */
 .b-bar {
   display: flex;
   align-items: center;

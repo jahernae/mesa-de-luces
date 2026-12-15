@@ -182,7 +182,7 @@ if (app) {
     setTool: (tool) => t.set(tool),
     openCatalog,
   })
-  // El buscador añade «Elegir foco/personaje: …»; al elegir, el teclado pasa a su tarjeta.
+  // El buscador añade «Elegir foco/personaje: …»; al elegir, el teclado pasa a su hoja.
   const palette = mountPalette(() => [...commands, ...pickCommands(store, ui, () => setTimeout(focusSheet, 0))])
   renderExport()
   // Si deshacer quita un foco seleccionado, se limpia la selección.
