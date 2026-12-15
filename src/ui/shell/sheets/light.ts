@@ -12,7 +12,7 @@ const range = (k: string, label: string, min: number, max: number, step: number,
 const UNIT: Record<string, string> = { i: ' %', a: '°', tx: ' m', tz: ' m' }
 
 /** Hoja Luz: encendido, intensidad y color del foco elegido; el resto en "Más ajustes". */
-export function mountLightSheet(root: HTMLElement, store: Store, ui: UiState, openCatalog: () => void): void {
+export function mountLightSheet(root: HTMLElement, store: Store, ui: UiState, openCatalog: () => void): { showMore(): void } {
   let key = ''
   let more = false
 
@@ -152,4 +152,10 @@ export function mountLightSheet(root: HTMLElement, store: Store, ui: UiState, op
   store.subscribe(render)
   ui.subscribe(render)
   render()
+  return {
+    showMore: () => {
+      more = true
+      render()
+    },
+  }
 }

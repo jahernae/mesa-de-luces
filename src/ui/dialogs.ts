@@ -21,7 +21,7 @@ export function mountDialogs(store: Store): Dialogs {
       <ul>
         <li>Arrastra el escenario para girarlo; rueda o pellizco para zoom; Mayús, clic derecho o dos dedos para desplazar.</li>
         <li><b>Montar</b>: «+ Foco» abre el catálogo y «+ Personaje» añade uno. Al pulsar un foco o un personaje en el escenario aparece una tarjeta a su lado para editarlo o quitarlo. Para colocar un foco nuevo, arrastra un foco a una zona resaltada o púlsalo y luego pulsa la zona. Arrastra focos y personajes para moverlos.</li>
-        <li><b>Luz</b>: pulsa un foco para encenderlo y cambiar intensidad y color; arrastra el círculo ámbar del suelo para cambiar a dónde apunta; el resto está en «Más ajustes». Con Mayús o Ctrl eliges varios.</li>
+        <li><b>Luz</b>: al pulsar un foco aparece una tarjeta a su lado para encenderlo y cambiar intensidad y color; «Más ajustes» abre la hoja Luz; arrastra el círculo ámbar del suelo para cambiar a dónde apunta. Con Mayús o Ctrl eliges varios.</li>
         <li><b>Escenas</b>: crea, duplica y renombra escenas; <b>Presentar</b> las pasa a pantalla completa. Las flechas ← → cambian de escena.</li>
         <li><b>Ctrl+K</b> busca cualquier acción, <b>Ctrl+Z</b> deshace y <b>Ctrl+Mayús+Z</b> rehace. Las teclas 1–5 abren las herramientas y Esc cierra lo que esté abierto.</li>
       </ul>

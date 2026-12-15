@@ -1097,3 +1097,18 @@
 .pick-card .btn2.danger {
   color: #ff7b7b;
 }
+.pick-card .pc-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.pick-card .pc-row input[type='range'] {
+  flex: 1;
+  min-width: 110px;
+  accent-color: var(--ac);
+}
+.pick-card .pc-row output {
+  min-width: 42px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
