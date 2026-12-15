@@ -1,0 +1,146 @@
+/* Piezas comunes: diálogos, avisos, arrastre, controles sobre el escenario y paneles reutilizados. */
+
+/* Diálogos */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  display: grid;
+  place-items: center;
+  background: rgb(0 0 0 / 0.5);
+}
+.hbox {
+  background: var(--s1);
+  color: var(--tx);
+  border: 1px solid var(--ln);
+  border-radius: var(--rk);
+  box-shadow: var(--shadow);
+  padding: 20px 24px;
+  max-width: min(480px, 92vw);
+  animation: pal-in var(--mv);
+}
+.hbox h2 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+.hbox ul {
+  padding-left: 1.1em;
+  line-height: 1.55;
+}
+.hbox .row {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+.hbox .row button {
+  background: var(--s2);
+  font-weight: 600;
+  padding: 9px 16px;
+}
+.hbox .row button:first-child {
+  background: var(--ac);
+  color: var(--ac-ink);
+}
+.dims {
+  display: grid;
+  grid-template-columns: 1fr 100px;
+  gap: 8px;
+  align-items: center;
+  margin: 12px 0;
+}
+
+/* Aviso flotante */
+#toast {
+  position: fixed;
+  bottom: 96px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 60;
+  background: var(--tx);
+  color: var(--bg);
+  padding: 10px 16px;
+  border-radius: var(--rp);
+  box-shadow: var(--shadow);
+  font: 600 14px var(--f-ui);
+  max-width: 90vw;
+}
+
+/* Etiqueta que sigue al puntero al arrastrar un foco del catálogo */
+#dg {
+  position: fixed;
+  z-index: 50;
+  pointer-events: none;
+  background: var(--ac);
+  color: var(--ac-ink);
+  padding: 4px 10px;
+  border-radius: var(--rp);
+  font: 600 13px var(--f-ui);
+  transform: translate(12px, 12px);
+}
+
+/* Controles sobre el escenario */
+.vc {
+  position: absolute;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 13px;
+}
+.vc button {
+  padding: 6px 10px;
+  border-radius: var(--rc);
+}
+.vc-house label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.vc-house input {
+  width: 110px;
+}
+
+/* Etiquetas de zonas en el catálogo */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 4px;
+}
+.tags i {
+  font-style: normal;
+  font-size: 11.5px;
+  color: var(--mu);
+  border: 1px solid var(--ln);
+  border-radius: var(--rp);
+  padding: 0 7px;
+}
+.grip {
+  color: var(--mu);
+}
+
+/* Panel de personajes (hoja Montar) */
+.sl {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  margin: 6px 0 4px;
+}
+.sl input {
+  grid-column: 1 / -1;
+}
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex: none;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.25);
+}
+.sw input[type='color'] {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 2px dashed var(--mu);
+  border-radius: 50%;
+  background: none;
+}

@@ -1,0 +1,130 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Maqueta C · Carril y hojas</title><style>
+:root{--r:14px;--r-s:10px;--f:system-ui,'Segoe UI',Roboto,sans-serif;--ease:cubic-bezier(.2,0,0,1)}
+/* Dirección A: Estudio (oscura, acento ámbar) */
+body[data-d=a]{--bg:#0d0f13;--s1:#171a21;--s2:#20242d;--s3:#2a2f3a;--tx:#eceef2;--mu:#9097a5;--ac:#ffb23e;--ac-ink:#231500;--ln:#ffffff14;--sh:0 10px 30px #0008;--stage:#10131a}
+/* Dirección B: Lienzo (clara, acento azul) */
+body[data-d=b]{--bg:#eef0f4;--s1:#ffffff;--s2:#f3f4f7;--s3:#e5e8ee;--tx:#14171f;--mu:#5d6574;--ac:#2f5bff;--ac-ink:#fff;--ln:#14171f14;--sh:0 10px 30px #1b2a5a22;--stage:#dfe3ec}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.4 var(--f);background:var(--bg);color:var(--tx);height:100vh;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;border-radius:var(--r-s)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.app{position:relative;height:100vh;display:grid;grid-template-rows:56px 1fr}
+.top{display:flex;align-items:center;gap:8px;padding:0 14px;background:var(--s1);border-bottom:1px solid var(--ln);z-index:5}
+.logo{width:28px;height:28px;border-radius:8px;background:var(--ac);display:grid;place-items:center;color:var(--ac-ink);font-weight:700}
+.name{background:none;border:0;color:var(--tx);font:600 15px var(--f);padding:6px 8px;border-radius:8px;width:190px}
+.name:hover{background:var(--s2)}
+.sp{flex:1}
+.ib{width:36px;height:36px;display:grid;place-items:center;color:var(--mu)}
+.ib:hover{background:var(--s2);color:var(--tx)}
+.ib[disabled]{opacity:.35;cursor:default}
+.btn{padding:8px 14px;background:var(--s2);font-weight:600}
+.btn:hover{background:var(--s3)}
+.btn.pri{background:var(--ac);color:var(--ac-ink)}
+.btn.pri:hover{filter:brightness(1.07)}
+.kbd{font:12px ui-monospace,Consolas,monospace;color:var(--mu);border:1px solid var(--ln);padding:1px 6px;border-radius:6px;margin-left:6px}
+.stage{position:relative;background:var(--stage);overflow:hidden}
+.stage svg.scene{position:absolute;inset:0;width:100%;height:100%}
+.modes{position:absolute;top:14px;left:50%;transform:translateX(-50%);display:flex;gap:2px;padding:4px;background:var(--s1);border-radius:999px;box-shadow:var(--sh);border:1px solid var(--ln)}
+.modes button{padding:8px 18px;border-radius:999px;font-weight:600;color:var(--mu);display:flex;gap:8px;align-items:center;transition:all .18s var(--ease)}
+.modes button.on{background:var(--ac);color:var(--ac-ink)}
+.modes button:not(.on):hover{color:var(--tx);background:var(--s2)}
+.fab{position:absolute;left:18px;top:14px;box-shadow:var(--sh);display:flex;gap:8px;align-items:center;padding:11px 16px;border-radius:999px}
+.card{position:absolute;right:18px;top:70px;width:300px;background:var(--s1);border-radius:var(--r);box-shadow:var(--sh);border:1px solid var(--ln);padding:16px;animation:in .2s var(--ease)}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.card h3{margin:0;font-size:16px}
+.card small{color:var(--mu)}
+.row{display:flex;align-items:center;justify-content:space-between;margin:14px 0 6px}
+.lab{font-size:13px;color:var(--mu);font-weight:600}
+.val{font-variant-numeric:tabular-nums;font-weight:600}
+.sw{display:flex;gap:8px;flex-wrap:wrap}
+.sw i{width:28px;height:28px;border-radius:50%;cursor:pointer;box-shadow:inset 0 0 0 2px #0002}
+.sw i.on{outline:2px solid var(--tx);outline-offset:2px}
+input[type=range]{width:100%;accent-color:var(--ac);height:28px}
+.tog{width:44px;height:26px;border-radius:99px;background:var(--ac);position:relative}
+.tog::after{content:'';position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:50%;background:#fff}
+.more{width:100%;margin-top:14px;padding:9px;background:var(--s2);font-weight:600;color:var(--mu)}
+.strip{position:absolute;left:0;right:0;bottom:0;padding:12px 16px 16px;display:flex;gap:12px;align-items:flex-end;overflow-x:auto;background:linear-gradient(transparent,#00000040)}
+body[data-d=b] .strip{background:linear-gradient(transparent,#ffffff90)}
+.th{flex:none;width:150px;background:var(--s1);border-radius:12px;padding:6px;border:2px solid transparent;box-shadow:var(--sh);text-align:left;transition:transform .18s var(--ease)}
+.th:hover{transform:translateY(-3px)}
+.th.on{border-color:var(--ac)}
+.th svg{display:block;width:100%;height:72px;border-radius:8px}
+.th b{display:block;font-size:13px;margin:6px 4px 2px}
+.th span{font-size:12px;color:var(--mu);margin:0 4px 4px;display:block}
+.add{flex:none;width:150px;height:116px;border:2px dashed var(--ln);display:grid;place-items:center;color:var(--mu);font-weight:600;background:var(--s1)}
+.hint{position:absolute;left:50%;bottom:150px;transform:translateX(-50%);background:var(--s1);padding:10px 16px;border-radius:999px;box-shadow:var(--sh);color:var(--mu);font-size:14px;border:1px solid var(--ln)}
+.dsw{position:fixed;left:14px;bottom:158px;z-index:30;display:flex;gap:6px;background:#000c;padding:6px;border-radius:999px;font-size:13px;color:#fff}
+.dsw button{padding:7px 14px;border-radius:999px;color:#ddd}.dsw button.on{background:#fff;color:#000;font-weight:700}
+.ov{position:fixed;inset:0;background:#0009;display:none;place-items:center;z-index:20}
+.ov.show{display:grid}
+.gal{width:min(900px,94vw);max-height:84vh;background:var(--s1);border-radius:20px;padding:22px;overflow:auto;box-shadow:var(--sh);animation:in .2s var(--ease)}
+.gal header{display:flex;gap:12px;align-items:center;margin-bottom:14px}
+.gal h2{margin:0;font-size:20px;flex:1}
+.chips{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.chips button{padding:7px 14px;background:var(--s2);border-radius:99px;font-weight:600;color:var(--mu)}
+.chips button.on{background:var(--tx);color:var(--s1)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+.fx{background:var(--s2);border-radius:14px;padding:12px;text-align:left;transition:all .18s var(--ease);border:2px solid transparent}
+.fx:hover{border-color:var(--ac);transform:translateY(-2px)}
+.fx .pic{height:84px;border-radius:10px;background:var(--s3);display:grid;place-items:center;margin-bottom:10px}
+.fx b{display:block}.fx span{font-size:13px;color:var(--mu)}
+.pal{width:min(560px,92vw);background:var(--s1);border-radius:18px;box-shadow:var(--sh);overflow:hidden;align-self:start;margin-top:12vh;animation:in .15s var(--ease)}
+.pal input{width:100%;border:0;background:none;color:var(--tx);font:18px var(--f);padding:18px 20px;border-bottom:1px solid var(--ln)}
+.pal ul{list-style:none;margin:0;padding:8px}
+.pal li{padding:11px 14px;border-radius:10px;display:flex;justify-content:space-between;color:var(--tx)}
+.pal li.on{background:var(--s2)}
+.pal li span{color:var(--mu);font-size:13px}
+.present .tools{display:none}
+@media (max-width:700px){.modes button{padding:8px 11px}.modes button span.t{display:none}.card{right:8px;left:8px;width:auto;top:auto;bottom:140px}.name{width:110px}.btn .t{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.app{grid-template-rows:0 1fr}.top{display:none}
+.stage{position:absolute;inset:0}
+.pill{position:absolute;top:14px;left:84px;right:14px;display:flex;gap:8px;align-items:center;pointer-events:none}
+.pill>*{pointer-events:auto}
+.glass{background:var(--s1);border:1px solid var(--ln);box-shadow:var(--sh);border-radius:14px}
+.rail{position:absolute;left:14px;top:14px;bottom:14px;width:60px;display:flex;flex-direction:column;gap:4px;padding:8px 6px;z-index:6}
+.rail button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 2px;font-size:11px;font-weight:600;color:var(--mu);border-radius:12px;transition:all .18s var(--ease)}
+.rail button.on{background:var(--ac);color:var(--ac-ink)}
+.rail button:not(.on):hover{background:var(--s2);color:var(--tx)}
+.rail .sp{flex:1}
+.sheet{position:absolute;left:88px;right:14px;bottom:14px;padding:16px 18px;z-index:5;animation:in .2s var(--ease);max-height:46vh;overflow:auto}
+.sheet h3{margin:0 0 10px;font-size:16px;display:flex;justify-content:space-between;align-items:center}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px}
+.gal2{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px}
+.gal2 .fx{flex:none;width:170px}
+.sheet .strip{position:static;padding:0;background:none}
+.sheet .th{box-shadow:none;background:var(--s2)}
+.dsw{bottom:auto;top:78px;left:88px}
+@media (max-width:700px){.rail{top:auto;bottom:14px;left:14px;right:14px;width:auto;height:64px;flex-direction:row;justify-content:space-around}.rail .sp{display:none}.sheet{left:14px;bottom:90px}.pill{left:14px}}</style></head><body data-d="a"><div class="app"><header class="top"></header><main class="stage"><svg class="scene" id="scene" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" aria-label="Escenario 3D (ilustración)">
+      <defs>
+        <linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--s3)"/><stop offset="1" stop-color="var(--s2)"/></linearGradient>
+        <radialGradient id="b1"><stop offset="0" stop-color="#ffd9a0" stop-opacity=".9"/><stop offset="1" stop-color="#ffd9a0" stop-opacity="0"/></radialGradient>
+        <radialGradient id="b2"><stop offset="0" stop-color="#6b8cff" stop-opacity=".8"/><stop offset="1" stop-color="#6b8cff" stop-opacity="0"/></radialGradient>
+      </defs>
+      <rect width="1000" height="600" fill="var(--stage)"/>
+      <polygon points="260,190 740,190 760,230 240,230" fill="var(--s2)" opacity=".7"/>
+      <polygon points="200,250 800,250 930,470 70,470" fill="url(#fl)"/>
+      <g stroke="var(--ln)" stroke-width="1.2" opacity=".9"><path d="M285,250L190,470M370,250L330,470M455,250L470,470M540,250L610,470M625,250L750,470M710,250L890,470"/><path d="M180,300H820M150,360H850M110,420H890"/></g>
+      <ellipse cx="400" cy="395" rx="150" ry="50" fill="url(#b1)"/><ellipse cx="610" cy="380" rx="140" ry="46" fill="url(#b2)"/>
+      <g fill="var(--tx)" opacity=".92"><circle cx="395" cy="332" r="12"/><rect x="383" y="343" width="24" height="52" rx="12"/><circle cx="610" cy="320" r="11"/><rect x="599" y="330" width="22" height="48" rx="11"/></g>
+      <g id="fxs"><line x1="320" y1="120" x2="400" y2="330" stroke="#ffd9a0" stroke-opacity=".25" stroke-width="26"/><line x1="500" y1="120" x2="610" y2="320" stroke="#6b8cff" stroke-opacity=".25" stroke-width="26"/>
+      <g fill="var(--s1)" stroke="var(--tx)" stroke-width="1.5"><rect x="300" y="96" width="40" height="26" rx="6" id="sel" stroke="var(--ac)" stroke-width="3"/><rect x="480" y="96" width="40" height="26" rx="6"/><rect x="660" y="96" width="40" height="26" rx="6"/></g></g>
+      <line x1="120" y1="96" x2="880" y2="96" stroke="var(--mu)" stroke-width="3" opacity=".6"/>
+    </svg>
+<div class="pill"><input class="name glass" value="Obra de teatro · Acto I" aria-label="Nombre del montaje" style="width:220px;padding:10px 14px"><div class="sp"></div><div class="glass" style="display:flex;padding:3px"><button class="ib" aria-label="Deshacer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></svg></button><button class="ib" aria-label="Rehacer" disabled><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 000 12h3"/></svg></button></div><button class="btn glass">🔍<span class="kbd">Ctrl K</span></button><button class="btn pri" style="border-radius:14px">Exportar ▾</button></div>
+<nav class="rail glass" aria-label="Herramientas"><button data-t="montar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>Montar</button><button data-t="luz" class="on"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>Luz</button><button data-t="escenas"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8 5v14"/></svg>Escenas</button><button data-t="play"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4l13 8-13 8z"/></svg>Presentar</button><div class="sp"></div><button data-t="export"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 21h14"/></svg>Exportar</button></nav>
+<section class="sheet glass" id="sheet"></section></main></div><div class="dsw" role="group" aria-label="Tema"><button class="on" data-d="a">Oscuro</button><button data-d="b">Claro</button></div><script>const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+$$('.dsw button').forEach(b=>b.onclick=()=>{document.body.dataset.d=b.dataset.d;$$('.dsw button').forEach(x=>x.classList.toggle('on',x==b))});</script>
+<script>
+const S={
+montar:`<h3>Montar <button class="btn pri">＋ Personaje</button></h3><div class="gal2"><button class="fx"><div class="pic" style="height:64px"><svg width="44" height="32" viewBox="0 0 64 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" style="color:var(--mu)"><rect x="10" y="12" width="32" height="22" rx="6"/><path d="M42 16l12-6v28l-12-6"/></svg></div><b>Fresnel</b><span>Bordes difusos</span></button><button class="fx"><div class="pic" style="height:64px"><svg width="44" height="32" viewBox="0 0 64 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" style="color:var(--mu)"><rect x="10" y="12" width="32" height="22" rx="6"/><path d="M42 16l12-6v28l-12-6"/></svg></div><b>Recorte</b><span>Haz nítido</span></button><button class="fx"><div class="pic" style="height:64px"><svg width="44" height="32" viewBox="0 0 64 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" style="color:var(--mu)"><rect x="10" y="12" width="32" height="22" rx="6"/><path d="M42 16l12-6v28l-12-6"/></svg></div><b>PAR 64</b><span>Potente y ovalado</span></button><button class="fx"><div class="pic" style="height:64px"><svg width="44" height="32" viewBox="0 0 64 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" style="color:var(--mu)"><rect x="10" y="12" width="32" height="22" rx="6"/><path d="M42 16l12-6v28l-12-6"/></svg></div><b>Bañador</b><span>Fondo uniforme</span></button><button class="fx"><div class="pic" style="height:64px"><svg width="44" height="32" viewBox="0 0 64 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" style="color:var(--mu)"><rect x="10" y="12" width="32" height="22" rx="6"/><path d="M42 16l12-6v28l-12-6"/></svg></div><b>PAR LED</b><span>Color sin gelatinas</span></button><button class="fx"><div class="pic" style="height:64px"><svg width="44" height="32" viewBox="0 0 64 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" style="color:var(--mu)"><rect x="10" y="12" width="32" height="22" rx="6"/><path d="M42 16l12-6v28l-12-6"/></svg></div><b>Barra LED</b><span>Línea de color</span></button></div>`,
+luz:`<h3>Frontal 1 <small style="color:var(--mu);font-weight:400">escena 2</small></h3><div class="cols"><div><div class="row"><span class="lab">Encendido</span><span class="tog" role="switch" aria-checked="true" tabindex="0"></span></div>
+<div class="row"><span class="lab">Intensidad</span><span class="val" id="iv">70 %</span></div>
+<input type="range" min="0" max="100" value="70" aria-label="Intensidad" oninput="iv.textContent=this.value+' %'">
+</div><div><div class="row"><span class="lab">Color</span></div><div class="sw"><i style="background:#fff"></i><i style="background:#ffd9a0" class="on"></i><i style="background:#ff9a4d"></i><i style="background:#ff5a5a"></i><i style="background:#c47bff"></i><i style="background:#5b8cff"></i><i style="background:#37c6c0"></i><i style="background:#6fd36a"></i></div><button class="more">Más ajustes ▾</button></div></div>`,
+escenas:`<h3>Escenas <button class="btn pri">＋ Nueva</button></h3><div class="strip"><button class="th"><svg viewBox="0 0 150 72"><rect width="150" height="72" fill="#10131a"/><polygon points="30,30 120,30 140,66 10,66" fill="#262b36"/><ellipse cx="75" cy="50" rx="40" ry="12" fill="#ffd9a0" opacity=".75"/></svg><b>1 · Apertura</b><span>9 focos encendidos</span></button><button class="th on"><svg viewBox="0 0 150 72"><rect width="150" height="72" fill="#10131a"/><polygon points="30,30 120,30 140,66 10,66" fill="#262b36"/><ellipse cx="75" cy="50" rx="46" ry="12" fill="#5b8cff" opacity=".75"/></svg><b>2 · Noche azul</b><span>7 focos encendidos</span></button><button class="th"><svg viewBox="0 0 150 72"><rect width="150" height="72" fill="#10131a"/><polygon points="30,30 120,30 140,66 10,66" fill="#262b36"/><ellipse cx="75" cy="50" rx="50" ry="12" fill="#ff7a3d" opacity=".75"/></svg><b>3 · Atardecer</b><span>8 focos encendidos</span></button><button class="th"><svg viewBox="0 0 150 72"><rect width="150" height="72" fill="#10131a"/><polygon points="30,30 120,30 140,66 10,66" fill="#262b36"/><ellipse cx="75" cy="50" rx="16" ry="12" fill="#ffffff" opacity=".75"/></svg><b>4 · Foco cenital</b><span>2 focos encendidos</span></button></div>`,
+play:`<h3>Presentando · 2 · Noche azul</h3><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn">◀ Anterior</button><button class="btn pri">Siguiente ▶</button><button class="btn">Pantalla completa</button></div>`,
+export:`<h3>Exportar</h3><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri">PDF · una página por escena</button><button class="btn">CSV para mesa</button><button class="btn">Copia de seguridad (JSON)</button></div>`};
+function tool(t){$$('.rail button').forEach(b=>b.classList.toggle('on',b.dataset.t==t));const sh=$('#sheet');if(sh.dataset.t==t){sh.hidden=!sh.hidden;if(sh.hidden)$$('.rail button').forEach(b=>b.classList.remove('on'));return}sh.hidden=false;sh.dataset.t=t;sh.innerHTML=S[t]}
+$$('.rail button[data-t]').forEach(b=>b.onclick=()=>tool(b.dataset.t));tool('luz');</script></body></html>

@@ -2,18 +2,33 @@ import { montajeToCsv } from '../export/csv'
 import { downloadFile, slug } from '../export/download'
 import { jsonToMontaje, montajeToJson } from '../export/json'
 import { montajeToPdf } from '../export/pdf'
-import { captureScenes } from '../render3d/snapshot'
-import type { FixtureLayer } from '../render3d/fixtures'
-import { MontajeError } from '../model/validate'
-import { replaceMontaje, addActor, addScene, allOff, deleteActiveScene, removeActor, setActiveScene } from '../model/actions'
+import { addActor, addScene, allOff, deleteActiveScene, removeActor, replaceMontaje, setActiveScene } from '../model/actions'
 import type { Store } from '../model/store'
+import { MontajeError } from '../model/validate'
+import type { FixtureLayer } from '../render3d/fixtures'
 import type { Viewport } from '../render3d/scene'
+import { captureScenes } from '../render3d/snapshot'
 import type { Dialogs } from './dialogs'
-import type { MenuDef } from './menu'
+import type { ThemeMode, ToolId } from './prefs'
 import { deleteSelectedFixtures } from './selection-actions'
-import { applyTheme, loadTheme, type ThemeMode } from './theme'
+import { applyTheme, loadTheme } from './theme'
 import { toast } from './toast'
 import type { UiState } from './ui-state'
+
+/** Una acción de la aplicación. Ver specs/002-rediseno-interfaz/contracts/commands.md */
+export interface Command {
+  id: string
+  label: string
+  group: string
+  keywords?: string[]
+  /** Atajos, p. ej. `Ctrl+Z`, `ArrowLeft`. El primero es el que se muestra. */
+  shortcut?: string[]
+  /** Aparece en el menú "más" de la interfaz nueva. */
+  menu?: boolean
+  checked?: () => boolean
+  enabled?: () => boolean
+  run: () => void
+}
 
 export interface CommandDeps {
   store: Store
@@ -27,10 +42,19 @@ export interface CommandDeps {
   install: () => (() => void) | null
   /** Abre el selector de archivos y devuelve el texto elegido (o `null` si se cancela). */
   pickFile: () => Promise<string | null>
+  /** Interfaz nueva: abrir una herramienta del carril. */
+  setTool?: (tool: ToolId) => void
+  /** Abrir el buscador de acciones. */
+  openPalette?: () => void
+  /** Abrir la guía de primer uso. */
+  openTour?: () => void
+  /** Abrir la galería o el catálogo para añadir un foco. */
+  openCatalog?: () => void
 }
 
-/** Definición de los menús: cada elemento ejecuta una acción sobre el modelo o la interfaz. */
-export function buildMenus({ store, ui, vp, dialogs, view, fixtures, pickFile, install }: CommandDeps): MenuDef[] {
+/** Todas las acciones de la aplicación en un único registro. */
+export function buildCommands(d: CommandDeps): Command[] {
+  const { store, ui, vp, dialogs, view, fixtures, pickFile, install } = d
   let theme: ThemeMode = loadTheme()
   const setTheme = (m: ThemeMode) => () => {
     theme = m
@@ -38,6 +62,7 @@ export function buildMenus({ store, ui, vp, dialogs, view, fixtures, pickFile, i
   }
   const go = (delta: number) => () => store.dispatch(setActiveScene(store.getState().activeScene + delta))
   const setView = (name: 'sala' | 'cenital' | 'lateral') => () => vp?.rig.setView(name, vp.sx, vp.sy, vp.sz)
+  const has3d = (): boolean => vp !== null
 
   let deleteArmed = false
   const deleteScene = (): void => {
@@ -73,106 +98,291 @@ export function buildMenus({ store, ui, vp, dialogs, view, fixtures, pickFile, i
       store.dispatch(replaceMontaje(m))
       ui.clear()
       vp?.rig.setView('sala', vp.sx, vp.sy, vp.sz)
-      toast('Copia restaurada')
+      toast('Copia restaurada · puedes deshacerlo con Ctrl+Z')
     } catch (e) {
       toast(e instanceof MontajeError ? e.message : 'El archivo no es una copia válida.')
     }
   }
+  const tool = (t: ToolId, label: string, key: string): Command => ({
+    id: `herramienta.${t}`,
+    label: `Ir a ${label}`,
+    group: 'Ir a',
+    shortcut: [key],
+    enabled: () => d.setTool !== undefined,
+    run: () => d.setTool?.(t),
+  })
 
   return [
     {
-      title: 'Archivo',
-      items: [
-        { label: 'Exportar PDF (una página por escena)', run: () => void exportPdf() },
-        {
-          label: 'Exportar CSV para mesa u hoja de cálculo',
-          run: () => downloadFile('escenas-luces.csv', montajeToCsv(store.getState()), 'text/csv;charset=utf-8'),
-        },
-        {
-          label: 'Copia de seguridad (JSON)',
-          run: () => downloadFile(`${file()}-montaje.json`, montajeToJson(store.getState()), 'application/json'),
-        },
-        { label: 'Restaurar copia…', run: () => void restore() },
-      ],
+      id: 'historial.deshacer',
+      label: 'Deshacer',
+      group: 'Edición',
+      shortcut: ['Ctrl+Z'],
+      enabled: () => store.canUndo(),
+      run: () => void store.undo(),
     },
     {
-      title: 'Escena',
-      items: [
-        { label: 'Nueva escena vacía', run: () => store.dispatch(addScene('blank')) },
-        { label: 'Duplicar escena', run: () => store.dispatch(addScene('copy')) },
-        { label: 'Eliminar escena', run: deleteScene },
-        '-',
-        { label: 'Escena anterior', kbd: '←', run: go(-1) },
-        { label: 'Escena siguiente', kbd: '→', run: go(1) },
-      ],
+      id: 'historial.rehacer',
+      label: 'Rehacer',
+      group: 'Edición',
+      shortcut: ['Ctrl+Shift+Z', 'Ctrl+Y'],
+      enabled: () => store.canRedo(),
+      run: () => void store.redo(),
     },
     {
-      title: 'Focos',
-      items: [
-        { label: 'Añadir desde el catálogo…', run: () => ui.setTab('c') },
-        '-',
-        { label: 'Seleccionar todos', run: () => ui.selectAll(store.getState().fixtures.map((f) => f.id)) },
-        { label: 'Deseleccionar', kbd: 'Esc', run: () => ui.clear() },
-        {
-          label: 'Selección múltiple',
-          checked: () => ui.multi,
-          run: () => {
-            ui.toggleMulti()
-            toast(ui.multi ? 'Selección múltiple activada' : 'Selección múltiple desactivada')
-          },
-        },
-        '-',
-        { label: 'Apagar todos los focos', run: () => store.dispatch(allOff) },
-        { label: 'Quitar focos seleccionados', run: () => deleteSelectedFixtures(store, ui) },
-      ],
+      id: 'buscar',
+      label: 'Buscar acción',
+      group: 'Ayuda',
+      keywords: ['comandos', 'paleta'],
+      shortcut: ['Ctrl+K'],
+      enabled: () => d.openPalette !== undefined,
+      run: () => d.openPalette?.(),
+    },
+
+    {
+      id: 'exportar.pdf',
+      label: 'Exportar PDF (una página por escena)',
+      group: 'Exportar',
+      keywords: ['imprimir', 'documento'],
+      enabled: has3d,
+      run: () => void exportPdf(),
     },
     {
-      title: 'Personajes',
-      items: [
-        {
-          label: 'Añadir personaje',
-          run: () => {
-            store.dispatch(addActor)
-            ui.setActor('a' + store.getState().counters.actor)
-            ui.setTab('p')
-          },
-        },
-        { label: 'Quitar personaje seleccionado', run: () => ui.actor && store.dispatch(removeActor(ui.actor)) },
-      ],
+      id: 'exportar.csv',
+      label: 'Exportar CSV para mesa u hoja de cálculo',
+      group: 'Exportar',
+      keywords: ['excel', 'tabla'],
+      run: () => downloadFile('escenas-luces.csv', montajeToCsv(store.getState()), 'text/csv;charset=utf-8'),
     },
     {
-      title: 'Ver',
-      items: [
-        { label: 'Tamaño del escenario…', run: () => dialogs.openStage() },
-        '-',
-        { label: 'Acercar', run: () => vp?.rig.zoom(0.8) },
-        { label: 'Alejar', run: () => vp?.rig.zoom(1.25) },
-        '-',
-        { label: 'Vista desde sala', run: setView('sala') },
-        { label: 'Vista cenital', run: setView('cenital') },
-        { label: 'Vista lateral', run: setView('lateral') },
-        '-',
-        { label: 'Encender / apagar luz de sala', run: () => view.querySelector<HTMLButtonElement>('.hlt')?.click() },
-        '-',
-        { label: 'Tema oscuro', checked: () => theme === 'dark', run: setTheme('dark') },
-        { label: 'Tema claro', checked: () => theme === 'light', run: setTheme('light') },
-        { label: 'Tema del sistema', checked: () => theme === 'system', run: setTheme('system') },
-      ],
+      id: 'exportar.json',
+      label: 'Copia de seguridad (JSON)',
+      group: 'Exportar',
+      keywords: ['guardar', 'descargar', 'backup'],
+      run: () => downloadFile(`${file()}-montaje.json`, montajeToJson(store.getState()), 'application/json'),
     },
     {
-      title: 'Ayuda',
-      items: [
-        { label: 'Cómo se usa', run: () => dialogs.openHelp() },
-        { label: 'Descargar versión de un solo archivo', run: () => window.open('./mesa-de-luces.html', '_blank') },
-        {
-          label: 'Instalar como aplicación',
-          run: () => {
-            const go = install()
-            if (go) go()
-            else toast('Tu navegador no ofrece instalar ahora; usa su menú «Instalar» si existe')
-          },
-        },
-      ],
+      id: 'copia.restaurar',
+      label: 'Restaurar copia…',
+      group: 'Exportar',
+      keywords: ['abrir', 'importar', 'cargar'],
+      menu: true,
+      run: () => void restore(),
+    },
+
+    {
+      id: 'escena.nueva',
+      label: 'Nueva escena vacía',
+      group: 'Escena',
+      keywords: ['añadir', 'crear'],
+      run: () => store.dispatch(addScene('blank')),
+    },
+    { id: 'escena.duplicar', label: 'Duplicar escena', group: 'Escena', keywords: ['copiar'], run: () => store.dispatch(addScene('copy')) },
+    {
+      id: 'escena.eliminar',
+      label: 'Eliminar escena',
+      group: 'Escena',
+      keywords: ['borrar', 'quitar'],
+      enabled: () => store.getState().scenes.length > 1,
+      run: deleteScene,
+    },
+    { id: 'escena.anterior', label: 'Escena anterior', group: 'Escena', shortcut: ['ArrowLeft'], run: go(-1) },
+    { id: 'escena.siguiente', label: 'Escena siguiente', group: 'Escena', shortcut: ['ArrowRight'], run: go(1) },
+
+    {
+      id: 'foco.anadir',
+      label: 'Añadir foco…',
+      group: 'Focos',
+      keywords: ['catálogo', 'nuevo', 'colocar'],
+      run: () => d.openCatalog?.(),
+    },
+    {
+      id: 'foco.seleccionarTodos',
+      label: 'Seleccionar todos los focos',
+      group: 'Focos',
+      run: () => ui.selectAll(store.getState().fixtures.map((f) => f.id)),
+    },
+    { id: 'foco.deseleccionar', label: 'Deseleccionar', group: 'Focos', enabled: () => ui.selected.size > 0, run: () => ui.clear() },
+    {
+      id: 'foco.multiple',
+      label: 'Selección múltiple',
+      group: 'Focos',
+      checked: () => ui.multi,
+      run: () => {
+        ui.toggleMulti()
+        toast(ui.multi ? 'Selección múltiple activada' : 'Selección múltiple desactivada')
+      },
+    },
+    {
+      id: 'foco.apagarTodos',
+      label: 'Apagar todos los focos',
+      group: 'Focos',
+      keywords: ['oscuro', 'blackout'],
+      run: () => store.dispatch(allOff),
+    },
+    {
+      id: 'foco.quitar',
+      label: 'Quitar focos seleccionados',
+      group: 'Focos',
+      keywords: ['borrar', 'eliminar'],
+      shortcut: ['Delete'],
+      enabled: () => ui.selected.size > 0,
+      run: () => deleteSelectedFixtures(store, ui),
+    },
+
+    {
+      id: 'personaje.anadir',
+      label: 'Añadir personaje',
+      group: 'Personajes',
+      keywords: ['actor', 'actriz'],
+      run: () => {
+        store.dispatch(addActor)
+        ui.setActor('a' + store.getState().counters.actor)
+        d.setTool?.('montar')
+      },
+    },
+    {
+      id: 'personaje.quitar',
+      label: 'Quitar personaje seleccionado',
+      group: 'Personajes',
+      enabled: () => ui.actor !== null,
+      run: () => ui.actor && store.dispatch(removeActor(ui.actor)),
+    },
+
+    {
+      id: 'ver.escenario',
+      label: 'Tamaño del escenario…',
+      group: 'Ver',
+      keywords: ['medidas', 'ancho', 'fondo', 'alto'],
+      menu: true,
+      run: () => dialogs.openStage(),
+    },
+    {
+      id: 'ver.acercar',
+      label: 'Acercar',
+      group: 'Ver',
+      keywords: ['zoom'],
+      shortcut: ['+'],
+      enabled: has3d,
+      run: () => vp?.rig.zoom(0.8),
+    },
+    { id: 'ver.alejar', label: 'Alejar', group: 'Ver', keywords: ['zoom'], shortcut: ['-'], enabled: has3d, run: () => vp?.rig.zoom(1.25) },
+    {
+      id: 'ver.sala',
+      label: 'Vista desde sala',
+      group: 'Ver',
+      keywords: ['cámara', 'frente'],
+      enabled: has3d,
+      run: setView('sala'),
+    },
+    {
+      id: 'ver.cenital',
+      label: 'Vista cenital',
+      group: 'Ver',
+      keywords: ['cámara', 'arriba', 'planta'],
+      enabled: has3d,
+      run: setView('cenital'),
+    },
+    { id: 'ver.lateral', label: 'Vista lateral', group: 'Ver', keywords: ['cámara', 'lado'], enabled: has3d, run: setView('lateral') },
+    {
+      id: 'ver.luzSala',
+      label: 'Encender / apagar luz de sala',
+      group: 'Ver',
+      enabled: has3d,
+      run: () => view.querySelector<HTMLButtonElement>('.hlt')?.click(),
+    },
+    {
+      id: 'tema.oscuro',
+      label: 'Tema oscuro',
+      group: 'Ver',
+      keywords: ['noche'],
+      menu: true,
+      checked: () => theme === 'dark',
+      run: setTheme('dark'),
+    },
+    {
+      id: 'tema.claro',
+      label: 'Tema claro',
+      group: 'Ver',
+      keywords: ['día'],
+      menu: true,
+      checked: () => theme === 'light',
+      run: setTheme('light'),
+    },
+    {
+      id: 'tema.sistema',
+      label: 'Tema del sistema',
+      group: 'Ver',
+      keywords: ['automático'],
+      menu: true,
+      checked: () => theme === 'system',
+      run: setTheme('system'),
+    },
+
+    tool('montar', 'Montar', '1'),
+    tool('luz', 'Luz', '2'),
+    tool('escenas', 'Escenas', '3'),
+    tool('presentar', 'Presentar', '4'),
+    tool('exportar', 'Exportar', '5'),
+
+    {
+      id: 'ayuda.uso',
+      label: 'Cómo se usa',
+      group: 'Ayuda',
+      keywords: ['ayuda', 'instrucciones'],
+      menu: true,
+      run: () => dialogs.openHelp(),
+    },
+    {
+      id: 'ayuda.guia',
+      label: 'Ver la guía de primer uso',
+      group: 'Ayuda',
+      keywords: ['tutorial', 'introducción'],
+      menu: true,
+      enabled: () => d.openTour !== undefined,
+      run: () => d.openTour?.(),
+    },
+    {
+      id: 'app.unArchivo',
+      label: 'Descargar versión de un solo archivo',
+      group: 'Ayuda',
+      keywords: ['offline', 'html'],
+      menu: true,
+      run: () => window.open('./mesa-de-luces.html', '_blank'),
+    },
+    {
+      id: 'app.instalar',
+      label: 'Instalar como aplicación',
+      group: 'Ayuda',
+      keywords: ['pwa', 'escritorio'],
+      menu: true,
+      run: () => {
+        const run = install()
+        if (run) run()
+        else toast('Tu navegador no ofrece instalar ahora; usa su menú «Instalar» si existe')
+      },
     },
   ]
+}
+
+const KEY_NAMES: Record<string, string> = { ArrowLeft: '←', ArrowRight: '→', Delete: 'Supr', Shift: 'Mayús' }
+const isMac = (): boolean => typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform)
+
+/** Texto de un atajo para mostrar: `Ctrl+Shift+Z` → `Ctrl+Mayús+Z` (o `⌘⇧Z` en Mac). */
+export function shortcutLabel(s: string): string {
+  const parts = s === '+' ? ['+'] : s.endsWith('++') ? [...s.slice(0, -2).split('+'), '+'] : s.split('+')
+  if (isMac()) return parts.map((p) => (p === 'Ctrl' ? '⌘' : p === 'Shift' ? '⇧' : (KEY_NAMES[p] ?? p))).join('')
+  return parts.map((p) => KEY_NAMES[p] ?? p).join('+')
+}
+
+/** ¿El evento de teclado corresponde al atajo? `Ctrl` acepta también Cmd. */
+export function matchesShortcut(e: Pick<KeyboardEvent, 'key' | 'ctrlKey' | 'metaKey' | 'shiftKey' | 'altKey'>, s: string): boolean {
+  const parts = s === '+' ? ['+'] : s.split('+')
+  const key = parts[parts.length - 1]!
+  const ctrl = parts.includes('Ctrl')
+  const shift = parts.includes('Shift')
+  if (ctrl !== (e.ctrlKey || e.metaKey) || e.altKey) return false
+  if (key.length === 1 && !/[a-z0-9]/i.test(key)) return e.key === key // signos: no exigir Mayús
+  if (shift !== e.shiftKey) return false
+  return e.key.toLowerCase() === key.toLowerCase()
 }

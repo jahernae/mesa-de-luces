@@ -7,7 +7,7 @@ export function makeLabel(text: string, color = '#f2c46d'): THREE.Sprite {
   c.height = 72
   const x = c.getContext('2d')
   if (x) {
-    x.font = '600 34px "Barlow Condensed", sans-serif'
+    x.font = '600 32px "Inter Variable", system-ui, sans-serif'
     x.textAlign = 'center'
     x.fillStyle = 'rgba(10,9,16,.8)'
     x.fillRect(0, 8, 320, 56)

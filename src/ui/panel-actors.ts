@@ -76,12 +76,12 @@ export function mountActorsPanel(root: HTMLElement, store: Store, ui: UiState): 
     const t = e.target as HTMLInputElement
     const k = t.dataset.p
     if (!k || !ui.actor) return
-    if (k === 'name') store.dispatch(updateActor(ui.actor, { name: t.value }))
-    else if (k === 'c') store.dispatch(updateActor(ui.actor, { color: t.value }))
+    if (k === 'name') store.dispatch(updateActor(ui.actor, { name: t.value }), { group: `actor-name:${ui.actor}` })
+    else if (k === 'c') store.dispatch(updateActor(ui.actor, { color: t.value }), { group: `actor-color:${ui.actor}` })
     else {
       const x = q<HTMLInputElement>(insp, '[data-p="x"]')
       const z = q<HTMLInputElement>(insp, '[data-p="z"]')
-      store.dispatch(moveActor(ui.actor, { x: +x.value, z: +z.value }))
+      store.dispatch(moveActor(ui.actor, { x: +x.value, z: +z.value }), { group: `actor-pos:${ui.actor}` })
       const out = t.parentElement?.querySelector('output')
       if (out) out.textContent = t.value
     }

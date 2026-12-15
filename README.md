@@ -5,14 +5,22 @@ Planificador 3D de iluminación escénica: coloca focos de un catálogo de 21 ti
 ## Usar la aplicación
 
 - **En línea:** https://jahernae.github.io/mesa-de-luces/ (disponible cuando GitHub Pages esté activado).
-- **Instalar:** desde Chrome o Edge, menú *Ayuda › Instalar como aplicación*. Después funciona sin conexión.
-- **Un solo archivo:** *Ayuda › Descargar versión de un solo archivo* da un `mesa-de-luces.html` autocontenido que se abre con doble clic.
+- **Instalar:** desde Chrome o Edge, menú *⋯ › Instalar como aplicación*. Después funciona sin conexión.
+- **Un solo archivo:** *⋯ › Descargar versión de un solo archivo* da un `mesa-de-luces.html` autocontenido que se abre con doble clic.
 
-Manejo básico: arrastra para girar la vista, rueda o pellizco para zoom, Mayús o clic derecho para desplazar. Pulsa un foco para ajustarlo. Catálogo: arrastra un foco a una zona resaltada. Esc cierra menús y selección.
+Manejo básico: el escenario ocupa la pantalla y un carril a la izquierda (abajo en el móvil) abre cinco herramientas:
+
+- **Montar**: añadir focos desde la galería del catálogo y colocar personajes.
+- **Luz**: al pulsar un foco, encendido, intensidad y color; arrastrando el círculo ámbar del suelo cambias a dónde apunta; el resto en «Más ajustes».
+- **Escenas**: tira de miniaturas para crear, duplicar, renombrar y eliminar escenas.
+- **Presentar**: pasar escenas a pantalla completa.
+- **Exportar**: PDF, CSV y copia de seguridad.
+
+Arrastra para girar la vista, rueda o pellizco para zoom, Mayús o clic derecho para desplazar. **Ctrl+K** busca cualquier acción, **Ctrl+Z** / **Ctrl+Mayús+Z** deshacen y rehacen, las teclas **1–5** abren las herramientas y **Esc** cierra lo abierto. La primera vez aparece una guía de tres pasos (se puede volver a ver desde *⋯*).
 
 ### Tus datos
 
-Se guardan solos en el navegador. *Archivo › Copia de seguridad (JSON)* descarga una copia y *Restaurar copia…* la recupera, también las de la versión original. Si tenías datos de la versión anterior, se migran automáticamente y los originales no se borran.
+Se guardan solos en el navegador. *Exportar › Copia de seguridad (JSON)* descarga una copia y *⋯ › Restaurar copia…* la recupera, también las de la versión original. Si tenías datos de la versión anterior, se migran automáticamente y los originales no se borran.
 
 ## Desarrollo
 
@@ -26,6 +34,6 @@ npm run build          # app + PWA en dist/
 npm run build:single   # HTML único en dist-single/
 ```
 
-Estructura: `src/model` (datos y acciones puras), `src/storage` (guardado y migraciones), `src/catalog`, `src/render3d` (three.js), `src/ui` (DOM), `src/export` (JSON, CSV, PDF). El diseño y las decisiones están en `specs/001-migracion-vite-ts/`. La versión original se conserva en `legacy/`.
+Estructura: `src/model` (datos y acciones puras), `src/storage` (guardado y migraciones), `src/catalog`, `src/render3d` (three.js), `src/ui` (DOM), `src/export` (JSON, CSV, PDF). El diseño y las decisiones están en `specs/001-migracion-vite-ts/` (migración) y `specs/002-rediseno-interfaz/` (interfaz actual). La versión original se conserva en `legacy/`.
 
 Cada push a `main` pasa tipos, tests y build, y se publica en GitHub Pages (Settings › Pages › origen *GitHub Actions*).
