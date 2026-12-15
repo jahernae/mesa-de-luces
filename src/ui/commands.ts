@@ -2,6 +2,7 @@ import { montajeToCsv } from '../export/csv'
 import { downloadFile, slug } from '../export/download'
 import { jsonToMontaje, montajeToJson } from '../export/json'
 import { montajeToPdf } from '../export/pdf'
+import { montajeToUsitt } from '../export/usitt'
 import { addActor, addScene, allOff, deleteActiveScene, removeActor, replaceMontaje, setActiveScene } from '../model/actions'
 import type { Store } from '../model/store'
 import { MontajeError } from '../model/validate'
@@ -139,6 +140,20 @@ export function buildCommands(d: CommandDeps): Command[] {
       run: () => d.openPalette?.(),
     },
 
+    {
+      id: 'exportar.mesa',
+      label: 'Archivo de cues para la mesa (USITT ASCII)',
+      group: 'Exportar',
+      keywords: ['mesa', 'cues', 'usitt', 'ascii', 'eos', 'consola', 'canales'],
+      run: () => {
+        try {
+          downloadFile('cues-mesa.asc', montajeToUsitt(store.getState()), 'text/plain;charset=us-ascii')
+          toast('Archivo de cues descargado: impórtalo en la mesa del teatro')
+        } catch (e) {
+          toast(e instanceof Error ? e.message : 'No se pudo generar el archivo')
+        }
+      },
+    },
     {
       id: 'exportar.pdf',
       label: 'Exportar PDF (una página por escena)',
