@@ -1,6 +1,6 @@
 # Mesa de luces
 
-Planificador 3D de iluminación escénica: coloca focos de un catálogo de 21 tipos sobre un escenario, ajusta color, intensidad y apertura, guarda varias escenas con personajes y expórtalas a PDF o CSV. Funciona sin conexión y sin cuenta: los datos se quedan en tu navegador.
+Planificador 3D de iluminación escénica: coloca focos de un catálogo de 21 tipos sobre un escenario, ajusta color, intensidad y apertura, guarda varias escenas con personajes y pásalas a la mesa de luces del teatro o expórtalas a PDF o CSV. Funciona sin conexión y sin cuenta: los datos se quedan en tu navegador.
 
 ## Usar la aplicación
 
@@ -14,7 +14,16 @@ Manejo básico: el escenario ocupa la pantalla y un carril a la izquierda (abajo
 - **Luz**: al pulsar un foco se abre la hoja Luz en una fila: encendido, intensidad, color y «Quitar»; «Más ajustes» muestra la apertura del haz con un dibujo y un plano visto desde arriba para elegir a dónde apunta. Arrastrando el círculo ámbar del suelo cambias a dónde apunta.
 - **Escenas**: tira de miniaturas para crear, duplicar, renombrar y eliminar escenas.
 - **Presentar**: pasar escenas a pantalla completa.
-- **Exportar**: PDF, CSV y copia de seguridad.
+- **Exportar**: archivo de cues para la mesa, hoja de cues (PDF y CSV), PDF con imagen de cada escena, CSV con todos los datos y copia de seguridad.
+
+### Pasar las escenas a la mesa de luces
+
+Cada foco tiene un **canal** (se numeran solos; se cambia en *Luz › Más ajustes › Canal en la mesa*). En *Exportar*:
+
+- **Archivo de cues para la mesa** (`.asc`, estándar USITT ASCII): cada escena es un cue con el nivel de cada canal. Se importa en las mesas que admiten el estándar (por ejemplo ETC Eos/Ion/Element; se puede probar con ETC Nomad, gratuito). Los fundidos son de 3 s.
+- **Hoja de cues** (PDF para imprimir y CSV): patch y enfoque de cada foco (posición, a dónde apunta, apertura, color) y los niveles de cada cue, para programar a mano cualquier mesa.
+
+El color y la puntería de focos convencionales no se envían a la mesa: van en la hoja.
 
 Arrastra para girar la vista, rueda o pellizco para zoom, Mayús o clic derecho para desplazar. Con un foco o personaje elegido, las **flechas** lo mueven (Mayús: 1 m) y en **Ctrl+K** puedes elegirlo por su nombre. **Ctrl+K** busca cualquier acción, **Ctrl+Z** / **Ctrl+Mayús+Z** deshacen y rehacen, las teclas **1–5** abren las herramientas y **Esc** cierra lo abierto. La primera vez aparece una guía de tres pasos (se puede volver a ver desde *Más*).
 
@@ -34,6 +43,6 @@ npm run build          # app + PWA en dist/
 npm run build:single   # HTML único en dist-single/
 ```
 
-Estructura: `src/model` (datos y acciones puras), `src/storage` (guardado y migraciones), `src/catalog`, `src/render3d` (three.js), `src/ui` (DOM), `src/export` (JSON, CSV, PDF). El diseño y las decisiones están en `specs/001-migracion-vite-ts/` (migración) y `specs/002-rediseno-interfaz/` (interfaz actual). La versión original se conserva en `legacy/`.
+Estructura: `src/model` (datos y acciones puras), `src/storage` (guardado y migraciones), `src/catalog`, `src/render3d` (three.js), `src/ui` (DOM), `src/export` (JSON, CSV, PDF). El diseño y las decisiones están en `specs/001-migracion-vite-ts/` (migración) `specs/002-rediseno-interfaz/` (interfaz actual) y `specs/003-exportar-mesa/` (exportación a mesa). La versión original se conserva en `legacy/`.
 
 Cada push a `main` pasa tipos, tests y build, y se publica en GitHub Pages (Settings › Pages › origen *GitHub Actions*).
