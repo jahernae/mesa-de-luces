@@ -144,7 +144,7 @@ if (app) {
       onDrop: (type, spot) => dropFixture(store, ui, viewport, type, spot),
     })
     interaction.syncZones()
-    if (catalogHost) mountCatalogPanel(catalogHost, store, ui, viewport)
+    if (catalogHost) mountCatalogPanel(catalogHost, store, ui, viewport, { gallery: v2 })
     mountViewControls(view, viewport, fixtures)
 
     // Al cambiar las medidas del escenario se reconstruye y se recoloca la cámara.

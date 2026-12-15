@@ -781,11 +781,137 @@
 }
 
 /* La regla antigua de botones de solo icono no ve el texto: dentro del armazón manda .btn2 */
-.shell .btn2 {
+#app.shell .btn2 {
   display: inline-flex;
   padding: 8px 14px;
 }
-.shell .rail button {
+#app.shell .rail button {
   display: flex;
   padding: 9px 2px;
+}
+
+/* Galería del catálogo */
+.gal-h {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.gal-h .q {
+  width: min(320px, 100%);
+}
+.gal3 {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 180px;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 2px 2px 8px;
+}
+.shell .gcard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px;
+  background: var(--s2);
+  border: 2px solid transparent;
+  border-radius: var(--rk);
+  cursor: grab;
+  transition:
+    transform var(--mv),
+    border-color var(--mv);
+  user-select: none;
+}
+.shell .gcard:hover {
+  transform: translateY(-2px);
+  border-color: var(--s3);
+}
+.shell .gcard.on {
+  border-color: var(--ac);
+}
+.gcard .pic {
+  height: 76px;
+  display: grid;
+  place-items: center;
+  background: var(--s3);
+  border-radius: var(--rc);
+  margin-bottom: 4px;
+  color: var(--mu);
+}
+.gcard .pic svg {
+  width: 56px;
+  height: 56px;
+}
+.gcard small {
+  color: var(--mu);
+  font-size: 12.5px;
+  line-height: 1.35;
+}
+.gcard .tags {
+  margin-top: auto;
+}
+.gcard .grip {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  color: var(--mu);
+}
+.sheet:has(.b-cat:not([hidden])) {
+  max-height: 62vh;
+}
+.b-cat .top-acts {
+  margin-bottom: 8px;
+}
+.b-cat {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 10px;
+  align-items: start;
+}
+.b-cat-body {
+  display: contents;
+}
+.b-cat .cmsg,
+.b-cat .cat {
+  grid-column: 1 / -1;
+}
+.b-cat .cmsg {
+  margin: 0 0 8px;
+}
+.gal-h {
+  flex-wrap: nowrap;
+  min-width: 0;
+}
+.gal-f {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  min-width: 0;
+}
+.gal-f .chip2 {
+  flex: none;
+}
+.gal-h .q {
+  flex: 0 0 240px;
+}
+.gcard .pic {
+  height: 56px;
+}
+.gcard .pic svg {
+  width: 44px;
+  height: 44px;
+}
+@media (max-width: 700px) {
+  .gal-h {
+    flex-wrap: wrap;
+  }
+  .gal-h .q {
+    flex: 1 1 100%;
+  }
+}
+.gcard .tags i {
+  text-transform: none;
+  letter-spacing: 0;
+  font-style: normal;
 }

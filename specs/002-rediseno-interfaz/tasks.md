@@ -86,7 +86,7 @@
 
 **Independent test**: quickstart § 4.
 
-- [ ] T028 [US4] Galería: tarjetas grandes con icono, filtros por categoría, búsqueda, colocación por arrastre o toque en zona resaltada, aviso de límite de 30 — src/ui/shell/gallery.ts
+- [x] T028 [US4] Galería: tarjetas grandes con icono, filtros por categoría, búsqueda, colocación por arrastre o toque en zona resaltada, aviso de límite de 30 — src/ui/shell/gallery.ts
 
 ---
 
