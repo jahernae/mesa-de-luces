@@ -386,3 +386,34 @@ export function matchesShortcut(e: Pick<KeyboardEvent, 'key' | 'ctrlKey' | 'meta
   if (shift !== e.shiftKey) return false
   return e.key.toLowerCase() === key.toLowerCase()
 }
+
+/**
+ * Comandos del buscador para elegir cada foco y cada personaje de la escena por su nombre.
+ * Se generan al abrir el buscador, porque cambian con el montaje.
+ */
+export function pickCommands(store: Store, ui: UiState, after: () => void): Command[] {
+  const m = store.getState()
+  const scene = m.scenes[m.activeScene]
+  return [
+    ...m.fixtures.map((f): Command => ({
+      id: `elegir.foco.${f.id}`,
+      label: `Elegir foco: ${f.name}`,
+      group: 'Elegir',
+      keywords: ['seleccionar', 'foco'],
+      run: () => {
+        ui.select(f.id, false)
+        after()
+      },
+    })),
+    ...(scene?.actors ?? []).map((a): Command => ({
+      id: `elegir.personaje.${a.id}`,
+      label: `Elegir personaje: ${a.name}`,
+      group: 'Elegir',
+      keywords: ['seleccionar', 'personaje', 'actor'],
+      run: () => {
+        ui.pickActor(a.id)
+        after()
+      },
+    })),
+  ]
+}

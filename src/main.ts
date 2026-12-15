@@ -12,7 +12,8 @@ import { Interaction } from './render3d/interaction'
 import { hasWebGL, Viewport } from './render3d/scene'
 import { MAX_IMPORT_BYTES, TOO_BIG } from './export/json'
 import { MontajeError } from './model/validate'
-import { buildCommands } from './ui/commands'
+import { nudge } from './ui/nudge'
+import { buildCommands, pickCommands } from './ui/commands'
 import { mountDialogs } from './ui/dialogs'
 import { mountKeyboard } from './ui/keyboard'
 import { mountPwa } from './ui/pwa'
@@ -112,6 +113,7 @@ if (app) {
   // Elegir un foco muestra una tarjeta a su lado; la hoja Luz se abre desde ella («Más ajustes») o desde el carril.
 
   let vp: Viewport | null = null
+  let focusCard = (): void => {}
   let installFn: (() => void) | null = null
   let fixtureLayer: FixtureLayer | null = null
   if (hasWebGL()) {
@@ -146,6 +148,7 @@ if (app) {
       },
     })
     t.onChange(() => card.refresh())
+    focusCard = card.focus
 
     // Al cambiar las medidas del escenario se reconstruye y se recoloca la cámara.
     const stageKey = (s: { width: number; depth: number; height: number }): string => `${s.width}|${s.depth}|${s.height}`
@@ -183,7 +186,8 @@ if (app) {
     setTool: (tool) => t.set(tool),
     openCatalog,
   })
-  const palette = mountPalette(() => commands)
+  // El buscador añade «Elegir foco/personaje: …»; al elegir, el teclado pasa a su tarjeta.
+  const palette = mountPalette(() => [...commands, ...pickCommands(store, ui, () => setTimeout(focusCard, 0))])
   renderExport()
   // Si deshacer quita un foco seleccionado, se limpia la selección.
   store.subscribe((m) => ui.prune(new Set(m.fixtures.map((f) => f.id))))
@@ -193,5 +197,6 @@ if (app) {
     closers,
     () => commands,
     () => void t.close(),
+    (e) => nudge(store, ui, e),
   )
 }
