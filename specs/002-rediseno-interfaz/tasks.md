@@ -113,8 +113,8 @@
 
 - [x] T034 La interfaz nueva pasa a ser la predeterminada; se elimina `?ui=2` — src/main.ts
 - [x] T035 Retirar menú, panel con pestañas, barra de escenas antigua, estilos "Cabina" y fuentes Barlow/JetBrains — src/ui/menu.ts, src/ui/panel*.ts, src/ui/scene-bar.ts, src/styles/layout.css, src/styles/components.css, package.json
-- [ ] T036 [P] Auditoría de accesibilidad (nombres, objetivos, foco, teclado) en oscuro, claro y móvil — src/ui/shell/
-- [ ] T037 [P] Actualizar README y ayuda "Cómo se usa" — README.md, src/ui/dialogs.ts
+- [x] T036 [P] Auditoría de accesibilidad (nombres, objetivos, foco, teclado) en oscuro, claro y móvil — src/ui/shell/
+- [x] T037 [P] Actualizar README y ayuda "Cómo se usa" — README.md, src/ui/dialogs.ts
 - [ ] T038 Recorrer quickstart.md completo, comprobar compatibilidad de datos y exportaciones, anotar resultados — specs/002-rediseno-interfaz/quickstart.md
 
 ---
