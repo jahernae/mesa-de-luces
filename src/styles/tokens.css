@@ -1,45 +1,6 @@
-/* Sistema visual "Cabina". Contrato: specs/001-migracion-vite-ts/contracts/design-tokens.md */
+/* Sistema visual. Contrato: specs/002-rediseno-interfaz/contracts/design-tokens.md */
 :root {
   color-scheme: dark;
-
-  /* Color: grafito, papel cálido y gel ámbar */
-  --c-bg: #0e0f11;
-  --c-panel: #17191c;
-  --c-panel-2: #101113;
-  --c-line: #2a2d32;
-  --c-line-strong: #3a3e45;
-  --c-text: #e6e2d8;
-  --c-muted: #8b877d;
-  --c-amber: #f0a43a;
-  --c-amber-ink: #1a1205;
-  --c-led-on: #5bd46a;
-  --c-led-off: #e2493b;
-  --c-focus: var(--c-amber);
-
-  /* Tipografía */
-  --f-label: 'Barlow Condensed', 'Arial Narrow', system-ui, sans-serif;
-  --f-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
-  --fs-label: 0.75rem;
-  --fs-body: 0.9375rem;
-  --fs-value: 0.8125rem;
-  --ls-label: 0.08em;
-
-  /* Espacio y forma */
-  --s-1: 4px;
-  --s-2: 8px;
-  --s-3: 12px;
-  --s-4: 16px;
-  --s-5: 24px;
-  --r-1: 2px;
-  --r-2: 4px;
-  --bevel: inset 0 1px 0 rgb(255 255 255 / 0.05), inset 0 -1px 0 rgb(0 0 0 / 0.5);
-
-  /* Movimiento contenido */
-  --t-fast: 120ms;
-  --t-base: 180ms;
-  --ease: cubic-bezier(0.2, 0, 0, 1);
-
-  /* Spec 002 — contrato nuevo: specs/002-rediseno-interfaz/contracts/design-tokens.md */
   --bg: #0d0f13;
   --s1: #171a21;
   --s2: #20242d;
@@ -57,21 +18,9 @@
   --mv: 180ms cubic-bezier(0.2, 0, 0, 1);
 }
 
-/* Tema claro: "hoja de montaje" */
+/* Tema claro */
 :root[data-theme='light'] {
   color-scheme: light;
-  --c-bg: #ebe7dd;
-  --c-panel: #f4f1ea;
-  --c-panel-2: #e3dfd3;
-  --c-line: #cbc5b6;
-  --c-line-strong: #b3ad9d;
-  --c-text: #1c1b19;
-  --c-muted: #6b675c;
-  --c-amber: #8f5300;
-  --c-amber-ink: #ffffff;
-  --c-led-on: #2f9e44;
-  --c-led-off: #c0392b;
-  --bevel: inset 0 1px 0 rgb(255 255 255 / 0.6), inset 0 -1px 0 rgb(0 0 0 / 0.12);
   --bg: #eef0f4;
   --s1: #ffffff;
   --s2: #f3f4f7;
@@ -88,18 +37,6 @@
 @media (prefers-color-scheme: light) {
   :root[data-theme='system'] {
     color-scheme: light;
-    --c-bg: #ebe7dd;
-    --c-panel: #f4f1ea;
-    --c-panel-2: #e3dfd3;
-    --c-line: #cbc5b6;
-    --c-line-strong: #b3ad9d;
-    --c-text: #1c1b19;
-    --c-muted: #6b675c;
-    --c-amber: #8f5300;
-    --c-amber-ink: #ffffff;
-    --c-led-on: #2f9e44;
-    --c-led-off: #c0392b;
-    --bevel: inset 0 1px 0 rgb(255 255 255 / 0.6), inset 0 -1px 0 rgb(0 0 0 / 0.12);
     --bg: #eef0f4;
     --s1: #ffffff;
     --s2: #f3f4f7;

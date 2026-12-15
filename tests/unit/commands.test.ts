@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest'
 import { createSeedMontaje } from '../../src/model/seed'
 import { createStore } from '../../src/model/store'
 import { searchCommands } from '../../src/ui/command-search'
-import { buildCommands, commandsToMenus, matchesShortcut, type CommandDeps } from '../../src/ui/commands'
+import { buildCommands, matchesShortcut, type CommandDeps } from '../../src/ui/commands'
 import type { Dialogs } from '../../src/ui/dialogs'
 import { UiState } from '../../src/ui/ui-state'
 
@@ -66,13 +66,6 @@ describe('registro de comandos', () => {
     const c = buildCommands(deps({ setTool: (t) => (opened = t) }))
     c.find((x) => x.id === 'herramienta.luz')!.run()
     expect(opened).toBe('luz')
-  })
-
-  it('genera los menús actuales con Deshacer desactivado al empezar', () => {
-    const menus = commandsToMenus(cmds)
-    expect(menus.map((m) => m.title)).toEqual(['Archivo', 'Edición', 'Escena', 'Focos', 'Personajes', 'Ver', 'Ayuda'])
-    const edit = menus.find((m) => m.title === 'Edición')!.items[0]
-    expect(edit !== '-' && edit?.disabled).toBe(true)
   })
 })
 

@@ -1,6 +1,4 @@
-export type Tab = 'f' | 'c' | 'p' | 'x'
-
-/** Estado de la interfaz que no se guarda con el montaje: selección, pestaña, modo múltiple, foco armado. */
+/** Estado de la interfaz que no se guarda con el montaje: selección, modo múltiple, foco armado. */
 export class UiState {
   readonly selected = new Set<string>()
   /** Foco principal: el que muestra el inspector. */
@@ -9,9 +7,6 @@ export class UiState {
   actor: string | null = null
   /** Tipo de foco del catálogo elegido para colocar con un toque. */
   arm: string | null = null
-  tab: Tab = 'f'
-  /** Pestañas que existen en el panel; las demás se ignoran. */
-  available = new Set<Tab>(['f'])
 
   private readonly listeners = new Set<() => void>()
 
@@ -98,9 +93,12 @@ export class UiState {
     this.emit()
   }
 
-  setTab(tab: Tab): void {
-    if (!this.available.has(tab) || tab === this.tab) return
-    this.tab = tab
-    this.emit()
+  /** Se eligió un personaje en el escenario: se selecciona y se avisa (la interfaz abre su hoja). */
+  pickActor(id: string): void {
+    this.setActor(id)
+    this.actorPicked.forEach((fn) => fn(id))
   }
+
+  /** Avisos de `pickActor`. */
+  readonly actorPicked = new Set<(id: string) => void>()
 }

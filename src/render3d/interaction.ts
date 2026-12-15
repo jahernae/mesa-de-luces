@@ -91,8 +91,7 @@ export class Interaction {
     }
     this.drag = drag
     if (actor) {
-      this.ui.setActor(actor)
-      this.ui.setTab('p')
+      this.ui.pickActor(actor)
     }
     if (fixture) {
       const mod = e.shiftKey || e.ctrlKey || e.metaKey || this.ui.multi
@@ -151,8 +150,7 @@ export class Interaction {
       const actor = this.hitActor(e)
       const fixture = this.hitFixture(e)
       if (actor) {
-        this.ui.setActor(actor)
-        this.ui.setTab('p')
+        this.ui.pickActor(actor)
       } else if (fixture) {
         if (!d.mod && this.ui.selected.size > 1) this.ui.select(fixture, false)
       } else if (!d.mod && !d.pan && !this.ui.multi) this.ui.clear()

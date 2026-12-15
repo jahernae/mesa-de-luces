@@ -1,38 +1,5 @@
 /* Piezas de la interfaz nueva (spec 002). */
 
-/* Botones rápidos junto al menú actual */
-.menus {
-  display: flex;
-  align-items: center;
-  gap: 2px;
-}
-.quick {
-  margin-left: auto;
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
-.qb {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 4px 8px;
-  border-color: transparent;
-  box-shadow: none;
-}
-.qb:disabled {
-  opacity: 0.35;
-  cursor: default;
-}
-.qb kbd,
-.pal kbd {
-  font: 11px/1.4 var(--f-mono, ui-monospace, monospace);
-  color: var(--c-muted);
-  border: 1px solid var(--c-line);
-  border-radius: 5px;
-  padding: 0 5px;
-}
-
 /* Buscador de acciones */
 .pal-ov {
   position: fixed;
@@ -114,31 +81,10 @@
   color: var(--mu);
   cursor: default;
 }
-@media (max-width: 700px) {
-  .qs span,
-  .qs kbd {
-    display: none;
-  }
-}
 
-/* ───────────── Interfaz nueva: carril y hojas (?ui=2) ───────────── */
+/* ───────────── Armazón: carril y hojas ───────────── */
 
-/* Los paneles reutilizados de la interfaz antigua toman los tokens nuevos. */
 #app.shell {
-  --c-bg: var(--bg);
-  --c-panel: var(--s1);
-  --c-panel-2: var(--s2);
-  --c-line: var(--ln);
-  --c-line-strong: var(--s3);
-  --c-text: var(--tx);
-  --c-muted: var(--mu);
-  --c-amber: var(--ac);
-  --c-amber-ink: var(--ac-ink);
-  --f-label: var(--f-ui);
-  --ls-label: 0;
-  --r-1: 6px;
-  --r-2: var(--rc);
-  --bevel: none;
   display: block;
   position: fixed;
   inset: 0;
@@ -146,12 +92,6 @@
   background: var(--bg);
   color: var(--tx);
   font: 15px/1.45 var(--f-ui);
-}
-.shell .label,
-.shell .sl span,
-.shell h2 {
-  text-transform: none;
-  letter-spacing: 0;
 }
 .shell button,
 .shell input[type='text'] {

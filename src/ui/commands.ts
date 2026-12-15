@@ -9,7 +9,6 @@ import type { FixtureLayer } from '../render3d/fixtures'
 import type { Viewport } from '../render3d/scene'
 import { captureScenes } from '../render3d/snapshot'
 import type { Dialogs } from './dialogs'
-import type { MenuDef, MenuItem } from './menu'
 import type { ThemeMode, ToolId } from './prefs'
 import { deleteSelectedFixtures } from './selection-actions'
 import { applyTheme, loadTheme } from './theme'
@@ -26,8 +25,6 @@ export interface Command {
   shortcut?: string[]
   /** Aparece en el menú "más" de la interfaz nueva. */
   menu?: boolean
-  /** Separador antes de este elemento en los menús. */
-  sepBefore?: boolean
   checked?: () => boolean
   enabled?: () => boolean
   run: () => void
@@ -189,7 +186,7 @@ export function buildCommands(d: CommandDeps): Command[] {
       enabled: () => store.getState().scenes.length > 1,
       run: deleteScene,
     },
-    { id: 'escena.anterior', label: 'Escena anterior', group: 'Escena', shortcut: ['ArrowLeft'], sepBefore: true, run: go(-1) },
+    { id: 'escena.anterior', label: 'Escena anterior', group: 'Escena', shortcut: ['ArrowLeft'], run: go(-1) },
     { id: 'escena.siguiente', label: 'Escena siguiente', group: 'Escena', shortcut: ['ArrowRight'], run: go(1) },
 
     {
@@ -197,13 +194,12 @@ export function buildCommands(d: CommandDeps): Command[] {
       label: 'Añadir foco…',
       group: 'Focos',
       keywords: ['catálogo', 'nuevo', 'colocar'],
-      run: () => (d.openCatalog ? d.openCatalog() : ui.setTab('c')),
+      run: () => d.openCatalog?.(),
     },
     {
       id: 'foco.seleccionarTodos',
       label: 'Seleccionar todos los focos',
       group: 'Focos',
-      sepBefore: true,
       run: () => ui.selectAll(store.getState().fixtures.map((f) => f.id)),
     },
     { id: 'foco.deseleccionar', label: 'Deseleccionar', group: 'Focos', enabled: () => ui.selected.size > 0, run: () => ui.clear() },
@@ -222,7 +218,6 @@ export function buildCommands(d: CommandDeps): Command[] {
       label: 'Apagar todos los focos',
       group: 'Focos',
       keywords: ['oscuro', 'blackout'],
-      sepBefore: true,
       run: () => store.dispatch(allOff),
     },
     {
@@ -243,8 +238,7 @@ export function buildCommands(d: CommandDeps): Command[] {
       run: () => {
         store.dispatch(addActor)
         ui.setActor('a' + store.getState().counters.actor)
-        if (d.setTool) d.setTool('montar')
-        else ui.setTab('p')
+        d.setTool?.('montar')
       },
     },
     {
@@ -269,7 +263,6 @@ export function buildCommands(d: CommandDeps): Command[] {
       group: 'Ver',
       keywords: ['zoom'],
       shortcut: ['+'],
-      sepBefore: true,
       enabled: has3d,
       run: () => vp?.rig.zoom(0.8),
     },
@@ -279,7 +272,6 @@ export function buildCommands(d: CommandDeps): Command[] {
       label: 'Vista desde sala',
       group: 'Ver',
       keywords: ['cámara', 'frente'],
-      sepBefore: true,
       enabled: has3d,
       run: setView('sala'),
     },
@@ -296,7 +288,6 @@ export function buildCommands(d: CommandDeps): Command[] {
       id: 'ver.luzSala',
       label: 'Encender / apagar luz de sala',
       group: 'Ver',
-      sepBefore: true,
       enabled: has3d,
       run: () => view.querySelector<HTMLButtonElement>('.hlt')?.click(),
     },
@@ -306,7 +297,6 @@ export function buildCommands(d: CommandDeps): Command[] {
       group: 'Ver',
       keywords: ['noche'],
       menu: true,
-      sepBefore: true,
       checked: () => theme === 'dark',
       run: setTheme('dark'),
     },
@@ -373,36 +363,6 @@ export function buildCommands(d: CommandDeps): Command[] {
       },
     },
   ]
-}
-
-/** Orden y títulos de la barra de menús actual (interfaz antigua). */
-const MENU_GROUPS: Array<[string, string[]]> = [
-  ['Archivo', ['Exportar']],
-  ['Edición', ['Edición']],
-  ['Escena', ['Escena']],
-  ['Focos', ['Focos']],
-  ['Personajes', ['Personajes']],
-  ['Ver', ['Ver']],
-  ['Ayuda', ['Ayuda']],
-]
-
-/** Genera la barra de menús de la interfaz actual a partir del registro. */
-export function commandsToMenus(cmds: Command[]): MenuDef[] {
-  return MENU_GROUPS.map(([title, groups]) => {
-    const items: Array<MenuItem | '-'> = []
-    for (const c of cmds) {
-      if (!groups.includes(c.group) || c.id.startsWith('herramienta.') || (c.id === 'buscar' && !c.enabled?.())) continue
-      if (c.sepBefore && items.length) items.push('-')
-      items.push({
-        label: c.label,
-        run: c.run,
-        kbd: c.shortcut?.[0] && shortcutLabel(c.shortcut[0]),
-        checked: c.checked,
-        disabled: c.enabled?.() === false,
-      })
-    }
-    return { title, items }
-  }).filter((m) => m.items.length)
 }
 
 const KEY_NAMES: Record<string, string> = { ArrowLeft: '←', ArrowRight: '→', Delete: 'Supr', Shift: 'Mayús' }
