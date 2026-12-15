@@ -30,6 +30,7 @@ export class UiState {
         this.primary = id
       }
     } else {
+      this.actor = null
       this.selected.clear()
       this.selected.add(id)
       this.primary = id
@@ -59,6 +60,7 @@ export class UiState {
   clear(): void {
     this.selected.clear()
     this.primary = null
+    this.actor = null
     this.emit()
   }
 
@@ -95,6 +97,9 @@ export class UiState {
 
   /** Se eligió un personaje en el escenario: se selecciona y se avisa (la interfaz abre su hoja). */
   pickActor(id: string): void {
+    // Elegir un personaje deja sin elegir los focos: la tarjeta muestra solo una cosa.
+    this.selected.clear()
+    this.primary = null
     this.setActor(id)
     this.actorPicked.forEach((fn) => fn(id))
   }
