@@ -1402,3 +1402,18 @@
     display: none;
   }
 }
+.sel-acts .more2 {
+  width: auto;
+  margin: 0;
+  padding: 8px 12px;
+}
+.sel-acts .btn2 {
+  padding: 8px 12px;
+}
+#app.shell .sel-acts > button {
+  min-height: 0;
+  margin: 0;
+  height: 36px;
+  padding-block: 0;
+  line-height: 1;
+}
