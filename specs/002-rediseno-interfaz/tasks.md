@@ -95,7 +95,7 @@
 **Independent test**: quickstart § 8.
 
 - [ ] T029 [US8] Hoja Presentar: oculta barra y carril, cápsula con anterior/siguiente/pantalla completa/salir, flechas y Esc — src/ui/shell/sheets/present.ts
-- [ ] T030 [US8] Hoja Exportar y menú del botón Exportar: PDF, CSV, JSON y restaurar copia — src/ui/shell/sheets/export.ts, src/ui/shell/topbar.ts
+- [x] T030 [US8] Hoja Exportar y menú del botón Exportar: PDF, CSV, JSON y restaurar copia — src/ui/shell/sheets/export.ts, src/ui/shell/topbar.ts
 
 ---
 
@@ -103,7 +103,7 @@
 
 **Independent test**: quickstart § 7.
 
-- [ ] T031 [US7] Iconos SVG de trazo para carril y barra (sin emojis) — src/ui/icons.ts
+- [x] T031 [US7] Iconos SVG de trazo para carril y barra (sin emojis) — src/ui/icons.ts
 - [ ] T032 [US7] Pulido visual de hojas, controles (interruptor, deslizador, muestras de color) y movimiento reducido — src/styles/shell.css
 - [ ] T033 [US7] Script de contraste de los tokens en ambos temas como test — tests/unit/contrast.test.ts
 
