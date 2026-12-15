@@ -12,7 +12,7 @@ const legacy = (): unknown => JSON.parse(readFileSync('tests/fixtures/legacy-bas
 describe('migración legacy → v2', () => {
   it('convierte campos, escenario, escena activa y extras', () => {
     const m = migrate(legacy())
-    expect(m.schemaVersion).toBe(2)
+    expect(m.schemaVersion).toBe(3)
     expect(m.stage).toEqual({ width: 20, depth: 10, height: 8 })
     expect(m.activeScene).toBe(1)
     expect(m.fixtures[0]?.position).toEqual({ x: -3, y: 6.6, z: 10 })

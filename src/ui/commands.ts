@@ -2,6 +2,8 @@ import { montajeToCsv } from '../export/csv'
 import { downloadFile, slug } from '../export/download'
 import { jsonToMontaje, montajeToJson } from '../export/json'
 import { montajeToPdf } from '../export/pdf'
+import { cueSheetCsv, cueSheetPdf } from '../export/cuesheet'
+import { montajeToUsitt } from '../export/usitt'
 import { addActor, addScene, allOff, deleteActiveScene, removeActor, replaceMontaje, setActiveScene } from '../model/actions'
 import type { Store } from '../model/store'
 import { MontajeError } from '../model/validate'
@@ -140,8 +142,39 @@ export function buildCommands(d: CommandDeps): Command[] {
     },
 
     {
+      id: 'exportar.mesa',
+      label: 'Archivo de cues para la mesa (USITT ASCII)',
+      group: 'Exportar',
+      keywords: ['mesa', 'cues', 'usitt', 'ascii', 'eos', 'consola', 'canales'],
+      run: () => {
+        try {
+          downloadFile('cues-mesa.asc', montajeToUsitt(store.getState()), 'text/plain;charset=us-ascii')
+          toast('Archivo de cues descargado: impórtalo en la mesa del teatro')
+        } catch (e) {
+          toast(e instanceof Error ? e.message : 'No se pudo generar el archivo')
+        }
+      },
+    },
+    {
+      id: 'exportar.hoja-pdf',
+      label: 'Hoja de cues para imprimir (PDF)',
+      group: 'Exportar',
+      keywords: ['mesa', 'cues', 'patch', 'enfoque', 'canales', 'técnico', 'imprimir'],
+      run: () => {
+        downloadFile('hoja-de-cues.pdf', cueSheetPdf(store.getState()), 'application/pdf')
+        toast('Hoja de cues descargada')
+      },
+    },
+    {
+      id: 'exportar.hoja-csv',
+      label: 'Hoja de cues para hoja de cálculo (CSV)',
+      group: 'Exportar',
+      keywords: ['mesa', 'cues', 'canales', 'excel', 'tabla'],
+      run: () => downloadFile('hoja-de-cues.csv', cueSheetCsv(store.getState()), 'text/csv;charset=utf-8'),
+    },
+    {
       id: 'exportar.pdf',
-      label: 'Exportar PDF (una página por escena)',
+      label: 'PDF con imagen de cada escena',
       group: 'Exportar',
       keywords: ['imprimir', 'documento'],
       enabled: has3d,
@@ -149,7 +182,7 @@ export function buildCommands(d: CommandDeps): Command[] {
     },
     {
       id: 'exportar.csv',
-      label: 'Exportar CSV para mesa u hoja de cálculo',
+      label: 'Todos los datos en CSV',
       group: 'Exportar',
       keywords: ['excel', 'tabla'],
       run: () => downloadFile('escenas-luces.csv', montajeToCsv(store.getState()), 'text/csv;charset=utf-8'),
@@ -397,7 +430,7 @@ export function pickCommands(store: Store, ui: UiState, after: () => void): Comm
   return [
     ...m.fixtures.map((f): Command => ({
       id: `elegir.foco.${f.id}`,
-      label: `Elegir foco: ${f.name}`,
+      label: `Elegir foco: ${f.name} · canal ${f.channel}`,
       group: 'Elegir',
       keywords: ['seleccionar', 'foco'],
       run: () => {

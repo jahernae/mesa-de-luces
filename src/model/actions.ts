@@ -72,12 +72,38 @@ export function defaultPlacement(type: FixtureType, n: number): Placement {
 }
 
 /** Crea un foco (sin tocar escenas). Usado por el montaje inicial y por `addFixture`. */
-export function makeFixture(type: FixtureType, n: number, id: string, placement?: Placement): Fixture {
+export function makeFixture(type: FixtureType, n: number, id: string, placement?: Placement, channel = 1): Fixture {
   const p = placement ?? defaultPlacement(type, n)
-  const f: Fixture = { id, type, name: `${typeDef(type).name} ${n + 1}`, position: p.position, target: p.target }
+  const f: Fixture = { id, type, name: `${typeDef(type).name} ${n + 1}`, channel, position: p.position, target: p.target }
   if (p.zone) f.zone = p.zone
   return f
 }
+
+/** Canales de mesa válidos. */
+export const CHANNEL_MAX = 512
+/** Menor canal libre (≥ 1) entre los focos del montaje. */
+export function nextChannel(m: Pick<Montaje, 'fixtures'>): number {
+  const used = new Set(m.fixtures.map((f) => f.channel))
+  let c = 1
+  while (used.has(c)) c++
+  return c
+}
+/** Motivo por el que un canal no vale para un foco, o `null` si vale. */
+export function channelProblem(m: Montaje, id: string, ch: number): string | null {
+  if (!Number.isInteger(ch) || ch < 1 || ch > CHANNEL_MAX) return `El canal debe ser un número entero entre 1 y ${CHANNEL_MAX}.`
+  const other = m.fixtures.find((f) => f.channel === ch && f.id !== id)
+  return other ? `El canal ${ch} ya es de «${other.name}».` : null
+}
+/** Cambia el canal de un foco; si no es válido o está ocupado, no cambia nada. */
+export const setChannel =
+  (id: string, ch: number): Action =>
+  (m) => {
+    const f = m.fixtures.find((x) => x.id === id)
+    if (!f || f.channel === ch || channelProblem(m, id, ch)) return m
+    const next = structuredClone(m)
+    next.fixtures.find((x) => x.id === id)!.channel = ch
+    return next
+  }
 
 /** Id del último foco creado (tras `addFixture`). */
 export const lastFixtureId = (m: Montaje): string => 'f' + m.counters.fixture
@@ -89,7 +115,7 @@ export const addFixture =
     if (m.fixtures.length >= MAX_FIXTURES) return m
     const next = structuredClone(m)
     const n = next.fixtures.filter((f) => f.type === type).length
-    const f = makeFixture(type, n, 'f' + ++next.counters.fixture, placement)
+    const f = makeFixture(type, n, 'f' + ++next.counters.fixture, placement, nextChannel(next))
     next.fixtures.push(f)
     next.scenes.forEach((s, i) => {
       s.states[f.id] = defaultState(f, i === next.activeScene)

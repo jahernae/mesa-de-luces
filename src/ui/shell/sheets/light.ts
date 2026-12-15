@@ -1,4 +1,13 @@
-import { allOff, copyStateToType, getActive, setFixtureState, type StatePatch } from '../../../model/actions'
+import {
+  allOff,
+  CHANNEL_MAX,
+  channelProblem,
+  copyStateToType,
+  getActive,
+  setChannel,
+  setFixtureState,
+  type StatePatch,
+} from '../../../model/actions'
 import { GELS, typeDef } from '../../../model/fixture-types'
 import type { Store } from '../../../model/store'
 import { esc } from '../../dom'
@@ -6,6 +15,7 @@ import { aimPadHtml, beamIcon, syncAimPad, wireAimPad } from '../aim-pad'
 import { colorPopHtml, syncColorPop, wireColorPops } from '../color-pop'
 import { deleteSelectedFixtures } from '../../selection-actions'
 import type { UiState } from '../../ui-state'
+import { toast } from '../../toast'
 
 const range = (k: string, label: string, min: number, max: number, step: number, value: number, unit: string): string =>
   `<label class="fld"><span class="lab">${label}</span><output class="val" data-o="${k}">${value}${unit}</output>` +
@@ -26,7 +36,7 @@ export function mountLightSheet(root: HTMLElement, store: Store, ui: UiState, op
         const s = states[f.id]
         return (
           `<button type="button" class="chip2${ui.selected.has(f.id) ? ' on' : ''}" data-a="sel" data-id="${f.id}" aria-pressed="${ui.selected.has(f.id)}">` +
-          `<i class="dot2${s?.on ? '' : ' off'}" style="--c:${s?.color ?? '#fff'}"></i>${esc(f.name)}</button>`
+          `<i class="dot2${s?.on ? '' : ' off'}" style="--c:${s?.color ?? '#fff'}"></i><small class="ch-n" title="Canal ${f.channel}">${f.channel}</small>${esc(f.name)}</button>`
         )
       })
       .join('')
@@ -58,7 +68,7 @@ export function mountLightSheet(root: HTMLElement, store: Store, ui: UiState, op
     const many = ui.selected.size > 1
     root.innerHTML = `
       <div class="sel-row">
-        <b class="sel-name" title="En «${esc(getActive(m).name)}»${many ? ' · los cambios se aplican a todos' : ' · arrastra el círculo del suelo para apuntarlo'}">${many ? `${ui.selected.size} focos` : esc(f.name)}</b>
+        <b class="sel-name" title="En «${esc(getActive(m).name)}»${many ? ' · los cambios se aplican a todos' : ' · arrastra el círculo del suelo para apuntarlo'}">${many ? `${ui.selected.size} focos` : `${esc(f.name)}<small class="ch-n ch-tag" title="Canal de la mesa">${f.channel}</small>`}</b>
         <input type="checkbox" role="switch" class="sw2" data-k="on" ${s.on ? 'checked' : ''} aria-label="Encendido" title="Encendido">
         <label class="lint">          <input type="range" data-k="i" min="0" max="100" step="1" value="${s.intensity}" aria-label="Intensidad">
           <output class="val" data-o="i">${s.intensity}${UNIT.i!}</output></label>
@@ -70,6 +80,7 @@ export function mountLightSheet(root: HTMLElement, store: Store, ui: UiState, op
       </div>
       <div class="sel-more" ${more ? '' : 'hidden'}>
         <div class="beam-card">
+          <label class="chan" title="Número de canal de este foco en la mesa de luces del teatro"><span>Canal en la mesa</span><input type="number" data-ch min="1" max="${CHANNEL_MAX}" step="1" inputmode="numeric" value="${f.channel}"></label>
           <div class="beam-wrap">${beamIcon(s.beam, s.color)}</div>
           ${range('a', 'Apertura del haz', 5, 60, 1, s.beam, UNIT.a!)}
           <button type="button" class="lnk" data-a="type" title="Copia encendido, intensidad, color y apertura a todos los focos de tipo «${esc(typeDef(f.type).name)}» en esta escena">Aplicar a los del mismo tipo</button>
@@ -104,6 +115,11 @@ export function mountLightSheet(root: HTMLElement, store: Store, ui: UiState, op
       const k = o.dataset.o!
       o.textContent = `${vals[k]}${UNIT[k] ?? ''}`
     })
+    const ch = root.querySelector<HTMLInputElement>('input[data-ch]')
+    const pf = m.fixtures.find((x) => x.id === ui.primary)
+    if (ch && pf && ch !== document.activeElement) ch.value = String(pf.channel)
+    const tag = root.querySelector('.ch-tag')
+    if (tag && pf) tag.textContent = String(pf.channel)
     syncColorPop(root, s.color)
     syncAimPad(root, s)
     const beam = root.querySelector('.beam-wrap')
@@ -141,6 +157,25 @@ export function mountLightSheet(root: HTMLElement, store: Store, ui: UiState, op
     store.dispatch(setFixtureState([...ui.selected], patch), { group: `fx:${k}:${[...ui.selected].join(',')}` })
   })
 
+  root.addEventListener('change', (e) => {
+    const t = e.target as HTMLInputElement
+    if (!t.matches('input[data-ch]') || !ui.primary) return
+    const m = store.getState()
+    const f = m.fixtures.find((x) => x.id === ui.primary)
+    if (!f) return
+    const ch = Number(t.value)
+    const problem = t.value.trim() === '' ? `El canal debe ser un número entero entre 1 y ${CHANNEL_MAX}.` : channelProblem(m, f.id, ch)
+    if (problem) {
+      toast(problem)
+      t.value = String(f.channel)
+      return
+    }
+    store.dispatch(setChannel(f.id, ch))
+  })
+  root.addEventListener('keydown', (e) => {
+    const t = e.target as HTMLElement
+    if (e.key === 'Enter' && t.matches('input[data-ch]')) (t as HTMLInputElement).blur()
+  })
   wireColorPops(root)
   wireAimPad(root, store, ui)
   store.subscribe(render)

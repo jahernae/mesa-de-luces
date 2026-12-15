@@ -1,6 +1,6 @@
 /** Modelo de datos de Mesa de luces (formato v2). Ver specs/001-migracion-vite-ts/data-model.md */
 
-export const SCHEMA_VERSION = 2 as const
+export const SCHEMA_VERSION = 3 as const
 
 export interface Vec3 {
   x: number
@@ -20,6 +20,8 @@ export interface Fixture {
   id: string
   type: FixtureType
   name: string
+  /** Canal de la mesa de luces (1–512), único en el montaje. */
+  channel: number
   position: Vec3
   /** Punto al que apunta por defecto. */
   target: Vec3

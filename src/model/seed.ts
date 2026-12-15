@@ -42,7 +42,7 @@ export function createSeedMontaje(): Montaje {
   const fixtures = SEED_TYPES.map((type) => {
     const n = seen[type] ?? 0
     seen[type] = n + 1
-    return makeFixture(type, n, 'f' + ++counters.fixture)
+    return makeFixture(type, n, 'f' + ++counters.fixture, undefined, counters.fixture)
   })
   const scenes = [
     makeScene(

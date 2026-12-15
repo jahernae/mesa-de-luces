@@ -31,7 +31,7 @@ describe('montaje inicial', () => {
     expect(m.scenes).toHaveLength(4)
     m.scenes.forEach((s) => expect(s.actors).toHaveLength(3))
     expect(m.stage).toEqual({ width: 16, depth: 12.5, height: 10 })
-    expect(m.schemaVersion).toBe(2)
+    expect(m.schemaVersion).toBe(3)
   })
 
   it('cada escena tiene estado para cada foco', () => {
