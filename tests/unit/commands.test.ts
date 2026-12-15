@@ -81,7 +81,7 @@ describe('buscador de acciones', () => {
     expect(labels('añadir foco')[0]).toBe('foco.anadir')
   })
   it('busca en palabras clave y prioriza el inicio de la etiqueta', () => {
-    expect(labels('excel')).toEqual(['exportar.csv'])
+    expect(labels('excel')).toEqual(['exportar.hoja-csv', 'exportar.csv'])
     expect(labels('exportar')[0]).toMatch(/^exportar\./)
   })
   it('omite lo que no está disponible', () => {

@@ -2,6 +2,7 @@ import { setFixtureState } from '../../model/actions'
 import type { Store } from '../../model/store'
 import type { Fixture, FixtureState, Montaje } from '../../model/types'
 import type { UiState } from '../ui-state'
+import { aimText } from '../../model/describe'
 
 /** Límites del punto de mira (los mismos que al arrastrarlo en el escenario). */
 export function aimBounds(stage: Montaje['stage']): { xMin: number; xMax: number; zMin: number; zMax: number } {
@@ -79,13 +80,6 @@ export function aimPadHtml(m: Montaje, f: Fixture, s: FixtureState): string {
     </div>`
 }
 
-/** Posición en palabras, vista desde el público: «1,2 m a la izquierda · 1 m hacia el público». */
-const aimText = (s: FixtureState): string => {
-  const n = (v: number): string => Math.abs(r1(v)).toLocaleString('es-ES')
-  const x = r1(s.target.x) === 0 ? 'al centro' : `${n(s.target.x)} m a la ${s.target.x < 0 ? 'izquierda' : 'derecha'}`
-  const z = r1(s.target.z) === 0 ? 'en medio' : `${n(s.target.z)} m hacia ${s.target.z < 0 ? 'el fondo' : 'el público'}`
-  return `${x} · ${z}`
-}
 const aimLabel = (s: FixtureState): string => `Punto de mira: ${aimText(s)}`
 
 /** Mueve el punto, la línea y la mancha sin redibujar el plano. */

@@ -7,7 +7,15 @@ import { icon2 } from '../../icons'
 /** Hoja Exportar: un botón por formato, desde el registro de comandos. */
 /** Devuelve `render`, para redibujar cuando los comandos estén listos. */
 export function mountExportSheet(root: HTMLElement, commands: () => Command[]): () => void {
-  const ids = ['exportar.mesa', 'exportar.pdf', 'exportar.csv', 'exportar.json', 'copia.restaurar']
+  const ids = [
+    'exportar.mesa',
+    'exportar.hoja-pdf',
+    'exportar.hoja-csv',
+    'exportar.pdf',
+    'exportar.csv',
+    'exportar.json',
+    'copia.restaurar',
+  ]
   const render = (): void => {
     const byId = new Map(commands().map((c) => [c.id, c]))
     root.innerHTML =

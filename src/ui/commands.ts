@@ -2,6 +2,7 @@ import { montajeToCsv } from '../export/csv'
 import { downloadFile, slug } from '../export/download'
 import { jsonToMontaje, montajeToJson } from '../export/json'
 import { montajeToPdf } from '../export/pdf'
+import { cueSheetCsv, cueSheetPdf } from '../export/cuesheet'
 import { montajeToUsitt } from '../export/usitt'
 import { addActor, addScene, allOff, deleteActiveScene, removeActor, replaceMontaje, setActiveScene } from '../model/actions'
 import type { Store } from '../model/store'
@@ -155,8 +156,25 @@ export function buildCommands(d: CommandDeps): Command[] {
       },
     },
     {
+      id: 'exportar.hoja-pdf',
+      label: 'Hoja de cues para imprimir (PDF)',
+      group: 'Exportar',
+      keywords: ['mesa', 'cues', 'patch', 'enfoque', 'canales', 'técnico', 'imprimir'],
+      run: () => {
+        downloadFile('hoja-de-cues.pdf', cueSheetPdf(store.getState()), 'application/pdf')
+        toast('Hoja de cues descargada')
+      },
+    },
+    {
+      id: 'exportar.hoja-csv',
+      label: 'Hoja de cues para hoja de cálculo (CSV)',
+      group: 'Exportar',
+      keywords: ['mesa', 'cues', 'canales', 'excel', 'tabla'],
+      run: () => downloadFile('hoja-de-cues.csv', cueSheetCsv(store.getState()), 'text/csv;charset=utf-8'),
+    },
+    {
       id: 'exportar.pdf',
-      label: 'Exportar PDF (una página por escena)',
+      label: 'PDF con imagen de cada escena',
       group: 'Exportar',
       keywords: ['imprimir', 'documento'],
       enabled: has3d,
@@ -164,7 +182,7 @@ export function buildCommands(d: CommandDeps): Command[] {
     },
     {
       id: 'exportar.csv',
-      label: 'Exportar CSV para mesa u hoja de cálculo',
+      label: 'Todos los datos en CSV',
       group: 'Exportar',
       keywords: ['excel', 'tabla'],
       run: () => downloadFile('escenas-luces.csv', montajeToCsv(store.getState()), 'text/csv;charset=utf-8'),
