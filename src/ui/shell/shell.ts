@@ -93,7 +93,7 @@ export function mountTools(layout: ShellLayout, initial: ToolId | null, save: (t
   }
 
   layout.rail.addEventListener('click', (e) => {
-    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-tool]')
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-tool]')
     if (b) set(b.dataset.tool as ToolId, true)
   })
   layout.sheet.addEventListener('click', (e) => {
