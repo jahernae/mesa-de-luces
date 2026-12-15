@@ -16,7 +16,7 @@ Manejo básico: el escenario ocupa la pantalla y un carril a la izquierda (abajo
 - **Presentar**: pasar escenas a pantalla completa.
 - **Exportar**: PDF, CSV y copia de seguridad.
 
-Arrastra para girar la vista, rueda o pellizco para zoom, Mayús o clic derecho para desplazar. **Ctrl+K** busca cualquier acción, **Ctrl+Z** / **Ctrl+Mayús+Z** deshacen y rehacen, las teclas **1–5** abren las herramientas y **Esc** cierra lo abierto. La primera vez aparece una guía de tres pasos (se puede volver a ver desde *Más*).
+Arrastra para girar la vista, rueda o pellizco para zoom, Mayús o clic derecho para desplazar. Con un foco o personaje elegido, las **flechas** lo mueven (Mayús: 1 m) y en **Ctrl+K** puedes elegirlo por su nombre. **Ctrl+K** busca cualquier acción, **Ctrl+Z** / **Ctrl+Mayús+Z** deshacen y rehacen, las teclas **1–5** abren las herramientas y **Esc** cierra lo abierto. La primera vez aparece una guía de tres pasos (se puede volver a ver desde *Más*).
 
 ### Tus datos
 

@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { createSeedMontaje } from '../../src/model/seed'
-import { MontajeError, normalizeMontaje } from '../../src/model/validate'
+import { jsonToMontaje, MAX_IMPORT_BYTES } from '../../src/export/json'
+import { MAX_FIXTURES } from '../../src/model/fixture-types'
+import { IMPORT_LIMITS, MontajeError, normalizeMontaje } from '../../src/model/validate'
 
 const seedJson = (): Record<string, any> => JSON.parse(JSON.stringify(createSeedMontaje()))
 
@@ -100,5 +102,43 @@ describe('normalizeMontaje', () => {
     const d = seedJson()
     d.fixtures[2].position = { x: 'a', y: 1, z: 1 }
     expect(() => normalizeMontaje(d)).toThrow(/foco 3/)
+  })
+})
+
+describe('límites al importar', () => {
+  it('rechaza más focos de los permitidos', () => {
+    const d = seedJson()
+    const f = d.fixtures[0]
+    d.fixtures = Array.from({ length: MAX_FIXTURES + 1 }, (_, i) => ({ ...f, id: `f${i + 1}` }))
+    expect(() => normalizeMontaje(d)).toThrow(/máximo es 30/)
+  })
+
+  it('rechaza demasiadas escenas o personajes', () => {
+    const d = seedJson()
+    d.scenes = Array.from({ length: IMPORT_LIMITS.scenes + 1 }, () => d.scenes[0])
+    expect(() => normalizeMontaje(d)).toThrow(/demasiadas escenas/)
+    const e = seedJson()
+    e.scenes[0].actors = Array.from({ length: IMPORT_LIMITS.actorsPerScene + 1 }, (_, i) => ({
+      id: `a${i + 1}`,
+      name: 'P',
+      position: { x: 0, z: 0 },
+      color: '#ffffff',
+    }))
+    expect(() => normalizeMontaje(e)).toThrow(/demasiados personajes/)
+  })
+
+  it('recorta nombres largos, coordenadas extremas y medidas del escenario', () => {
+    const d = seedJson()
+    d.fixtures[0].name = 'x'.repeat(5000)
+    d.fixtures[0].position = { x: 1e9, y: -1e9, z: 3 }
+    d.stage = { width: 1e6, depth: 1, height: 10 }
+    const m = normalizeMontaje(d)
+    expect(m.fixtures[0]!.name).toHaveLength(IMPORT_LIMITS.name)
+    expect(m.fixtures[0]!.position).toEqual({ x: IMPORT_LIMITS.coord, y: -IMPORT_LIMITS.coord, z: 3 })
+    expect(m.stage).toEqual({ width: 40, depth: 5, height: 10 })
+  })
+
+  it('rechaza copias de más de 5 MB sin intentar leerlas', () => {
+    expect(() => jsonToMontaje(' '.repeat(MAX_IMPORT_BYTES + 1))).toThrow(/demasiado grande/)
   })
 })

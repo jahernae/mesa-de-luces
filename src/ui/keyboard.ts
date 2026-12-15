@@ -15,12 +15,19 @@ const isTextField = (t: EventTarget | null): boolean =>
  * Atajos globales. Esc cierra diálogos y menús, cancela el foco armado o quita la selección.
  * El resto sale del registro de comandos. Las teclas sin Ctrl no actúan mientras se escribe en un campo.
  */
-export function mountKeyboard(ui: UiState, closers: Closer[] = [], commands: () => Command[] = () => [], onIdleEscape?: () => void): void {
+export function mountKeyboard(
+  ui: UiState,
+  closers: Closer[] = [],
+  commands: () => Command[] = () => [],
+  onIdleEscape?: () => void,
+  /** Tecla para lo elegido en el escenario (p. ej. moverlo con flechas); `true` si la usó. */
+  onStageKey?: (e: KeyboardEvent) => boolean,
+): void {
   window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       for (const close of closers) if (close()) return
       if (ui.arm) ui.setArm(null)
-      else if (ui.selected.size) ui.clear()
+      else if (ui.selected.size || ui.actor) ui.clear()
       else onIdleEscape?.()
       return
     }
@@ -28,6 +35,12 @@ export function mountKeyboard(ui: UiState, closers: Closer[] = [], commands: () 
     if (!withCtrl && isTyping(e.target)) return
     // En campos de texto, Ctrl+Z es el deshacer del propio campo, salvo Ctrl+K.
     if (withCtrl && isTextField(e.target) && e.key.toLowerCase() !== 'k') return
+    // Las flechas dentro de menús, hojas o listas son de esos controles.
+    const inWidget = e.target instanceof Element && e.target.closest('.pop, .sheet, [role="listbox"], [role="menu"]')
+    if (!withCtrl && !inWidget && onStageKey?.(e)) {
+      e.preventDefault()
+      return
+    }
     for (const c of commands()) {
       if (!c.shortcut?.some((s) => matchesShortcut(e, s))) continue
       if (c.enabled?.() === false) return

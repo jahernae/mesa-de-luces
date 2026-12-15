@@ -26,7 +26,7 @@ const GAP = 14
  * Tarjeta junto al foco o personaje elegido en el escenario (herramienta Montar).
  * Sigue al objeto en pantalla mientras se gira la cámara.
  */
-export function mountPickCard(d: PickCardDeps): { refresh(): void } {
+export function mountPickCard(d: PickCardDeps): { refresh(): void; focus(): void } {
   const { store, ui, vp } = d
   const card = document.createElement('div')
   card.className = 'pick-card'
@@ -177,6 +177,12 @@ export function mountPickCard(d: PickCardDeps): { refresh(): void } {
     refresh: () => {
       key = ''
       render()
+    },
+    /** Lleva el foco del teclado al primer control de la tarjeta. */
+    focus: () => {
+      key = ''
+      render()
+      if (!card.hidden) card.querySelector<HTMLElement>('input, button')?.focus()
     },
   }
 }
