@@ -10,7 +10,11 @@ export interface Popover {
  * Menú emergente anclado a un botón. Los elementos salen del registro de comandos
  * y se recalculan al abrirse (para reflejar marcas y estados desactivados).
  */
-export function mountPopover(button: HTMLButtonElement, items: () => Array<Command | '-'>, align: 'left' | 'right' = 'right'): Popover {
+export function mountPopover(
+  button: HTMLButtonElement,
+  items: () => Array<Command | '-'>,
+  align: 'left' | 'right' | 'rail' = 'right',
+): Popover {
   const menu = document.createElement('div')
   menu.className = `pop glass pop-${align}`
   menu.setAttribute('role', 'menu')

@@ -978,3 +978,38 @@
 :root[data-theme='light'] #app.shell .b-actors .row button {
   color: #c62f22;
 }
+
+/* Menú "Más" anclado al carril: se abre hacia la derecha (hacia arriba en el móvil) */
+.pop-rail {
+  top: auto;
+  bottom: 0;
+  left: calc(100% + 14px);
+}
+@media (max-width: 700px) {
+  .pop-rail {
+    left: auto;
+    right: 0;
+    bottom: calc(100% + 14px);
+  }
+  .rail .anchor {
+    flex: 1;
+    display: flex;
+  }
+}
+.rail .anchor > button {
+  width: 100%;
+}
+#app.shell .rail .pop button {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 9px 12px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--tx);
+  text-align: left;
+}
+#app.shell .rail .pop button:disabled {
+  color: var(--mu);
+}
