@@ -59,28 +59,26 @@ export function mountLightSheet(root: HTMLElement, store: Store, ui: UiState, op
       <div class="subh"><b>${many ? `${ui.selected.size} focos` : esc(f.name)}</b>
         <span class="mu">en «${esc(getActive(m).name)}»${many ? ' · los cambios se aplican a todos' : ' · arrastra el círculo del suelo para apuntarlo'}</span>
         <button type="button" class="lnk" data-a="clr">Elegir otro</button></div>
-      <div class="cols2">
-        <div>
-          <label class="fld row2"><span class="lab">Encendido</span>
-            <input type="checkbox" role="switch" class="sw2" data-k="on" ${s.on ? 'checked' : ''} aria-label="Encendido"></label>
-          ${range('i', 'Intensidad', 0, 100, 1, s.intensity, UNIT.i!)}
+      <div class="sel-row">
+        <input type="checkbox" role="switch" class="sw2" data-k="on" ${s.on ? 'checked' : ''} aria-label="Encendido" title="Encendido">
+        <label class="lint"><span class="lab">Intensidad</span>
+          <input type="range" data-k="i" min="0" max="100" step="1" value="${s.intensity}" aria-label="Intensidad">
+          <output class="val" data-o="i">${s.intensity}${UNIT.i!}</output></label>
+        <div class="gels" role="group" aria-label="Color">
+          ${GELS.map((g) => `<button type="button" class="gel2${g.toLowerCase() === s.color.toLowerCase() ? ' on' : ''}" data-a="gel" data-c="${g}" style="--c:${g}" aria-label="Color ${g}" aria-pressed="${g.toLowerCase() === s.color.toLowerCase()}"></button>`).join('')}
+          <input type="color" data-k="c" value="${s.color}" aria-label="Otro color">
         </div>
-        <div>
-          <span class="lab">Color</span>
-          <div class="gels" role="group" aria-label="Color">
-            ${GELS.map((g) => `<button type="button" class="gel2${g.toLowerCase() === s.color.toLowerCase() ? ' on' : ''}" data-a="gel" data-c="${g}" style="--c:${g}" aria-label="Color ${g}" aria-pressed="${g.toLowerCase() === s.color.toLowerCase()}"></button>`).join('')}
-            <input type="color" data-k="c" value="${s.color}" aria-label="Otro color">
-          </div>
+        <div class="sel-acts">
+          <button type="button" class="more2" data-a="more" aria-expanded="${more}">Más ajustes</button>
+          <button type="button" class="btn2 danger" data-a="del">Quitar</button>
         </div>
       </div>
-      <button type="button" class="more2" data-a="more" aria-expanded="${more}">Más ajustes</button>
-      <div class="cols2" ${more ? '' : 'hidden'}>
+      <div class="cols2 sel-more" ${more ? '' : 'hidden'}>
         <div>${range('a', 'Apertura', 5, 60, 1, s.beam, UNIT.a!)}</div>
         <div>${range('tx', 'Apunta: izquierda–derecha', -w / 2, w / 2, 0.1, +s.target.x.toFixed(1), UNIT.tx!)}
           ${range('tz', 'Apunta: fondo–boca', -0.6 * d, 0.72 * d + 1, 0.1, +s.target.z.toFixed(1), UNIT.tz!)}</div>
         <div class="acts">
           <button type="button" class="btn2" data-a="type">Copiar a todos los ${esc(typeDef(f.type).name.toLowerCase())}</button>
-          <button type="button" class="btn2 danger" data-a="del">Quitar ${many ? 'focos' : 'foco'}</button>
         </div>
       </div>`
   }
