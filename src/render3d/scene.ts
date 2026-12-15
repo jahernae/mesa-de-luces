@@ -124,7 +124,7 @@ export class Viewport {
     this.stageGroup.add(grid)
     add(new THREE.BoxGeometry(w, 0.3, 0.2), lambert(0xb89a6e), 0, 0.15, z1)
     add(new THREE.PlaneGeometry(w, h), lambert(0xcfd2dc), 0, h / 2, z0)
-    add(new THREE.BoxGeometry(0.375 * w, 0.4, 1.2), lambert(0x55556a), 0, 0.7 * h, 0.91 * d)
+    // (Se quitó el volumen de la cabina de control: tapaba la escena desde la vista de sala.)
 
     this.bars = [
       { k: 'foh', z: 0.72 * d, y: 0.64 * h, w: 0.475 * w },

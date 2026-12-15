@@ -105,7 +105,7 @@
 
 - [x] T031 [US7] Iconos SVG de trazo para carril y barra (sin emojis) — src/ui/icons.ts
 - [ ] T032 [US7] Pulido visual de hojas, controles (interruptor, deslizador, muestras de color) y movimiento reducido — src/styles/shell.css
-- [ ] T033 [US7] Script de contraste de los tokens en ambos temas como test — tests/unit/contrast.test.ts
+- [x] T033 [US7] Script de contraste de los tokens en ambos temas como test — tests/unit/contrast.test.ts
 
 ---
 
