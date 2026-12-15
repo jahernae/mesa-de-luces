@@ -1143,3 +1143,82 @@
     gap: 5px;
   }
 }
+
+/* Botón de color con paleta desplegable */
+.cpick {
+  position: relative;
+}
+.cbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px 4px 4px;
+  border-radius: 999px;
+  background: var(--s2);
+  border: 1px solid var(--ln);
+  color: var(--tx);
+}
+.cbtn i {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: inset 0 0 0 2px rgb(0 0 0 / 0.15);
+}
+.cbtn::after {
+  content: '';
+  border: 4px solid transparent;
+  border-top-color: currentColor;
+  margin-top: 4px;
+}
+.cpop {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 0;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: repeat(6, 28px);
+  gap: 8px;
+  padding: 10px;
+  background: var(--s1);
+  border: 1px solid var(--ln);
+  border-radius: var(--rc);
+  box-shadow: var(--shadow);
+}
+.cpop[hidden] {
+  display: none;
+}
+.cpop .gel2 {
+  width: 28px;
+  height: 28px;
+}
+.cpop input[type='color'] {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+}
+/* La hoja recorta lo que sobresale: con la paleta abierta, se deja ver */
+.sheet:has(.cpop:not([hidden])) {
+  overflow: visible;
+}
+.cpop {
+  left: auto;
+  right: 0;
+}
+/* Montar: los botones y la fila del personaje comparten línea si caben */
+.b-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 22px;
+}
+.b-main[hidden] {
+  display: none;
+}
+.b-bar + .b-actor {
+  margin-top: 0;
+  flex: 1 1 auto;
+}

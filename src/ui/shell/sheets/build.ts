@@ -2,6 +2,7 @@ import { addActor, getActive, removeActor, updateActor } from '../../../model/ac
 import { ACTOR_COLORS, MAX_FIXTURES } from '../../../model/fixture-types'
 import type { Store } from '../../../model/store'
 import { esc, q } from '../../dom'
+import { colorPopHtml, syncColorPop, wireColorPops } from '../color-pop'
 import { icon2 } from '../../icons'
 import type { UiState } from '../../ui-state'
 
@@ -46,20 +47,13 @@ export function mountBuildSheet(root: HTMLElement, store: Store, ui: UiState): B
       // Mismo personaje: se actualizan nombre y color sin rehacer la fila (no se pierde el cursor).
       const name = actorRow.querySelector<HTMLInputElement>('[data-p="aname"]')
       if (name && document.activeElement !== name) name.value = a.name
-      actorRow.querySelectorAll<HTMLButtonElement>('[data-a="acol"]').forEach((b) => {
-        const on = b.dataset.c === a.color
-        b.classList.toggle('on', on)
-        b.setAttribute('aria-pressed', String(on))
-      })
+      syncColorPop(actorRow, a.color)
       return
     }
     actorKey = k
     actorRow.innerHTML = `
       <input type="text" class="b-name" data-p="aname" data-id="${a.id}" value="${esc(a.name)}" aria-label="Nombre del personaje" maxlength="80">
-      <div class="gels" role="group" aria-label="Color del personaje">${ACTOR_COLORS.map(
-        (c) =>
-          `<button type="button" class="gel2${c === a.color ? ' on' : ''}" data-a="acol" data-c="${c}" style="--c:${c}" aria-label="Color ${c}" aria-pressed="${c === a.color}"></button>`,
-      ).join('')}</div>
+      ${colorPopHtml({ current: a.color, colors: ACTOR_COLORS, action: 'acol', label: 'Color del personaje' })}
       <div class="sel-acts"><button type="button" class="btn2 danger" data-a="delA" title="Quitar de esta escena">Quitar</button></div>`
   }
 
@@ -102,6 +96,7 @@ export function mountBuildSheet(root: HTMLElement, store: Store, ui: UiState): B
     const t = e.target as HTMLInputElement
     if (t.dataset.p === 'aname' && ui.actor) store.dispatch(updateActor(ui.actor, { name: t.value }), { group: `actor-name:${ui.actor}` })
   })
+  wireColorPops(root)
   store.subscribe(render)
   store.subscribe(renderActor)
   ui.subscribe(renderActor)

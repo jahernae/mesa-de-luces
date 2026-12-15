@@ -2,6 +2,7 @@ import { allOff, copyStateToType, getActive, setFixtureState, type StatePatch } 
 import { GELS, typeDef } from '../../../model/fixture-types'
 import type { Store } from '../../../model/store'
 import { esc } from '../../dom'
+import { colorPopHtml, syncColorPop, wireColorPops } from '../color-pop'
 import { deleteSelectedFixtures } from '../../selection-actions'
 import type { UiState } from '../../ui-state'
 
@@ -61,22 +62,17 @@ export function mountLightSheet(root: HTMLElement, store: Store, ui: UiState, op
         <input type="checkbox" role="switch" class="sw2" data-k="on" ${s.on ? 'checked' : ''} aria-label="Encendido" title="Encendido">
         <label class="lint">          <input type="range" data-k="i" min="0" max="100" step="1" value="${s.intensity}" aria-label="Intensidad">
           <output class="val" data-o="i">${s.intensity}${UNIT.i!}</output></label>
-        <div class="gels" role="group" aria-label="Color">
-          ${GELS.map((g) => `<button type="button" class="gel2${g.toLowerCase() === s.color.toLowerCase() ? ' on' : ''}" data-a="gel" data-c="${g}" style="--c:${g}" aria-label="Color ${g}" aria-pressed="${g.toLowerCase() === s.color.toLowerCase()}"></button>`).join('')}
-          <input type="color" data-k="c" value="${s.color}" aria-label="Otro color">
-        </div>
+        ${colorPopHtml({ current: s.color, colors: GELS, action: 'gel', label: 'Color', extra: `<input type="color" data-k="c" value="${s.color}" aria-label="Otro color" title="Otro color">` })}
         <div class="sel-acts">
           <button type="button" class="more2" data-a="more" aria-expanded="${more}">Más ajustes</button>
           <button type="button" class="btn2 danger" data-a="del">Quitar</button>
         </div>
       </div>
       <div class="cols2 sel-more" ${more ? '' : 'hidden'}>
-        <div>${range('a', 'Apertura', 5, 60, 1, s.beam, UNIT.a!)}</div>
+        <div>${range('a', 'Apertura', 5, 60, 1, s.beam, UNIT.a!)}
+          <div class="acts"><button type="button" class="btn2" data-a="type" title="Copia encendido, intensidad, color y apertura a todos los focos de tipo «${esc(typeDef(f.type).name)}» en esta escena">Aplicar a los del mismo tipo</button></div></div>
         <div>${range('tx', 'Apunta: izquierda–derecha', -w / 2, w / 2, 0.1, +s.target.x.toFixed(1), UNIT.tx!)}
           ${range('tz', 'Apunta: fondo–boca', -0.6 * d, 0.72 * d + 1, 0.1, +s.target.z.toFixed(1), UNIT.tz!)}</div>
-        <div class="acts">
-          <button type="button" class="btn2" data-a="type">Copiar a todos los ${esc(typeDef(f.type).name.toLowerCase())}</button>
-        </div>
       </div>`
   }
 
@@ -106,11 +102,7 @@ export function mountLightSheet(root: HTMLElement, store: Store, ui: UiState, op
       const k = o.dataset.o!
       o.textContent = `${vals[k]}${UNIT[k] ?? ''}`
     })
-    root.querySelectorAll<HTMLButtonElement>('.gel2').forEach((b) => {
-      const on = b.dataset.c!.toLowerCase() === s.color.toLowerCase()
-      b.classList.toggle('on', on)
-      b.setAttribute('aria-pressed', String(on))
-    })
+    syncColorPop(root, s.color)
   }
 
   root.addEventListener('click', (e) => {
@@ -144,6 +136,7 @@ export function mountLightSheet(root: HTMLElement, store: Store, ui: UiState, op
     store.dispatch(setFixtureState([...ui.selected], patch), { group: `fx:${k}:${[...ui.selected].join(',')}` })
   })
 
+  wireColorPops(root)
   store.subscribe(render)
   ui.subscribe(render)
   render()
