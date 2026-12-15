@@ -60,16 +60,13 @@ export function mountBuildSheet(root: HTMLElement, store: Store, ui: UiState): B
         (c) =>
           `<button type="button" class="gel2${c === a.color ? ' on' : ''}" data-a="acol" data-c="${c}" style="--c:${c}" aria-label="Color ${c}" aria-pressed="${c === a.color}"></button>`,
       ).join('')}</div>
-      <span class="mu">Arrástralo o muévelo con las flechas</span>
-      <div class="sel-acts"><button type="button" class="btn2 danger" data-a="delA">Quitar de esta escena</button></div>`
+      <div class="sel-acts"><button type="button" class="btn2 danger" data-a="delA" title="Quitar de esta escena">Quitar</button></div>`
   }
 
   const render = (): void => {
     const m = store.getState()
     const n = m.fixtures.length
-    hint.textContent = n
-      ? `${n} de ${MAX_FIXTURES} focos · pulsa uno o un personaje en el escenario para editarlo o arrástralo para moverlo`
-      : 'El escenario está vacío. Empieza añadiendo un foco.'
+    hint.textContent = n ? `${n} de ${MAX_FIXTURES} focos` : 'El escenario está vacío. Empieza añadiendo un foco.'
   }
 
   const showCatalog = (): void => {

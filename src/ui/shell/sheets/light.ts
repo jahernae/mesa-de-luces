@@ -56,13 +56,10 @@ export function mountLightSheet(root: HTMLElement, store: Store, ui: UiState, op
     const many = ui.selected.size > 1
     const { width: w, depth: d } = m.stage
     root.innerHTML = `
-      <div class="subh"><b>${many ? `${ui.selected.size} focos` : esc(f.name)}</b>
-        <span class="mu">en «${esc(getActive(m).name)}»${many ? ' · los cambios se aplican a todos' : ' · arrastra el círculo del suelo para apuntarlo'}</span>
-        <button type="button" class="lnk" data-a="clr">Elegir otro</button></div>
       <div class="sel-row">
+        <b class="sel-name" title="En «${esc(getActive(m).name)}»${many ? ' · los cambios se aplican a todos' : ' · arrastra el círculo del suelo para apuntarlo'}">${many ? `${ui.selected.size} focos` : esc(f.name)}</b>
         <input type="checkbox" role="switch" class="sw2" data-k="on" ${s.on ? 'checked' : ''} aria-label="Encendido" title="Encendido">
-        <label class="lint"><span class="lab">Intensidad</span>
-          <input type="range" data-k="i" min="0" max="100" step="1" value="${s.intensity}" aria-label="Intensidad">
+        <label class="lint">          <input type="range" data-k="i" min="0" max="100" step="1" value="${s.intensity}" aria-label="Intensidad">
           <output class="val" data-o="i">${s.intensity}${UNIT.i!}</output></label>
         <div class="gels" role="group" aria-label="Color">
           ${GELS.map((g) => `<button type="button" class="gel2${g.toLowerCase() === s.color.toLowerCase() ? ' on' : ''}" data-a="gel" data-c="${g}" style="--c:${g}" aria-label="Color ${g}" aria-pressed="${g.toLowerCase() === s.color.toLowerCase()}"></button>`).join('')}
