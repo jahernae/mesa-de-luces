@@ -19,6 +19,7 @@ import { buildShell, mountTools } from './ui/shell/shell'
 import { mountTopbar } from './ui/shell/topbar'
 import { mountTour } from './ui/shell/tour'
 import { mountBuildSheet } from './ui/shell/sheets/build'
+import { mountPickCard } from './ui/shell/pick-card'
 import { mountLightSheet } from './ui/shell/sheets/light'
 import { mountScenesSheet } from './ui/shell/sheets/scenes'
 import { mountExportSheet, mountPresentSheet } from './ui/shell/sheets/simple'
@@ -60,7 +61,7 @@ if (app) {
   const t = mountTools(shell, prefs.tool === 'presentar' ? 'escenas' : prefs.tool, (t) => {
     if (t !== 'presentar') savePrefs({ tool: t })
   })
-  const b = mountBuildSheet(shell.sheets.montar, store, ui, () => t.set('luz'))
+  const b = mountBuildSheet(shell.sheets.montar, store, ui)
   const openCatalog = (): void => {
     t.set('montar')
     b.showCatalog()
@@ -131,6 +132,8 @@ if (app) {
     interaction.syncZones()
     mountCatalogPanel(b.catalog, store, ui, viewport, { gallery: true })
     mountViewControls(view, viewport, fixtures)
+    const card = mountPickCard({ store, ui, vp: viewport, host: view, active: () => t.get() === 'montar', openLight: () => t.set('luz') })
+    t.onChange(() => card.refresh())
 
     // Al cambiar las medidas del escenario se reconstruye y se recoloca la cámara.
     const stageKey = (s: { width: number; depth: number; height: number }): string => `${s.width}|${s.depth}|${s.height}`

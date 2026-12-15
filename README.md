@@ -10,7 +10,7 @@ Planificador 3D de iluminación escénica: coloca focos de un catálogo de 21 ti
 
 Manejo básico: el escenario ocupa la pantalla y un carril a la izquierda (abajo en el móvil) abre cinco herramientas:
 
-- **Montar**: añadir focos desde la galería del catálogo y colocar personajes.
+- **Montar**: «+ Foco» abre la galería del catálogo y «+ Personaje» añade uno. Pulsa un foco o un personaje en el escenario y aparece a su lado una tarjeta para editarlo o quitarlo; arrástralo para moverlo.
 - **Luz**: al pulsar un foco, encendido, intensidad y color; arrastrando el círculo ámbar del suelo cambias a dónde apunta; el resto en «Más ajustes».
 - **Escenas**: tira de miniaturas para crear, duplicar, renombrar y eliminar escenas.
 - **Presentar**: pasar escenas a pantalla completa.

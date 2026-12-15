@@ -187,8 +187,9 @@ export class Interaction {
       }
     }
     if (click) {
-      const actor = this.hitActor(e)
-      const fixture = this.hitFixture(e)
+      // Lo pulsado al bajar el ratón manda: al elegirlo se redibuja y al soltar el rayo podría no darle.
+      const actor = d.actor ?? this.hitActor(e)
+      const fixture = d.fixture ?? this.hitFixture(e)
       if (actor) {
         this.ui.pickActor(actor)
       } else if (fixture) {
