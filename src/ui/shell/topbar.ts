@@ -12,7 +12,7 @@ export interface TopbarDeps {
   openPalette: () => void
 }
 
-/** Barra flotante: nombre del montaje, deshacer/rehacer, buscar, Exportar y menú "más". */
+/** Barra flotante: nombre del montaje, deshacer/rehacer, buscar y menú "más" (Exportar está en el carril). */
 export function mountTopbar(bar: HTMLElement, d: TopbarDeps): Popover[] {
   bar.innerHTML = `
     <input type="text" class="title glass" aria-label="Nombre del montaje" maxlength="80" spellcheck="false">
@@ -22,7 +22,6 @@ export function mountTopbar(bar: HTMLElement, d: TopbarDeps): Popover[] {
       <button type="button" class="ib" data-a="redo" aria-label="Rehacer" title="Rehacer (Ctrl+Mayús+Z)">${icon2.redo}</button>
     </div>
     <button type="button" class="btn2 glass" data-a="find" aria-label="Buscar acción" title="Buscar acción (Ctrl+K)">${icon2.search}<span class="t">Buscar</span><kbd>Ctrl K</kbd></button>
-    <div class="anchor"><button type="button" class="btn2 pri" data-a="export">${icon2.export}<span class="t">Exportar</span></button></div>
     <div class="anchor"><button type="button" class="ib glass" data-a="more" aria-label="Más opciones" title="Más opciones">${icon2.more}</button></div>`
   const title = q<HTMLInputElement>(bar, '.title')
   title.value = d.title
@@ -60,8 +59,5 @@ export function mountTopbar(bar: HTMLElement, d: TopbarDeps): Popover[] {
     }
     return out
   }
-  return [
-    mountPopover(q(bar, '[data-a="export"]'), () => pick((c) => c.group === 'Exportar')),
-    mountPopover(q(bar, '[data-a="more"]'), () => pick((c) => c.menu === true)),
-  ]
+  return [mountPopover(q(bar, '[data-a="more"]'), () => pick((c) => c.menu === true))]
 }
