@@ -174,7 +174,7 @@ La barra superior solo tiene el nombre del montaje (editable), Deshacer, Rehacer
 ### Functional Requirements
 
 - **FR-001**: La aplicación MUST mantener todas las funciones existentes de la spec 001; cada una MUST seguir alcanzable desde la interfaz nueva.
-- **FR-002**: La barra de menús actual MUST sustituirse por una barra superior con nombre del montaje editable, Deshacer, Rehacer, Exportar y un menú "más".
+- **FR-002**: La barra de menús actual MUST sustituirse por una barra superior con nombre del montaje editable, Deshacer, Rehacer, buscar y un menú "más". (Exportar se quitó de la barra tras la revisión: ya está en el carril y aparecía duplicado.)
 - **FR-003**: La interfaz MUST ofrecer un carril de herramientas (Montar, Luz, Escenas, Presentar, Exportar) cuyas hojas inferiores muestran solo los controles de la herramienta activa; la herramienta activa MUST recordarse al recargar y la hoja MUST poder cerrarse para ver el escenario completo.
 - **FR-004**: Al seleccionar uno o varios focos MUST aparecer una tarjeta contextual con encendido, intensidad y color, y una opción "Más ajustes" con el resto de controles; en pantallas estrechas MUST ser un panel inferior deslizante.
 - **FR-005**: Añadir un foco MUST hacerse desde una galería con tarjetas visuales, filtros por categoría y búsqueda, con colocación por arrastre o por toque en una zona resaltada, respetando el límite de focos.

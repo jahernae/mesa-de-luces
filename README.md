@@ -5,8 +5,8 @@ Planificador 3D de iluminación escénica: coloca focos de un catálogo de 21 ti
 ## Usar la aplicación
 
 - **En línea:** https://jahernae.github.io/mesa-de-luces/ (disponible cuando GitHub Pages esté activado).
-- **Instalar:** desde Chrome o Edge, menú *⋯ › Instalar como aplicación*. Después funciona sin conexión.
-- **Un solo archivo:** *⋯ › Descargar versión de un solo archivo* da un `mesa-de-luces.html` autocontenido que se abre con doble clic.
+- **Instalar:** desde Chrome o Edge, menú *Más › Instalar como aplicación*. Después funciona sin conexión.
+- **Un solo archivo:** *Más › Descargar versión de un solo archivo* da un `mesa-de-luces.html` autocontenido que se abre con doble clic.
 
 Manejo básico: el escenario ocupa la pantalla y un carril a la izquierda (abajo en el móvil) abre cinco herramientas:
 
@@ -16,11 +16,11 @@ Manejo básico: el escenario ocupa la pantalla y un carril a la izquierda (abajo
 - **Presentar**: pasar escenas a pantalla completa.
 - **Exportar**: PDF, CSV y copia de seguridad.
 
-Arrastra para girar la vista, rueda o pellizco para zoom, Mayús o clic derecho para desplazar. **Ctrl+K** busca cualquier acción, **Ctrl+Z** / **Ctrl+Mayús+Z** deshacen y rehacen, las teclas **1–5** abren las herramientas y **Esc** cierra lo abierto. La primera vez aparece una guía de tres pasos (se puede volver a ver desde *⋯*).
+Arrastra para girar la vista, rueda o pellizco para zoom, Mayús o clic derecho para desplazar. **Ctrl+K** busca cualquier acción, **Ctrl+Z** / **Ctrl+Mayús+Z** deshacen y rehacen, las teclas **1–5** abren las herramientas y **Esc** cierra lo abierto. La primera vez aparece una guía de tres pasos (se puede volver a ver desde *Más*).
 
 ### Tus datos
 
-Se guardan solos en el navegador. *Exportar › Copia de seguridad (JSON)* descarga una copia y *⋯ › Restaurar copia…* la recupera, también las de la versión original. Si tenías datos de la versión anterior, se migran automáticamente y los originales no se borran.
+Se guardan solos en el navegador. *Exportar › Copia de seguridad (JSON)* descarga una copia y *Más › Restaurar copia…* la recupera, también las de la versión original. Si tenías datos de la versión anterior, se migran automáticamente y los originales no se borran.
 
 ## Desarrollo
 

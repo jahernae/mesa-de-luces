@@ -93,6 +93,7 @@ if (app) {
     title: prefs.title,
     onTitle: (title) => savePrefs({ title }),
     openPalette: () => palette.open(),
+    moreButton: shell.more,
   })
   const tour = mountTour(shell.root, () => savePrefs({ tourSeen: true }))
   closers.push(...pops.map((p) => p.close), () => b.back(), tour.close, exitPresent)

@@ -16,6 +16,8 @@ export interface ShellLayout {
   /** Barra flotante superior. */
   bar: HTMLElement
   rail: HTMLElement
+  /** Botón "Más" del carril. */
+  more: HTMLButtonElement
   sheet: HTMLElement
   /** Contenido de cada hoja. */
   sheets: Record<ToolId, HTMLElement>
@@ -32,6 +34,7 @@ export function buildShell(app: HTMLElement): ShellLayout {
         (t) =>
           `${t.id === 'exportar' ? '<span class="rail-sp"></span>' : ''}<button type="button" data-tool="${t.id}" title="${t.label} (${t.key})">${t.icon}<span>${t.label}</span></button>`,
       ).join('')}
+      <div class="anchor"><button type="button" data-a="more" aria-label="Más opciones" title="Más opciones">${icon2.more}<span>Más</span></button></div>
     </nav>
     <section class="sheet glass" role="region" aria-label="Herramienta" hidden>
       <header class="sheet-h"><h2></h2><button type="button" class="ib" data-a="close-sheet" aria-label="Cerrar hoja" title="Cerrar (Esc)">${icon2.close}</button></header>
@@ -39,7 +42,15 @@ export function buildShell(app: HTMLElement): ShellLayout {
     </section>`
   const sheet = q(app, '.sheet')
   const sheets = Object.fromEntries(TOOLS.map((t) => [t.id, q(sheet, `[data-sheet="${t.id}"]`)])) as Record<ToolId, HTMLElement>
-  return { root: app, view: q(app, '#view'), bar: q(app, '.bar2'), rail: q(app, '.rail'), sheet, sheets }
+  return {
+    root: app,
+    view: q(app, '#view'),
+    bar: q(app, '.bar2'),
+    rail: q(app, '.rail'),
+    more: q<HTMLButtonElement>(app, '.rail [data-a="more"]'),
+    sheet,
+    sheets,
+  }
 }
 
 export interface Tools {
