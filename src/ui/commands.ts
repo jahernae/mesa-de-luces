@@ -397,7 +397,7 @@ export function pickCommands(store: Store, ui: UiState, after: () => void): Comm
   return [
     ...m.fixtures.map((f): Command => ({
       id: `elegir.foco.${f.id}`,
-      label: `Elegir foco: ${f.name}`,
+      label: `Elegir foco: ${f.name} · canal ${f.channel}`,
       group: 'Elegir',
       keywords: ['seleccionar', 'foco'],
       run: () => {

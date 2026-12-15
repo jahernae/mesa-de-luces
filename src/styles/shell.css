@@ -1417,3 +1417,47 @@
   padding-block: 0;
   line-height: 1;
 }
+
+/* Canal de mesa */
+.chan {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--mu);
+}
+#app.shell .chan input {
+  width: 3.4em;
+  min-height: 0;
+  height: 30px;
+  padding: 0 6px;
+  border-radius: 8px;
+  border: 1px solid var(--ln);
+  background: var(--s2);
+  color: var(--tx);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+}
+.ch-n {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--mu);
+  margin-right: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.chan {
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--tx);
+  font-weight: 600;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--ln);
+}
+.ch-tag {
+  margin: 0 0 0 6px;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: var(--s2);
+}
