@@ -1223,81 +1223,182 @@
   flex: 1 1 auto;
 }
 
-/* Más ajustes: dibujo del haz y plano de puntería */
-.beam-row {
-  display: flex;
-  align-items: flex-end;
-  gap: 12px;
+/* Más ajustes: tarjeta del haz a la izquierda y plano de puntería ocupando el resto */
+.sel-more {
+  display: grid;
+  grid-template-columns: minmax(190px, 240px) minmax(0, 1fr);
+  gap: 14px;
+  margin-top: 12px;
 }
-.beam-row .fld {
-  flex: 1;
+.sel-more[hidden] {
+  display: none;
 }
-.beam-ic {
-  width: 54px;
-  height: 30px;
+@media (max-width: 700px) {
+  .sel-more {
+    grid-template-columns: 1fr;
+  }
+}
+.beam-card,
+.aim {
+  background: var(--s2);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+.beam-card {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+}
+.beam-card .fld {
+  margin: 0;
+}
+.beam-card .lnk {
+  justify-self: start;
+  font-size: 13px;
+}
+#app.shell .beam-ic {
   display: block;
+  width: 100%;
+  height: 70px;
+}
+.beam-floor {
+  stroke: var(--ln);
+  stroke-width: 1.5;
 }
 .beam-cone {
-  fill: color-mix(in srgb, var(--ac) 45%, transparent);
-  stroke: var(--ac);
-  stroke-width: 1;
+  fill: color-mix(in srgb, var(--lc) 38%, transparent);
+}
+.beam-pool {
+  fill: color-mix(in srgb, var(--lc) 70%, transparent);
 }
 .beam-body {
   fill: var(--mu);
 }
+.beam-lens {
+  fill: var(--lc);
+}
 .aim {
+  display: flex;
+  gap: 16px;
+  align-items: stretch;
+}
+.aim-info {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  min-width: 0;
+}
+.aim-key {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
   display: grid;
   gap: 4px;
+  font-size: 12px;
+  color: var(--mu);
+}
+.aim-key li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.aim-key i {
+  width: 12px;
+  height: 12px;
+  flex: none;
+}
+.k-fx {
+  background: var(--tx);
+  border-radius: 3px;
+}
+.k-dot {
+  background: var(--ac);
+  border-radius: 50%;
+}
+.k-pool {
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--lc) 45%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--lc) 80%, transparent);
+}
+.aim-tip {
+  font-size: 12px;
+}
+.aim-h {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.aim-v {
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.35;
+  color: var(--tx);
 }
 .aim-pad {
-  width: 100%;
-  max-width: 300px;
-  max-height: 150px;
-  border-radius: 10px;
-  background: var(--s2);
+  display: block;
+  flex: none;
+  width: auto;
+  height: 170px;
+  aspect-ratio: var(--ar, 1);
   cursor: crosshair;
   touch-action: none;
+  border-radius: 8px;
 }
 .aim-pad:focus-visible {
   outline: 2px solid var(--ac);
   outline-offset: 2px;
 }
-.aim-floor {
-  fill: color-mix(in srgb, var(--tx) 10%, transparent);
-  stroke: color-mix(in srgb, var(--tx) 30%, transparent);
-  stroke-width: 0.06;
+.aim-bg {
+  fill: var(--s1);
 }
-.aim-aud {
-  fill: color-mix(in srgb, var(--tx) 4%, transparent);
+.aim-seats rect {
+  fill: color-mix(in srgb, var(--tx) 14%, transparent);
+}
+.aim-floor {
+  fill: color-mix(in srgb, #b07a45 30%, var(--s1));
+}
+.aim-grid line {
+  stroke: color-mix(in srgb, var(--tx) 10%, transparent);
+  stroke-width: 0.03;
 }
 .aim-t {
-  font-size: 0.7px;
-  text-anchor: middle;
+  font-size: 0.75px;
+  font-weight: 600;
   fill: var(--mu);
   font-family: var(--f-ui);
 }
+.aim-pool {
+  fill: color-mix(in srgb, var(--lc) 45%, transparent);
+  stroke: color-mix(in srgb, var(--lc) 80%, transparent);
+  stroke-width: 0.05;
+}
 .aim-line {
-  stroke: var(--ac);
-  stroke-width: 0.08;
-  stroke-dasharray: 0.25 0.18;
+  stroke: var(--tx);
+  stroke-opacity: 0.6;
+  stroke-width: 0.06;
+  stroke-dasharray: 0.22 0.16;
 }
 .aim-fx {
   fill: var(--tx);
 }
 .aim-dot {
   fill: var(--ac);
-  stroke: var(--bg);
+  stroke: var(--s1);
   stroke-width: 0.12;
 }
-.aim-v {
-  font-size: 12px;
-}
-#app.shell .beam-ic {
-  width: 54px;
-  height: 32px;
-  flex: none;
-}
-.aim-t {
-  font-size: 1px;
-  font-weight: 600;
+@media (max-width: 700px) {
+  .aim {
+    flex-direction: column;
+  }
+  .aim-pad {
+    width: 100%;
+    height: auto;
+    max-height: 190px;
+  }
+  .aim-key,
+  .aim-tip {
+    display: none;
+  }
 }

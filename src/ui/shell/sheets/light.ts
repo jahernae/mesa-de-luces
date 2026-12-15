@@ -68,9 +68,12 @@ export function mountLightSheet(root: HTMLElement, store: Store, ui: UiState, op
           <button type="button" class="btn2 danger" data-a="del">Quitar</button>
         </div>
       </div>
-      <div class="cols2 sel-more" ${more ? '' : 'hidden'}>
-        <div><div class="beam-row"><span class="beam-wrap">${beamIcon(s.beam)}</span>${range('a', 'Apertura del haz', 5, 60, 1, s.beam, UNIT.a!)}</div>
-          <div class="acts"><button type="button" class="btn2" data-a="type" title="Copia encendido, intensidad, color y apertura a todos los focos de tipo «${esc(typeDef(f.type).name)}» en esta escena">Aplicar a los del mismo tipo</button></div></div>
+      <div class="sel-more" ${more ? '' : 'hidden'}>
+        <div class="beam-card">
+          <div class="beam-wrap">${beamIcon(s.beam, s.color)}</div>
+          ${range('a', 'Apertura del haz', 5, 60, 1, s.beam, UNIT.a!)}
+          <button type="button" class="lnk" data-a="type" title="Copia encendido, intensidad, color y apertura a todos los focos de tipo «${esc(typeDef(f.type).name)}» en esta escena">Aplicar a los del mismo tipo</button>
+        </div>
         <div>${aimPadHtml(m, f, s)}</div>
       </div>`
   }
@@ -104,7 +107,7 @@ export function mountLightSheet(root: HTMLElement, store: Store, ui: UiState, op
     syncColorPop(root, s.color)
     syncAimPad(root, s)
     const beam = root.querySelector('.beam-wrap')
-    if (beam) beam.innerHTML = beamIcon(s.beam)
+    if (beam) beam.innerHTML = beamIcon(s.beam, s.color)
   }
 
   root.addEventListener('click', (e) => {
