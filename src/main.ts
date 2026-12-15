@@ -22,7 +22,6 @@ import { buildShell, mountTools } from './ui/shell/shell'
 import { mountTopbar } from './ui/shell/topbar'
 import { mountTour } from './ui/shell/tour'
 import { mountBuildSheet } from './ui/shell/sheets/build'
-import { mountPickCard } from './ui/shell/pick-card'
 import { mountLightSheet } from './ui/shell/sheets/light'
 import { mountScenesSheet } from './ui/shell/sheets/scenes'
 import { mountExportSheet, mountPresentSheet } from './ui/shell/sheets/simple'
@@ -75,7 +74,7 @@ if (app) {
     t.set('montar')
     b.showCatalog()
   }
-  const light = mountLightSheet(shell.sheets.luz, store, ui, openCatalog)
+  mountLightSheet(shell.sheets.luz, store, ui, openCatalog)
   const renderScenes = mountScenesSheet(shell.sheets.escenas, store, () => t.get() === 'escenas')
   t.onChange((tool) => tool === 'escenas' && renderScenes())
   // Presentar: al salir se vuelve a la herramienta anterior y se deja la pantalla completa.
@@ -110,10 +109,21 @@ if (app) {
   const tour = mountTour(shell.root, () => savePrefs({ tourSeen: true }))
   closers.push(...pops.map((p) => p.close), () => b.back(), tour.close, exitPresent)
   if (!prefs.tourSeen) tour.open()
-  // Elegir un foco muestra una tarjeta a su lado; la hoja Luz se abre desde ella («Más ajustes») o desde el carril.
+  // Elegir un foco abre la hoja Luz y elegir un personaje, la hoja Montar (salvo en Presentar).
+  let lastPrimary: string | null = null
+  ui.subscribe(() => {
+    if (ui.primary && ui.primary !== lastPrimary && t.get() !== 'presentar') t.set('luz')
+    lastPrimary = ui.primary
+  })
+  ui.actorPicked.add(() => t.get() !== 'presentar' && t.set('montar'))
+  /** Lleva el teclado al primer control de la hoja abierta (tras elegir desde Ctrl+K). */
+  const focusSheet = (): void => {
+    const tool = t.get()
+    const root = tool ? shell.sheets[tool] : null
+    root?.querySelector<HTMLElement>('.sel-row input, .sel-row button')?.focus()
+  }
 
   let vp: Viewport | null = null
-  let focusCard = (): void => {}
   let installFn: (() => void) | null = null
   let fixtureLayer: FixtureLayer | null = null
   if (hasWebGL()) {
@@ -135,20 +145,6 @@ if (app) {
     interaction.syncZones()
     mountCatalogPanel(b.catalog, store, ui, viewport, { gallery: true })
     mountViewControls(view, viewport, fixtures)
-    const card = mountPickCard({
-      store,
-      ui,
-      vp: viewport,
-      host: view,
-      // La hoja Luz ya muestra el foco elegido; en Presentar no hay tarjetas.
-      active: (kind) => t.get() !== 'presentar' && (kind === 'actor' || t.get() !== 'luz'),
-      openLight: () => {
-        light.showMore()
-        t.set('luz')
-      },
-    })
-    t.onChange(() => card.refresh())
-    focusCard = card.focus
 
     // Al cambiar las medidas del escenario se reconstruye y se recoloca la cámara.
     const stageKey = (s: { width: number; depth: number; height: number }): string => `${s.width}|${s.depth}|${s.height}`
@@ -186,8 +182,8 @@ if (app) {
     setTool: (tool) => t.set(tool),
     openCatalog,
   })
-  // El buscador añade «Elegir foco/personaje: …»; al elegir, el teclado pasa a su tarjeta.
-  const palette = mountPalette(() => [...commands, ...pickCommands(store, ui, () => setTimeout(focusCard, 0))])
+  // El buscador añade «Elegir foco/personaje: …»; al elegir, el teclado pasa a su hoja.
+  const palette = mountPalette(() => [...commands, ...pickCommands(store, ui, () => setTimeout(focusSheet, 0))])
   renderExport()
   // Si deshacer quita un foco seleccionado, se limpia la selección.
   store.subscribe((m) => ui.prune(new Set(m.fixtures.map((f) => f.id))))

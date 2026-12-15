@@ -1,7 +1,8 @@
-import { addActor } from '../../../model/actions'
-import { MAX_FIXTURES } from '../../../model/fixture-types'
+import { addActor, getActive, removeActor, updateActor } from '../../../model/actions'
+import { ACTOR_COLORS, MAX_FIXTURES } from '../../../model/fixture-types'
 import type { Store } from '../../../model/store'
-import { q } from '../../dom'
+import { esc, q } from '../../dom'
+import { colorPopHtml, syncColorPop, wireColorPops } from '../color-pop'
 import { icon2 } from '../../icons'
 import type { UiState } from '../../ui-state'
 
@@ -14,7 +15,7 @@ export interface BuildSheet {
   catalog: HTMLElement
 }
 
-/** Hoja Montar: una barra con «+ Foco» y «+ Personaje». Lo elegido se edita en la tarjeta junto al objeto. */
+/** Hoja Montar: «+ Foco», «+ Personaje» y, si hay un personaje elegido, una fila para editarlo. */
 export function mountBuildSheet(root: HTMLElement, store: Store, ui: UiState): BuildSheet {
   root.innerHTML = `
     <div class="b-main">
@@ -23,6 +24,7 @@ export function mountBuildSheet(root: HTMLElement, store: Store, ui: UiState): B
         <button type="button" class="btn2" data-a="actor">${icon2.plus}Personaje</button>
         <span class="mu b-hint" data-o="hint"></span>
       </div>
+      <div class="sel-row b-actor" hidden></div>
     </div>
     <div class="b-cat" hidden>
       <div class="acts top-acts"><button type="button" class="btn2" data-a="back">${icon2.prev}Volver</button></div>
@@ -31,13 +33,34 @@ export function mountBuildSheet(root: HTMLElement, store: Store, ui: UiState): B
   const main = q(root, '.b-main')
   const cat = q(root, '.b-cat')
   const hint = q(root, '[data-o="hint"]')
+  const actorRow = q(root, '.b-actor')
+  let actorKey = ''
+
+  /** Fila del personaje elegido: nombre, color y quitar. Se redibuja solo al cambiar de personaje. */
+  const renderActor = (): void => {
+    const m = store.getState()
+    const a = getActive(m).actors.find((x) => x.id === ui.actor)
+    const k = a ? `${m.activeScene}|${a.id}` : ''
+    actorRow.hidden = !a
+    if (!a) return
+    if (k === actorKey) {
+      // Mismo personaje: se actualizan nombre y color sin rehacer la fila (no se pierde el cursor).
+      const name = actorRow.querySelector<HTMLInputElement>('[data-p="aname"]')
+      if (name && document.activeElement !== name) name.value = a.name
+      syncColorPop(actorRow, a.color)
+      return
+    }
+    actorKey = k
+    actorRow.innerHTML = `
+      <input type="text" class="b-name" data-p="aname" data-id="${a.id}" value="${esc(a.name)}" aria-label="Nombre del personaje" maxlength="80">
+      ${colorPopHtml({ current: a.color, colors: ACTOR_COLORS, action: 'acol', label: 'Color del personaje' })}
+      <div class="sel-acts"><button type="button" class="btn2 danger" data-a="delA" title="Quitar de esta escena">Quitar</button></div>`
+  }
 
   const render = (): void => {
     const m = store.getState()
     const n = m.fixtures.length
-    hint.textContent = n
-      ? `${n} de ${MAX_FIXTURES} focos · pulsa uno o un personaje en el escenario para editarlo o arrástralo para moverlo`
-      : 'El escenario está vacío. Empieza añadiendo un foco.'
+    hint.textContent = n ? `${n} de ${MAX_FIXTURES} focos` : 'El escenario está vacío. Empieza añadiendo un foco.'
   }
 
   const showCatalog = (): void => {
@@ -63,9 +86,21 @@ export function mountBuildSheet(root: HTMLElement, store: Store, ui: UiState): B
     else if (a === 'actor') {
       store.dispatch(addActor)
       ui.pickActor('a' + store.getState().counters.actor)
+    } else if (a === 'acol' && ui.actor && b.dataset.c) store.dispatch(updateActor(ui.actor, { color: b.dataset.c }))
+    else if (a === 'delA' && ui.actor) {
+      store.dispatch(removeActor(ui.actor))
+      ui.setActor(null)
     }
   })
+  root.addEventListener('input', (e) => {
+    const t = e.target as HTMLInputElement
+    if (t.dataset.p === 'aname' && ui.actor) store.dispatch(updateActor(ui.actor, { name: t.value }), { group: `actor-name:${ui.actor}` })
+  })
+  wireColorPops(root)
   store.subscribe(render)
+  store.subscribe(renderActor)
+  ui.subscribe(renderActor)
   render()
+  renderActor()
   return { showCatalog, back, catalog: q(root, '.b-cat-body') }
 }

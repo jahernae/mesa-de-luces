@@ -97,7 +97,7 @@ export class UiState {
 
   /** Se eligió un personaje en el escenario: se selecciona y se avisa (la interfaz abre su hoja). */
   pickActor(id: string): void {
-    // Elegir un personaje deja sin elegir los focos: la tarjeta muestra solo una cosa.
+    // Elegir un personaje deja sin elegir los focos: se edita una sola cosa a la vez.
     this.selected.clear()
     this.primary = null
     this.setActor(id)

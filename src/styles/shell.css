@@ -1017,7 +1017,7 @@
   visibility: hidden;
 }
 
-/* Montar: barra compacta; lo elegido se edita en una tarjeta junto al objeto */
+/* Montar: barra compacta con «+ Foco» y «+ Personaje» */
 .b-bar {
   display: flex;
   align-items: center;
@@ -1029,86 +1029,391 @@
   margin-left: 6px;
   flex: 1 1 220px;
 }
-.pick-card {
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 6;
-  width: max-content;
-  max-width: min(300px, calc(100% - 16px));
-  padding: 10px 12px;
-  background: var(--s1);
-  color: var(--tx);
-  border: 1px solid var(--ln);
-  border-radius: var(--rc);
-  box-shadow: var(--shadow);
-  display: grid;
+
+/* Fila de lo elegido (hojas Luz y Montar): todo en una línea si cabe */
+.sel-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  margin-top: 10px;
+}
+.sel-row .gels {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  max-width: 100%;
+}
+.sel-row .lint {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1 1 200px;
+  max-width: 320px;
+}
+.sel-row .lint input[type='range'] {
+  flex: 1;
+}
+.sel-acts {
+  display: flex;
   gap: 8px;
-  font-family: var(--f-ui);
-  font-size: 13px;
+  margin-left: auto;
 }
-.pick-card[hidden] {
-  display: none;
+.sel-more {
+  margin-top: 14px;
 }
-.pick-card.behind {
-  visibility: hidden;
-}
-.pick-card .pc-h {
-  display: grid;
-  gap: 2px;
-}
-.pick-card .pc-h b {
-  font-size: 14px;
-  font-weight: 600;
-}
-.pick-card .pc-h .mu {
-  font-size: 12px;
-}
-.pick-card input[type='text'] {
+.b-name {
   font: inherit;
   font-weight: 600;
-  font-size: 14px;
   color: var(--tx);
   background: var(--s2);
   border: 1px solid var(--ln);
   border-radius: 8px;
-  padding: 5px 8px;
-  width: 100%;
+  padding: 6px 10px;
+  width: 180px;
 }
-.pick-card .pc-acts {
-  display: flex;
+@media (max-width: 700px) {
+  /* En el móvil sobra la explicación: el nombre del foco y sus controles bastan */
+  [data-sheet='luz'] .subh .mu,
+  .b-actor > .mu {
+    display: none;
+  }
+  .sel-row {
+    gap: 8px 12px;
+    margin-top: 6px;
+  }
+}
+
+/* Hojas más compactas: sin cabecera visible (el carril ya dice dónde estás), solo la ✕ en la esquina */
+.sheet {
+  padding: 10px 52px 12px 16px;
+}
+.sheet-h {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  margin: 0;
+}
+.sheet-h h2 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.sel-row {
+  margin-top: 0;
+  gap: 8px 14px;
+}
+.sel-name {
+  font-size: 14px;
+  font-weight: 650;
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sel-row .lint {
+  flex: 0 1 200px;
+}
+.sel-row .gel2 {
+  width: 24px;
+  height: 24px;
+}
+.sel-row .gels {
   gap: 6px;
 }
-.pick-card .pc-sw {
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
+.sel-acts {
+  align-items: center;
 }
-.pick-card .pc-sw button {
+.sel-more {
+  margin-top: 10px;
+}
+.b-bar + .b-actor {
+  margin-top: 8px;
+}
+.b-hint {
+  flex: 0 1 auto;
+}
+@media (max-width: 700px) {
+  .b-name {
+    width: 130px;
+  }
+  .sel-row .gels {
+    gap: 5px;
+  }
+}
+
+/* Botón de color con paleta desplegable */
+.cpick {
+  position: relative;
+}
+.cbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px 4px 4px;
+  border-radius: 999px;
+  background: var(--s2);
+  border: 1px solid var(--ln);
+  color: var(--tx);
+}
+.cbtn i {
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  border: 2px solid transparent;
+  background: var(--c);
+  box-shadow: inset 0 0 0 2px rgb(0 0 0 / 0.15);
+}
+.cbtn::after {
+  content: '';
+  border: 4px solid transparent;
+  border-top-color: currentColor;
+  margin-top: 4px;
+}
+.cpop {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 0;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: repeat(6, 28px);
+  gap: 8px;
+  padding: 10px;
+  background: var(--s1);
+  border: 1px solid var(--ln);
+  border-radius: var(--rc);
+  box-shadow: var(--shadow);
+}
+.cpop[hidden] {
+  display: none;
+}
+.cpop .gel2 {
+  width: 28px;
+  height: 28px;
+}
+.cpop input[type='color'] {
+  width: 28px;
+  height: 28px;
   padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
 }
-.pick-card .pc-sw button[aria-pressed='true'] {
-  border-color: var(--tx);
+/* La hoja recorta lo que sobresale: con la paleta abierta, se deja ver */
+.sheet:has(.cpop:not([hidden])) {
+  overflow: visible;
 }
-.pick-card .btn2.danger {
-  color: #ff7b7b;
+.cpop {
+  left: auto;
+  right: 0;
 }
-.pick-card .pc-row {
+/* Montar: los botones y la fila del personaje comparten línea si caben */
+.b-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 22px;
+}
+.b-main[hidden] {
+  display: none;
+}
+.b-bar + .b-actor {
+  margin-top: 0;
+  flex: 1 1 auto;
+}
+
+/* Más ajustes: tarjeta del haz a la izquierda y plano de puntería ocupando el resto */
+.sel-more {
+  display: grid;
+  grid-template-columns: minmax(190px, 240px) minmax(0, 1fr);
+  gap: 14px;
+  margin-top: 12px;
+}
+.sel-more[hidden] {
+  display: none;
+}
+@media (max-width: 700px) {
+  .sel-more {
+    grid-template-columns: 1fr;
+  }
+}
+.beam-card,
+.aim {
+  background: var(--s2);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+.beam-card {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+}
+.beam-card .fld {
+  margin: 0;
+}
+.beam-card .lnk {
+  justify-self: start;
+  font-size: 13px;
+}
+#app.shell .beam-ic {
+  display: block;
+  width: 100%;
+  height: 70px;
+}
+.beam-floor {
+  stroke: var(--ln);
+  stroke-width: 1.5;
+}
+.beam-cone {
+  fill: color-mix(in srgb, var(--lc) 38%, transparent);
+}
+.beam-pool {
+  fill: color-mix(in srgb, var(--lc) 70%, transparent);
+}
+.beam-body {
+  fill: var(--mu);
+}
+.beam-lens {
+  fill: var(--lc);
+}
+.aim {
+  display: flex;
+  gap: 16px;
+  align-items: stretch;
+}
+.aim-info {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  min-width: 0;
+}
+.aim-key {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--mu);
+}
+.aim-key li {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
-.pick-card .pc-row input[type='range'] {
-  flex: 1;
-  min-width: 110px;
-  accent-color: var(--ac);
+.aim-key i {
+  width: 12px;
+  height: 12px;
+  flex: none;
 }
-.pick-card .pc-row output {
-  min-width: 42px;
-  text-align: right;
-  font-variant-numeric: tabular-nums;
+.k-fx {
+  background: var(--tx);
+  border-radius: 3px;
+}
+.k-dot {
+  background: var(--ac);
+  border-radius: 50%;
+}
+.k-pool {
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--lc) 45%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--lc) 80%, transparent);
+}
+.aim-tip {
+  font-size: 12px;
+}
+.aim-h {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.aim-v {
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.35;
+  color: var(--tx);
+}
+.aim-pad {
+  display: block;
+  flex: none;
+  width: auto;
+  height: 170px;
+  aspect-ratio: var(--ar, 1);
+  cursor: crosshair;
+  touch-action: none;
+  border-radius: 8px;
+}
+.aim-pad:focus-visible {
+  outline: 2px solid var(--ac);
+  outline-offset: 2px;
+}
+.aim-bg {
+  fill: var(--s1);
+}
+.aim-seats rect {
+  fill: color-mix(in srgb, var(--tx) 14%, transparent);
+}
+.aim-floor {
+  fill: color-mix(in srgb, #b07a45 30%, var(--s1));
+}
+.aim-grid line {
+  stroke: color-mix(in srgb, var(--tx) 10%, transparent);
+  stroke-width: 0.03;
+}
+.aim-t {
+  font-size: 0.75px;
+  font-weight: 600;
+  fill: var(--mu);
+  font-family: var(--f-ui);
+}
+.aim-pool {
+  fill: color-mix(in srgb, var(--lc) 45%, transparent);
+  stroke: color-mix(in srgb, var(--lc) 80%, transparent);
+  stroke-width: 0.05;
+}
+.aim-line {
+  stroke: var(--tx);
+  stroke-opacity: 0.6;
+  stroke-width: 0.06;
+  stroke-dasharray: 0.22 0.16;
+}
+.aim-fx {
+  fill: var(--tx);
+}
+.aim-dot {
+  fill: var(--ac);
+  stroke: var(--s1);
+  stroke-width: 0.12;
+}
+@media (max-width: 700px) {
+  .aim {
+    flex-direction: column;
+  }
+  .aim-pad {
+    width: 100%;
+    height: auto;
+    max-height: 190px;
+  }
+  .aim-key,
+  .aim-tip {
+    display: none;
+  }
+}
+.sel-acts .more2 {
+  width: auto;
+  margin: 0;
+  padding: 8px 12px;
+}
+.sel-acts .btn2 {
+  padding: 8px 12px;
+}
+#app.shell .sel-acts > button {
+  min-height: 0;
+  margin: 0;
+  height: 36px;
+  padding-block: 0;
+  line-height: 1;
 }
