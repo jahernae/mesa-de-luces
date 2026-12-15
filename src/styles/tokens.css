@@ -38,6 +38,23 @@
   --t-fast: 120ms;
   --t-base: 180ms;
   --ease: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Spec 002 — contrato nuevo: specs/002-rediseno-interfaz/contracts/design-tokens.md */
+  --bg: #0d0f13;
+  --s1: #171a21;
+  --s2: #20242d;
+  --s3: #2a2f3a;
+  --tx: #eceef2;
+  --mu: #9097a5;
+  --ac: #ffb23e;
+  --ac-ink: #231500;
+  --ln: #ffffff14;
+  --f-ui: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --rc: 10px;
+  --rk: 14px;
+  --rp: 999px;
+  --shadow: 0 10px 30px rgb(0 0 0 / 0.35), 0 1px 2px rgb(0 0 0 / 0.25);
+  --mv: 180ms cubic-bezier(0.2, 0, 0, 1);
 }
 
 /* Tema claro: "hoja de montaje" */
@@ -55,6 +72,16 @@
   --c-led-on: #2f9e44;
   --c-led-off: #c0392b;
   --bevel: inset 0 1px 0 rgb(255 255 255 / 0.6), inset 0 -1px 0 rgb(0 0 0 / 0.12);
+  --bg: #eef0f4;
+  --s1: #ffffff;
+  --s2: #f3f4f7;
+  --s3: #e5e8ee;
+  --tx: #14171f;
+  --mu: #5d6574;
+  --ac: #2f5bff;
+  --ac-ink: #ffffff;
+  --ln: #14171f14;
+  --shadow: 0 10px 30px rgb(20 23 31 / 0.12), 0 1px 2px rgb(20 23 31 / 0.08);
 }
 
 /* Tema "sistema": sigue la preferencia del equipo. Por defecto la app es oscura. */
@@ -73,5 +100,21 @@
     --c-led-on: #2f9e44;
     --c-led-off: #c0392b;
     --bevel: inset 0 1px 0 rgb(255 255 255 / 0.6), inset 0 -1px 0 rgb(0 0 0 / 0.12);
+    --bg: #eef0f4;
+    --s1: #ffffff;
+    --s2: #f3f4f7;
+    --s3: #e5e8ee;
+    --tx: #14171f;
+    --mu: #5d6574;
+    --ac: #2f5bff;
+    --ac-ink: #ffffff;
+    --ln: #14171f14;
+    --shadow: 0 10px 30px rgb(20 23 31 / 0.12), 0 1px 2px rgb(20 23 31 / 0.08);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --mv: 0s linear;
   }
 }

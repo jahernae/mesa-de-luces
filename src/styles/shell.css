@@ -49,14 +49,14 @@
 }
 .pal {
   width: min(560px, 92vw);
-  background: var(--c-panel);
-  color: var(--c-text);
-  border: 1px solid var(--c-line-strong);
-  border-radius: 16px;
-  box-shadow: 0 20px 50px rgb(0 0 0 / 0.45);
+  background: var(--s1);
+  color: var(--tx);
+  border: 1px solid var(--ln);
+  border-radius: var(--rk);
+  box-shadow: var(--shadow);
   overflow: hidden;
-  font-family: 'Inter Variable', system-ui, sans-serif;
-  animation: pal-in 0.15s cubic-bezier(0.2, 0, 0, 1);
+  font-family: var(--f-ui);
+  animation: pal-in var(--mv);
 }
 @keyframes pal-in {
   from {
@@ -69,14 +69,14 @@
   align-items: center;
   gap: 10px;
   padding: 0 16px;
-  border-bottom: 1px solid var(--c-line);
-  color: var(--c-muted);
+  border-bottom: 1px solid var(--ln);
+  color: var(--mu);
 }
 .pal-in input {
   flex: 1;
   border: 0;
   background: none;
-  color: var(--c-text);
+  color: var(--tx);
   font:
     17px/1 'Inter Variable',
     system-ui,
@@ -98,20 +98,20 @@
   align-items: center;
   gap: 12px;
   padding: 10px 12px;
-  border-radius: 10px;
+  border-radius: var(--rc);
   cursor: pointer;
   font-size: 15px;
 }
 .pal li[aria-selected='true'] {
-  background: var(--c-panel-2);
-  box-shadow: inset 3px 0 var(--c-amber);
+  background: var(--s2);
+  box-shadow: inset 3px 0 var(--ac);
 }
 .pal-g {
-  color: var(--c-muted);
+  color: var(--mu);
   font-size: 13px;
 }
 .pal-empty {
-  color: var(--c-muted);
+  color: var(--mu);
   cursor: default;
 }
 @media (max-width: 700px) {
