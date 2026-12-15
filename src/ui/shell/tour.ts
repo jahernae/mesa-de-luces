@@ -9,7 +9,7 @@ const STEPS: Array<{ title: string; text: string; target: string }> = [
   },
   {
     title: 'Ajusta la luz',
-    text: 'Pulsa un foco en el escenario: en «Luz» lo enciendes y cambias su intensidad y color. Cada escena guarda su propia luz.',
+    text: 'Pulsa un foco en el escenario: en la tarjeta que aparece a su lado lo enciendes y cambias su intensidad y color. Cada escena guarda su propia luz.',
     target: '[data-tool="luz"]',
   },
   {

@@ -1,6 +1,6 @@
 import * as THREE from 'three'
-import { getActive, removeActor, updateActor } from '../../model/actions'
-import { ACTOR_COLORS, typeDef } from '../../model/fixture-types'
+import { getActive, removeActor, setFixtureState, updateActor, type StatePatch } from '../../model/actions'
+import { ACTOR_COLORS, GELS, typeDef } from '../../model/fixture-types'
 import type { Store } from '../../model/store'
 import type { Viewport } from '../../render3d/scene'
 import { esc } from '../dom'
@@ -13,9 +13,9 @@ export interface PickCardDeps {
   vp: Viewport
   /** Contenedor de la vista 3D, donde flota la tarjeta. */
   host: HTMLElement
-  /** La tarjeta solo se muestra con la herramienta Montar. */
-  active: () => boolean
-  /** Abre la hoja Luz del foco elegido. */
+  /** Si la tarjeta de un foco o de un personaje puede mostrarse ahora. */
+  active: (kind: 'fixture' | 'actor') => boolean
+  /** Abre la hoja Luz del foco elegido con «Más ajustes» desplegado. */
   openLight: () => void
 }
 
@@ -38,15 +38,14 @@ export function mountPickCard(d: PickCardDeps): { refresh(): void } {
 
   /** Punto del mundo al que se ancla la tarjeta, o `null` si no hay nada que mostrar. */
   const anchor = (): THREE.Vector3 | null => {
-    if (!d.active()) return null
     const m = store.getState()
     if (ui.primary) {
       const f = m.fixtures.find((x) => x.id === ui.primary)
-      return f ? world.set(f.position.x, f.position.y, f.position.z) : null
+      return f && d.active('fixture') ? world.set(f.position.x, f.position.y, f.position.z) : null
     }
     if (ui.actor) {
       const a = getActive(m).actors.find((x) => x.id === ui.actor)
-      return a ? world.set(a.position.x, ACTOR_HEIGHT, a.position.z) : null
+      return a && d.active('actor') ? world.set(a.position.x, ACTOR_HEIGHT, a.position.z) : null
     }
     return null
   }
@@ -56,19 +55,30 @@ export function mountPickCard(d: PickCardDeps): { refresh(): void } {
     const show = anchor() !== null
     const k = show ? `${ui.primary}|${ui.selected.size}|${ui.actor}|${m.activeScene}` : ''
     card.hidden = !show
-    if (!show || k === key) return
+    if (show && k === key) return sync()
+    if (!show) return
     key = k
     if (ui.primary) {
       const f = m.fixtures.find((x) => x.id === ui.primary)!
+      const st = getActive(m).states[f.id]
       const n = ui.selected.size
       card.setAttribute('aria-label', f.name)
       card.innerHTML = `
         <div class="pc-h"><b>${n > 1 ? `${n} focos` : esc(f.name)}</b>
-          <span class="mu">${n > 1 ? 'arrástralos para moverlos' : esc(typeDef(f.type).name)}</span></div>
+          <span class="mu">${n > 1 ? 'los cambios se aplican a todos' : esc(typeDef(f.type).name)}</span></div>
+        <div class="pc-row">
+          <input type="checkbox" role="switch" class="sw2" data-k="on" ${st?.on ? 'checked' : ''} aria-label="Encendido">
+          <input type="range" data-k="i" min="0" max="100" step="1" value="${st?.intensity ?? 0}" aria-label="Intensidad">
+          <output data-o="i">${st?.intensity ?? 0} %</output>
+        </div>
+        <div class="pc-sw" role="group" aria-label="Color">${GELS.map(
+          (g) => `<button type="button" data-a="gel" data-c="${g}" style="background:${g}" aria-label="Color ${g}"></button>`,
+        ).join('')}</div>
         <div class="pc-acts">
-          <button type="button" class="btn2" data-a="light">Ajustar luz</button>
+          <button type="button" class="btn2" data-a="light">Más ajustes</button>
           <button type="button" class="btn2 danger" data-a="del">Quitar</button>
         </div>`
+      sync()
     } else {
       const a = getActive(m).actors.find((x) => x.id === ui.actor)!
       card.setAttribute('aria-label', a.name)
@@ -82,6 +92,22 @@ export function mountPickCard(d: PickCardDeps): { refresh(): void } {
         <div class="pc-acts"><button type="button" class="btn2 danger" data-a="delA">Quitar de esta escena</button></div>`
     }
     place()
+  }
+
+  /** Refleja el estado del foco sin redibujar (deshacer, cambios desde otra parte). */
+  const sync = (): void => {
+    if (!ui.primary) return
+    const st = getActive(store.getState()).states[ui.primary]
+    if (!st) return
+    const on = card.querySelector<HTMLInputElement>('[data-k="on"]')
+    const i = card.querySelector<HTMLInputElement>('[data-k="i"]')
+    const out = card.querySelector('[data-o="i"]')
+    if (on) on.checked = st.on
+    if (i && i !== document.activeElement) i.value = String(st.intensity)
+    if (out) out.textContent = `${st.intensity} %`
+    card
+      .querySelectorAll<HTMLButtonElement>('[data-a="gel"]')
+      .forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.c!.toLowerCase() === st.color.toLowerCase())))
   }
 
   /** Coloca la tarjeta encima del objeto, sin salirse de la vista. */
@@ -120,6 +146,7 @@ export function mountPickCard(d: PickCardDeps): { refresh(): void } {
     const a = b.dataset.a
     if (a === 'light') d.openLight()
     else if (a === 'del') deleteSelectedFixtures(store, ui)
+    else if (a === 'gel' && b.dataset.c) store.dispatch(setFixtureState([...ui.selected], { color: b.dataset.c, on: true }))
     else if (a === 'delA' && ui.actor) {
       store.dispatch(removeActor(ui.actor))
       ui.setActor(null)
@@ -131,6 +158,12 @@ export function mountPickCard(d: PickCardDeps): { refresh(): void } {
   })
   card.addEventListener('input', (e) => {
     const t = e.target as HTMLInputElement
+    const k = t.dataset.k
+    if (k && ui.selected.size) {
+      const patch: StatePatch = k === 'on' ? { on: t.checked } : { intensity: +t.value }
+      store.dispatch(setFixtureState([...ui.selected], patch), { group: `fx:${k}:${[...ui.selected].join(',')}` })
+      return
+    }
     if (t.dataset.p === 'name' && ui.actor) store.dispatch(updateActor(ui.actor, { name: t.value }), { group: `actor-name:${ui.actor}` })
   })
   // Que los clics en la tarjeta no lleguen al escenario (no deben quitar la selección).

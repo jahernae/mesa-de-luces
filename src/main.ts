@@ -66,7 +66,7 @@ if (app) {
     t.set('montar')
     b.showCatalog()
   }
-  mountLightSheet(shell.sheets.luz, store, ui, openCatalog)
+  const light = mountLightSheet(shell.sheets.luz, store, ui, openCatalog)
   const renderScenes = mountScenesSheet(shell.sheets.escenas, store, () => t.get() === 'escenas')
   t.onChange((tool) => tool === 'escenas' && renderScenes())
   // Presentar: al salir se vuelve a la herramienta anterior y se deja la pantalla completa.
@@ -101,14 +101,7 @@ if (app) {
   const tour = mountTour(shell.root, () => savePrefs({ tourSeen: true }))
   closers.push(...pops.map((p) => p.close), () => b.back(), tour.close, exitPresent)
   if (!prefs.tourSeen) tour.open()
-  // Elegir un personaje en el escenario abre la hoja Montar, donde se edita.
-  ui.actorPicked.add(() => t.get() !== 'montar' && t.set('montar'))
-  // Elegir un foco en el escenario abre la hoja Luz (en Montar se queda para moverlo).
-  let lastPrimary: string | null = null
-  ui.subscribe(() => {
-    if (ui.primary && ui.primary !== lastPrimary && t.get() !== 'montar') t.set('luz')
-    lastPrimary = ui.primary
-  })
+  // Elegir un foco muestra una tarjeta a su lado; la hoja Luz se abre desde ella («Más ajustes») o desde el carril.
 
   let vp: Viewport | null = null
   let installFn: (() => void) | null = null
@@ -132,7 +125,18 @@ if (app) {
     interaction.syncZones()
     mountCatalogPanel(b.catalog, store, ui, viewport, { gallery: true })
     mountViewControls(view, viewport, fixtures)
-    const card = mountPickCard({ store, ui, vp: viewport, host: view, active: () => t.get() === 'montar', openLight: () => t.set('luz') })
+    const card = mountPickCard({
+      store,
+      ui,
+      vp: viewport,
+      host: view,
+      // La hoja Luz ya muestra el foco elegido; en Presentar no hay tarjetas.
+      active: (kind) => t.get() !== 'presentar' && (kind === 'actor' || t.get() !== 'luz'),
+      openLight: () => {
+        light.showMore()
+        t.set('luz')
+      },
+    })
     t.onChange(() => card.refresh())
 
     // Al cambiar las medidas del escenario se reconstruye y se recoloca la cámara.
