@@ -915,3 +915,58 @@
   letter-spacing: 0;
   font-style: normal;
 }
+
+/* Modo Presentar: solo el escenario y una cápsula */
+.shell[data-tool='presentar'] .bar2,
+.shell[data-tool='presentar'] .rail,
+.shell[data-tool='presentar'] .vc,
+.shell[data-tool='presentar'] .sheet-h {
+  display: none;
+}
+.shell[data-tool='presentar'] .sheet {
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+  bottom: 20px;
+  padding: 6px;
+  border-radius: var(--rp);
+  max-height: none;
+  overflow: visible;
+  animation: none;
+}
+.cap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.cap .btn2 {
+  border-radius: var(--rp);
+}
+.cap-t {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 150px;
+  padding: 0 8px;
+  line-height: 1.2;
+}
+.cap-t b {
+  white-space: nowrap;
+}
+.cap-t .mu {
+  font-size: 12px;
+}
+@media (max-width: 700px) {
+  .shell[data-tool='presentar'] .sheet {
+    left: 10px;
+    right: 10px;
+    transform: none;
+  }
+  .cap [data-a='fs'] {
+    display: none;
+  }
+  .cap-t {
+    flex: 1;
+    min-width: 0;
+  }
+}

@@ -94,7 +94,7 @@
 
 **Independent test**: quickstart § 8.
 
-- [ ] T029 [US8] Hoja Presentar: oculta barra y carril, cápsula con anterior/siguiente/pantalla completa/salir, flechas y Esc — src/ui/shell/sheets/present.ts
+- [x] T029 [US8] Hoja Presentar: oculta barra y carril, cápsula con anterior/siguiente/pantalla completa/salir, flechas y Esc — src/ui/shell/sheets/present.ts
 - [x] T030 [US8] Hoja Exportar y menú del botón Exportar: PDF, CSV, JSON y restaurar copia — src/ui/shell/sheets/export.ts, src/ui/shell/topbar.ts
 
 ---

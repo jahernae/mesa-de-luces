@@ -26,7 +26,7 @@ import { mountBuildSheet, type BuildSheet } from './ui/shell/sheets/build'
 import { mountLightSheet } from './ui/shell/sheets/light'
 import { mountScenesSheet } from './ui/shell/sheets/scenes'
 import { mountExportSheet, mountPresentSheet } from './ui/shell/sheets/simple'
-import { loadPrefs, savePrefs } from './ui/prefs'
+import { loadPrefs, savePrefs, type ToolId } from './ui/prefs'
 import type { Closer } from './ui/keyboard'
 import { mountPanel } from './ui/panel'
 import { mountActorsPanel } from './ui/panel-actors'
@@ -77,7 +77,9 @@ if (app) {
   if (v2) {
     const shell = buildShell(app)
     view = shell.view
-    tools = mountTools(shell, prefs.tool, (t) => savePrefs({ tool: t }))
+    tools = mountTools(shell, prefs.tool === 'presentar' ? 'escenas' : prefs.tool, (t) => {
+      if (t !== 'presentar') savePrefs({ tool: t })
+    })
     const t = tools
     build = mountBuildSheet(shell.sheets.montar, store, ui, () => t.set('luz'))
     catalogHost = build.catalog
@@ -89,7 +91,23 @@ if (app) {
     mountLightSheet(shell.sheets.luz, store, ui, openCatalog)
     const renderScenes = mountScenesSheet(shell.sheets.escenas, store, () => t.get() === 'escenas')
     t.onChange((tool) => tool === 'escenas' && renderScenes())
-    mountPresentSheet(shell.sheets.presentar, store)
+    // Presentar: al salir se vuelve a la herramienta anterior y se deja la pantalla completa.
+    let beforePresent: ToolId | null = 'escenas'
+    const exitPresent = (): boolean => {
+      if (t.get() !== 'presentar') return false
+      if (document.fullscreenElement) void document.exitFullscreen()
+      t.set(beforePresent)
+      return true
+    }
+    let prevTool = t.get()
+    t.onChange((tool) => {
+      if (tool === 'presentar') {
+        beforePresent = prevTool === 'presentar' ? 'escenas' : prevTool
+        ui.clear()
+      }
+      prevTool = tool
+    })
+    mountPresentSheet(shell.sheets.presentar, store, () => void exitPresent())
     renderExport = mountExportSheet(shell.sheets.exportar, () => commands)
     t.onChange((tool) => tool === 'exportar' && renderExport())
     const pops = mountTopbar(shell.bar, {
@@ -100,7 +118,7 @@ if (app) {
       openPalette: () => palette.open(),
     })
     tour = mountTour(shell.root, () => savePrefs({ tourSeen: true }))
-    closers.push(...pops.map((p) => p.close), () => b.back(), tour.close)
+    closers.push(...pops.map((p) => p.close), () => b.back(), tour.close, exitPresent)
     if (!prefs.tourSeen) tour.open()
     // Elegir un foco en el escenario abre la hoja Luz (en Montar se queda para moverlo).
     let lastPrimary: string | null = null
