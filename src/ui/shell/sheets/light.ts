@@ -2,6 +2,7 @@ import { allOff, copyStateToType, getActive, setFixtureState, type StatePatch } 
 import { GELS, typeDef } from '../../../model/fixture-types'
 import type { Store } from '../../../model/store'
 import { esc } from '../../dom'
+import { aimPadHtml, beamIcon, syncAimPad, wireAimPad } from '../aim-pad'
 import { colorPopHtml, syncColorPop, wireColorPops } from '../color-pop'
 import { deleteSelectedFixtures } from '../../selection-actions'
 import type { UiState } from '../../ui-state'
@@ -55,7 +56,6 @@ export function mountLightSheet(root: HTMLElement, store: Store, ui: UiState, op
     const s = getActive(m).states[f.id]
     if (!s) return
     const many = ui.selected.size > 1
-    const { width: w, depth: d } = m.stage
     root.innerHTML = `
       <div class="sel-row">
         <b class="sel-name" title="En «${esc(getActive(m).name)}»${many ? ' · los cambios se aplican a todos' : ' · arrastra el círculo del suelo para apuntarlo'}">${many ? `${ui.selected.size} focos` : esc(f.name)}</b>
@@ -69,10 +69,9 @@ export function mountLightSheet(root: HTMLElement, store: Store, ui: UiState, op
         </div>
       </div>
       <div class="cols2 sel-more" ${more ? '' : 'hidden'}>
-        <div>${range('a', 'Apertura', 5, 60, 1, s.beam, UNIT.a!)}
+        <div><div class="beam-row"><span class="beam-wrap">${beamIcon(s.beam)}</span>${range('a', 'Apertura del haz', 5, 60, 1, s.beam, UNIT.a!)}</div>
           <div class="acts"><button type="button" class="btn2" data-a="type" title="Copia encendido, intensidad, color y apertura a todos los focos de tipo «${esc(typeDef(f.type).name)}» en esta escena">Aplicar a los del mismo tipo</button></div></div>
-        <div>${range('tx', 'Apunta: izquierda–derecha', -w / 2, w / 2, 0.1, +s.target.x.toFixed(1), UNIT.tx!)}
-          ${range('tz', 'Apunta: fondo–boca', -0.6 * d, 0.72 * d + 1, 0.1, +s.target.z.toFixed(1), UNIT.tz!)}</div>
+        <div>${aimPadHtml(m, f, s)}</div>
       </div>`
   }
 
@@ -103,6 +102,9 @@ export function mountLightSheet(root: HTMLElement, store: Store, ui: UiState, op
       o.textContent = `${vals[k]}${UNIT[k] ?? ''}`
     })
     syncColorPop(root, s.color)
+    syncAimPad(root, s)
+    const beam = root.querySelector('.beam-wrap')
+    if (beam) beam.innerHTML = beamIcon(s.beam)
   }
 
   root.addEventListener('click', (e) => {
@@ -137,6 +139,7 @@ export function mountLightSheet(root: HTMLElement, store: Store, ui: UiState, op
   })
 
   wireColorPops(root)
+  wireAimPad(root, store, ui)
   store.subscribe(render)
   ui.subscribe(render)
   render()

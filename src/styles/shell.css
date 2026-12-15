@@ -1222,3 +1222,82 @@
   margin-top: 0;
   flex: 1 1 auto;
 }
+
+/* Más ajustes: dibujo del haz y plano de puntería */
+.beam-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+}
+.beam-row .fld {
+  flex: 1;
+}
+.beam-ic {
+  width: 54px;
+  height: 30px;
+  display: block;
+}
+.beam-cone {
+  fill: color-mix(in srgb, var(--ac) 45%, transparent);
+  stroke: var(--ac);
+  stroke-width: 1;
+}
+.beam-body {
+  fill: var(--mu);
+}
+.aim {
+  display: grid;
+  gap: 4px;
+}
+.aim-pad {
+  width: 100%;
+  max-width: 300px;
+  max-height: 150px;
+  border-radius: 10px;
+  background: var(--s2);
+  cursor: crosshair;
+  touch-action: none;
+}
+.aim-pad:focus-visible {
+  outline: 2px solid var(--ac);
+  outline-offset: 2px;
+}
+.aim-floor {
+  fill: color-mix(in srgb, var(--tx) 10%, transparent);
+  stroke: color-mix(in srgb, var(--tx) 30%, transparent);
+  stroke-width: 0.06;
+}
+.aim-aud {
+  fill: color-mix(in srgb, var(--tx) 4%, transparent);
+}
+.aim-t {
+  font-size: 0.7px;
+  text-anchor: middle;
+  fill: var(--mu);
+  font-family: var(--f-ui);
+}
+.aim-line {
+  stroke: var(--ac);
+  stroke-width: 0.08;
+  stroke-dasharray: 0.25 0.18;
+}
+.aim-fx {
+  fill: var(--tx);
+}
+.aim-dot {
+  fill: var(--ac);
+  stroke: var(--bg);
+  stroke-width: 0.12;
+}
+.aim-v {
+  font-size: 12px;
+}
+#app.shell .beam-ic {
+  width: 54px;
+  height: 32px;
+  flex: none;
+}
+.aim-t {
+  font-size: 1px;
+  font-weight: 600;
+}
