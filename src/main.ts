@@ -19,6 +19,13 @@ import { mountMenu } from './ui/menu'
 import { mountPwa } from './ui/pwa'
 import { mountPalette } from './ui/shell/palette'
 import { mountQuickActions } from './ui/shell/quick'
+import { buildShell, mountTools, type Tools } from './ui/shell/shell'
+import { mountTopbar } from './ui/shell/topbar'
+import { mountBuildSheet, type BuildSheet } from './ui/shell/sheets/build'
+import { mountLightSheet } from './ui/shell/sheets/light'
+import { mountExportSheet, mountPresentSheet } from './ui/shell/sheets/simple'
+import { loadPrefs, savePrefs } from './ui/prefs'
+import type { Closer } from './ui/keyboard'
 import { mountPanel } from './ui/panel'
 import { mountActorsPanel } from './ui/panel-actors'
 import { mountCatalogPanel } from './ui/panel-catalog'
@@ -44,28 +51,78 @@ function pickFile(): Promise<string | null> {
 
 const app = document.querySelector<HTMLDivElement>('#app')
 if (app) {
-  const layout = buildLayout(app)
+  /** Interfaz nueva (spec 002) mientras se construye: `?ui=2`. */
+  const v2 = new URLSearchParams(location.search).get('ui') === '2'
+  const prefs = loadPrefs()
   const loaded = loadMontaje()
   if (!loaded.ok && loaded.reason === 'invalid') keepBrokenCopy()
   const store = createStore(loaded.ok ? loaded.montaje : createSeedMontaje())
   const ui = new UiState()
   applyTheme(loadTheme())
-
-  mountSceneBar(layout.bar, store)
-  const sections = mountPanel(layout.panel, ui, [
-    { id: 'f', label: 'Focos' },
-    { id: 'c', label: 'Catálogo' },
-    { id: 'p', label: 'Personajes' },
-  ])
-  mountFixturesPanel(sections.f!, store, ui)
-  mountActorsPanel(sections.p!, store, ui)
   const dialogs = mountDialogs(store)
+  let commands: ReturnType<typeof buildCommands> = []
+  const closers: Closer[] = []
+
+  let view: HTMLElement
+  let catalogHost: HTMLElement | null = null
+  let quickHost: HTMLElement | null = null
+  let menuHost: HTMLElement | null = null
+  let tools: Tools | null = null
+  let build: BuildSheet | null = null
+  let renderExport = (): void => {}
+
+  if (v2) {
+    const shell = buildShell(app)
+    view = shell.view
+    tools = mountTools(shell, prefs.tool, (t) => savePrefs({ tool: t }))
+    const t = tools
+    build = mountBuildSheet(shell.sheets.montar, store, ui, () => t.set('luz'))
+    catalogHost = build.catalog
+    const b = build
+    const openCatalog = (): void => {
+      t.set('montar')
+      b.showCatalog()
+    }
+    mountLightSheet(shell.sheets.luz, store, ui, openCatalog)
+    mountSceneBar(shell.sheets.escenas, store)
+    mountPresentSheet(shell.sheets.presentar, store)
+    renderExport = mountExportSheet(shell.sheets.exportar, () => commands)
+    t.onChange((tool) => tool === 'exportar' && renderExport())
+    const pops = mountTopbar(shell.bar, {
+      store,
+      commands: () => commands,
+      title: prefs.title,
+      onTitle: (title) => savePrefs({ title }),
+      openPalette: () => palette.open(),
+    })
+    closers.push(...pops.map((p) => p.close), () => b.back())
+    // Elegir un foco en el escenario abre la hoja Luz (en Montar se queda para moverlo).
+    let lastPrimary: string | null = null
+    ui.subscribe(() => {
+      if (ui.primary && ui.primary !== lastPrimary && t.get() !== 'montar') t.set('luz')
+      lastPrimary = ui.primary
+    })
+  } else {
+    const layout = buildLayout(app)
+    view = layout.view
+    quickHost = layout.quick
+    menuHost = layout.menu
+    mountSceneBar(layout.bar, store)
+    const sections = mountPanel(layout.panel, ui, [
+      { id: 'f', label: 'Focos' },
+      { id: 'c', label: 'Catálogo' },
+      { id: 'p', label: 'Personajes' },
+    ])
+    catalogHost = sections.c!
+    mountFixturesPanel(sections.f!, store, ui)
+    mountActorsPanel(sections.p!, store, ui)
+  }
 
   let vp: Viewport | null = null
   let installFn: (() => void) | null = null
   let fixtureLayer: FixtureLayer | null = null
   if (hasWebGL()) {
-    const viewport = new Viewport(layout.view)
+    const viewport = new Viewport(view)
     vp = viewport
     viewport.setStage(store.getState().stage)
     const fixtures = new FixtureLayer(viewport, store, () => ({ ids: ui.selected, primary: ui.primary }))
@@ -81,8 +138,8 @@ if (app) {
       onDrop: (type, spot) => dropFixture(store, ui, viewport, type, spot),
     })
     interaction.syncZones()
-    mountCatalogPanel(sections.c!, store, ui, viewport)
-    mountViewControls(layout.view, viewport, fixtures)
+    if (catalogHost) mountCatalogPanel(catalogHost, store, ui, viewport)
+    mountViewControls(view, viewport, fixtures)
 
     // Al cambiar las medidas del escenario se reconstruye y se recoloca la cámara.
     const stageKey = (s: { width: number; depth: number; height: number }): string => `${s.width}|${s.depth}|${s.height}`
@@ -95,7 +152,7 @@ if (app) {
     })
     viewport.start()
   } else {
-    layout.view.innerHTML = '<p class="label" style="padding:16px">Este navegador no puede mostrar la vista 3D (WebGL no disponible).</p>'
+    view.innerHTML = '<p class="label" style="padding:16px">Este navegador no puede mostrar la vista 3D (WebGL no disponible).</p>'
   }
 
   autosave(store, () => toast('No se pudo guardar: el navegador no deja escribir datos locales'))
@@ -106,21 +163,26 @@ if (app) {
   }
 
   mountPwa((fn) => (installFn = fn))
-  const commands = buildCommands({
+  const b = build
+  commands = buildCommands({
     store,
     ui,
     vp,
     dialogs,
-    view: layout.view,
+    view,
     fixtures: fixtureLayer,
     pickFile,
     install: () => installFn,
     openPalette: () => palette.open(),
+    setTool: tools ? (t) => tools?.set(t) : undefined,
+    openCatalog: tools && b ? () => (tools?.set('montar'), b.showCatalog()) : undefined,
   })
   const palette = mountPalette(() => commands)
-  mountQuickActions(layout.quick, store, () => palette.open())
+  renderExport()
   // Si deshacer quita un foco seleccionado, se limpia la selección.
   store.subscribe((m) => ui.prune(new Set(m.fixtures.map((f) => f.id))))
-  const menu = mountMenu(layout.menu, () => commandsToMenus(commands))
-  mountKeyboard(ui, [palette.close, dialogs.close, menu.close], () => commands)
+  closers.unshift(palette.close, dialogs.close)
+  if (quickHost) mountQuickActions(quickHost, store, () => palette.open())
+  if (menuHost) closers.push(mountMenu(menuHost, () => commandsToMenus(commands)).close)
+  mountKeyboard(ui, closers, () => commands, tools ? () => void tools?.close() : undefined)
 }

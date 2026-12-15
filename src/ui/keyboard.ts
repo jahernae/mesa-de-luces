@@ -15,12 +15,13 @@ const isTextField = (t: EventTarget | null): boolean =>
  * Atajos globales. Esc cierra diálogos y menús, cancela el foco armado o quita la selección.
  * El resto sale del registro de comandos. Las teclas sin Ctrl no actúan mientras se escribe en un campo.
  */
-export function mountKeyboard(ui: UiState, closers: Closer[] = [], commands: () => Command[] = () => []): void {
+export function mountKeyboard(ui: UiState, closers: Closer[] = [], commands: () => Command[] = () => [], onIdleEscape?: () => void): void {
   window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       for (const close of closers) if (close()) return
       if (ui.arm) ui.setArm(null)
       else if (ui.selected.size) ui.clear()
+      else onIdleEscape?.()
       return
     }
     const withCtrl = e.ctrlKey || e.metaKey

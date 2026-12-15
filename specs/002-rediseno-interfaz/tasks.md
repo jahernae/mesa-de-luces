@@ -53,10 +53,10 @@
 
 **Independent test**: quickstart § 1, con `?ui=2`.
 
-- [ ] T016 [US1] Armazón nuevo bajo `?ui=2`: escenario a pantalla completa, barra flotante (nombre editable, deshacer/rehacer, buscar, Exportar, "más"), carril y hoja vacía — src/ui/shell/topbar.ts, src/ui/shell/rail.ts, src/ui/shell/sheet.ts, src/main.ts
-- [ ] T017 [US1] Carril: 5 herramientas, `aria-current`, cerrar al pulsar la activa o Esc, recordar herramienta en `UiPrefs.tool`; carril inferior en ≤ 700 px — src/ui/shell/rail.ts, src/styles/shell.css
-- [ ] T018 [US1] Menú "más" desde los comandos con `menu: true` — src/ui/shell/topbar.ts
-- [ ] T019 [US1] Hoja Montar: añadir foco (abre galería), lista compacta de focos y personajes, añadir/quitar personaje — src/ui/shell/sheets/build.ts
+- [x] T016 [US1] Armazón nuevo bajo `?ui=2`: escenario a pantalla completa, barra flotante (nombre editable, deshacer/rehacer, buscar, Exportar, "más"), carril y hoja vacía — src/ui/shell/topbar.ts, src/ui/shell/rail.ts, src/ui/shell/sheet.ts, src/main.ts
+- [x] T017 [US1] Carril: 5 herramientas, `aria-current`, cerrar al pulsar la activa o Esc, recordar herramienta en `UiPrefs.tool`; carril inferior en ≤ 700 px — src/ui/shell/rail.ts, src/styles/shell.css
+- [x] T018 [US1] Menú "más" desde los comandos con `menu: true` — src/ui/shell/topbar.ts
+- [x] T019 [US1] Hoja Montar: añadir foco (abre galería), lista compacta de focos y personajes, añadir/quitar personaje — src/ui/shell/sheets/build.ts
 - [ ] T020 [US1] Estados vacíos con botón de acción (sin focos, sin personajes, escena sin focos encendidos) — src/ui/shell/sheets/*.ts
 - [ ] T021 [US1] Guía de primer uso de 3 pasos, saltable, `UiPrefs.tourSeen`, reabrible con `ayuda.guia` — src/ui/shell/tour.ts
 
@@ -66,9 +66,9 @@
 
 **Independent test**: quickstart § 2.
 
-- [ ] T022 [US2] Hoja Luz: encendido, intensidad y color; "Más ajustes" con apertura, punto de mira, copiar a su tipo y quitar; selección múltiple con contador — src/ui/shell/sheets/light.ts
-- [ ] T023 [US2] Seleccionar un foco en el 3D abre la hoja Luz; Esc o pulsar fuera cierra — src/main.ts, src/ui/shell/sheet.ts
-- [ ] T024 [US2] En móvil la hoja no tapa el foco seleccionado (altura máxima y desplazamiento de cámara si hace falta) — src/ui/shell/sheet.ts, src/render3d/camera.ts
+- [x] T022 [US2] Hoja Luz: encendido, intensidad y color; "Más ajustes" con apertura, punto de mira, copiar a su tipo y quitar; selección múltiple con contador — src/ui/shell/sheets/light.ts
+- [x] T023 [US2] Seleccionar un foco en el 3D abre la hoja Luz; Esc o pulsar fuera cierra — src/main.ts, src/ui/shell/sheet.ts
+- [x] T024 [US2] En móvil la hoja no tapa el foco seleccionado (altura máxima y desplazamiento de cámara si hace falta) — src/ui/shell/sheet.ts, src/render3d/camera.ts
 
 ---
 

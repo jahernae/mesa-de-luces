@@ -9,6 +9,8 @@ export interface UiPrefs {
   tool: ToolId | null
   tourSeen: boolean
   theme: ThemeMode
+  /** Nombre del montaje que se ve en la barra (no forma parte del montaje guardado). */
+  title: string
 }
 
 export const PREFS_KEY = 'mesa-luces-ui'
@@ -16,7 +18,7 @@ const OLD_THEME_KEY = 'mesa-luces-tema'
 const TOOLS: readonly ToolId[] = ['montar', 'luz', 'escenas', 'presentar', 'exportar']
 const THEMES: readonly ThemeMode[] = ['dark', 'light', 'system']
 
-export const DEFAULT_PREFS: UiPrefs = { version: 1, tool: 'luz', tourSeen: false, theme: 'dark' }
+export const DEFAULT_PREFS: UiPrefs = { version: 1, tool: 'luz', tourSeen: false, theme: 'dark', title: 'Mi montaje' }
 
 function storage(): Storage | null {
   try {
@@ -41,6 +43,7 @@ export function loadPrefs(s: Storage | null = storage()): UiPrefs {
     if (raw.tool === null || TOOLS.includes(raw.tool as ToolId)) out.tool = raw.tool as ToolId | null
     if (typeof raw.tourSeen === 'boolean') out.tourSeen = raw.tourSeen
     if (THEMES.includes(raw.theme as ThemeMode)) out.theme = raw.theme as ThemeMode
+    if (typeof raw.title === 'string' && raw.title.trim()) out.title = raw.title.slice(0, 80)
   } else {
     const old = s.getItem(OLD_THEME_KEY)
     if (THEMES.includes(old as ThemeMode)) out.theme = old as ThemeMode
