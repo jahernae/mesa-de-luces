@@ -2,14 +2,13 @@ import { jsPDF } from 'jspdf'
 import { aimText, colorLabel, colorName } from '../model/describe'
 import { typeDef } from '../model/fixture-types'
 import type { Montaje } from '../model/types'
-import { CUE_FADE_S } from './usitt'
 
 const byChannel = (m: Montaje): Montaje['fixtures'] => [...m.fixtures].sort((a, b) => a.channel - b.channel)
 const q = (v: unknown): string => '"' + String(v).replace(/"/g, '""') + '"'
 
 /** Hoja de cues en CSV para hojas de cálculo en español: `;`, BOM y CRLF. Una fila por cue y canal. */
 export function cueSheetCsv(m: Montaje): string {
-  const rows: unknown[][] = [['cue', 'nombre_cue', 'canal', 'foco', 'nivel_pct', 'encendido', 'color', 'color_hex']]
+  const rows: unknown[][] = [['cue', 'nombre_cue', 'fundido_s', 'canal', 'foco', 'nivel_pct', 'encendido', 'color', 'color_hex']]
   const fixtures = byChannel(m)
   m.scenes.forEach((sc, i) => {
     for (const f of fixtures) {
@@ -18,6 +17,7 @@ export function cueSheetCsv(m: Montaje): string {
       rows.push([
         i + 1,
         sc.name,
+        String(sc.fade).replace('.', ','),
         f.channel,
         f.name,
         on ? Math.round(s!.intensity) : 0,
@@ -90,7 +90,7 @@ export function cueSheetPdf(m: Montaje, title = 'Hoja de cues'): Blob {
   }
 
   // Portada + patch y enfoque
-  header(title, `${fixtures.length} canales · ${m.scenes.length} cues · fundidos de ${CUE_FADE_S} s · enfoque según «${active.name}»`)
+  header(title, `${fixtures.length} canales · ${m.scenes.length} cues · enfoque según «${active.name}»`)
   P.setFont('helvetica', 'bold')
   P.setFontSize(11)
   P.setTextColor(20)
@@ -136,7 +136,10 @@ export function cueSheetPdf(m: Montaje, title = 'Hoja de cues'): Blob {
     const title2 = `Cue ${i + 1} · ${sc.name}`
     P.addPage()
     const lit = fixtures.filter((f) => sc.states[f.id]?.on).length
-    header(title2, `${lit} de ${fixtures.length} canales encendidos · los apagados (0 %) en gris`)
+    header(
+      title2,
+      `Fundido ${String(sc.fade).replace('.', ',')} s · ${lit} de ${fixtures.length} canales encendidos · los apagados (0 %) en gris`,
+    )
     table(
       cueCols,
       fixtures.map((f) => {

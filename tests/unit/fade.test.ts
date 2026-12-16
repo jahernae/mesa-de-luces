@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest'
+import { cueSheetCsv } from '../../src/export/cuesheet'
+import { montajeToUsitt } from '../../src/export/usitt'
 import { FADE_DEFAULT, addScene, parseFade, setSceneFade } from '../../src/model/actions'
 import { createSeedMontaje } from '../../src/model/seed'
 import { normalizeMontaje } from '../../src/model/validate'
@@ -38,5 +40,22 @@ describe('fundido por escena', () => {
     m.scenes[2].fade = 'x'
     const n = normalizeMontaje(m)
     expect(n.scenes.map((s) => s.fade).slice(0, 3)).toEqual([3, 300, 3])
+  })
+})
+
+describe('fundido en las exportaciones', () => {
+  const m = setSceneFade(1, 0)(setSceneFade(0, 2.5)(createSeedMontaje()))
+  it('USITT usa el fundido de cada cue', () => {
+    const lines = montajeToUsitt(m).split('\r\n')
+    const after = (cue: string) => lines.slice(lines.indexOf(cue), lines.indexOf(cue) + 5)
+    expect(after('Cue 1 1')).toContain('Up 2.5')
+    expect(after('Cue 1 1')).toContain('Down 2.5')
+    expect(after('Cue 2 1')).toContain('Up 0')
+    expect(after('Cue 3 1')).toContain('Up 3')
+  })
+  it('CSV con columna fundido_s y coma decimal', () => {
+    const rows = cueSheetCsv(m).split('\r\n')
+    expect(rows[0]).toContain('"nombre_cue";"fundido_s";"canal"')
+    expect(rows[1]).toMatch(/^"1";"[^"]*";"2,5";/)
   })
 })
