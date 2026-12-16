@@ -20,7 +20,7 @@ Manejo básico: el escenario ocupa la pantalla y un carril a la izquierda (abajo
 
 Cada foco tiene un **canal** (se numeran solos; se cambia en *Luz › Más ajustes › Canal en la mesa*). En *Exportar*:
 
-- **Archivo de cues para la mesa** (`.asc`, estándar USITT ASCII): cada escena es un cue con el nivel de cada canal. Se importa en las mesas que admiten el estándar (por ejemplo ETC Eos/Ion/Element; se puede probar con ETC Nomad, gratuito). Los fundidos son de 3 s.
+- **Archivo de cues para la mesa** (`.asc`, estándar USITT ASCII): cada escena es un cue con el nivel de cada canal. Se importa en las mesas que admiten el estándar (por ejemplo ETC Eos/Ion/Element; se puede probar con ETC Nomad, gratuito). Cada cue usa el **fundido** de su escena (*Escenas › Fundido*, 3 s por defecto; 0 = corte seco).
 - **Planta de focos para el visualizador** (`.mvr`, estándar My Virtual Rig): cada foco con su nombre, canal, dirección DMX (universo 1, dirección = canal), posición y orientación según la escena activa. En Eos: *File › Import › My Virtual Rig*, y con *Map Devices* se asigna una vez el modelo real a cada tipo. Junto con el archivo de cues permite ver la obra en el visualizador (Augment3d). Reimportarlo actualiza los mismos focos.
 - **Hoja de cues** (PDF para imprimir y CSV): patch y enfoque de cada foco (posición, a dónde apunta, apertura, color) y los niveles de cada cue, para programar a mano cualquier mesa.
 
@@ -44,6 +44,6 @@ npm run build          # app + PWA en dist/
 npm run build:single   # HTML único en dist-single/
 ```
 
-Estructura: `src/model` (datos y acciones puras), `src/storage` (guardado y migraciones), `src/catalog`, `src/render3d` (three.js), `src/ui` (DOM), `src/export` (JSON, CSV, PDF). El diseño y las decisiones están en `specs/001-migracion-vite-ts/` (migración) `specs/002-rediseno-interfaz/` (interfaz actual) `specs/003-exportar-mesa/` (exportación a mesa) y `specs/004-exportar-mvr/` (planta MVR). La versión original se conserva en `legacy/`.
+Estructura: `src/model` (datos y acciones puras), `src/storage` (guardado y migraciones), `src/catalog`, `src/render3d` (three.js), `src/ui` (DOM), `src/export` (JSON, CSV, PDF). El diseño y las decisiones están en `specs/001-migracion-vite-ts/` (migración) `specs/002-rediseno-interfaz/` (interfaz actual) `specs/003-exportar-mesa/` (exportación a mesa) `specs/004-exportar-mvr/` (planta MVR) y `specs/005-fundido-escena/` (fundidos). La versión original se conserva en `legacy/`.
 
 Cada push a `main` pasa tipos, tests y build, y se publica en GitHub Pages (Settings › Pages › origen *GitHub Actions*).

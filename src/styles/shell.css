@@ -678,6 +678,10 @@
 .sc-name input {
   width: 200px;
 }
+.sc-fade input {
+  width: 4.5em;
+  text-align: right;
+}
 .strip2 {
   display: flex;
   gap: 12px;

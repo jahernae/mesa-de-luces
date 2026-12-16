@@ -1,8 +1,9 @@
-import { addScene, deleteActiveScene, renameScene, setActiveScene } from '../../../model/actions'
+import { FADE_MAX, addScene, deleteActiveScene, parseFade, renameScene, setActiveScene, setSceneFade } from '../../../model/actions'
 import type { Store } from '../../../model/store'
 import type { Montaje } from '../../../model/types'
 import { esc, q } from '../../dom'
 import { icon2 } from '../../icons'
+import { toast } from '../../toast'
 import { litCount, thumbnailSvg } from '../../thumbnails'
 
 /** Hoja Escenas: tira de miniaturas, nueva/duplicar, renombrar y eliminar con confirmación. */
@@ -12,6 +13,7 @@ export function mountScenesSheet(root: HTMLElement, store: Store, isVisible: () 
       <button type="button" class="btn2 pri" data-a="new">${icon2.plus}Nueva escena</button>
       <button type="button" class="btn2" data-a="dup">Duplicar esta</button>
       <label class="sc-name"><span class="lab">Nombre</span><input type="text" data-k="name" aria-label="Nombre de la escena" maxlength="60"></label>
+      <label class="sc-name sc-fade" title="Tiempo que tarda en entrar la escena en la mesa"><span class="lab">Fundido</span><input type="text" inputmode="decimal" data-k="fade" aria-label="Fundido de la escena en segundos" maxlength="5"><span class="mu">s</span></label>
       <span class="bar-sp"></span>
       <span class="sc-del"></span>
     </div>
@@ -19,6 +21,8 @@ export function mountScenesSheet(root: HTMLElement, store: Store, isVisible: () 
   const strip = q(root, '.strip2')
   const name = q<HTMLInputElement>(root, '[data-k="name"]')
   const del = q(root, '.sc-del')
+  const fade = q<HTMLInputElement>(root, '[data-k="fade"]')
+  const fadeText = (s: number): string => String(s).replace('.', ',')
   let confirming = false
   /** Caché de miniaturas: se regeneran solo las escenas cuyo contenido cambió. */
   const cache = new Map<number, { key: unknown[]; svg: string }>()
@@ -54,6 +58,7 @@ export function mountScenesSheet(root: HTMLElement, store: Store, isVisible: () 
       .join('')
     const active = m.scenes[m.activeScene]
     if (active && document.activeElement !== name) name.value = active.name
+    if (active && document.activeElement !== fade) fade.value = fadeText(active.fade)
     renderDelete()
     strip.querySelector('.th2.on')?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
   }
@@ -103,6 +108,21 @@ export function mountScenesSheet(root: HTMLElement, store: Store, isVisible: () 
   name.addEventListener('input', () => {
     const i = store.getState().activeScene
     store.dispatch(renameScene(i, name.value), { group: `scene-name:${i}` })
+  })
+
+  fade.addEventListener('change', () => {
+    const m = store.getState()
+    const v = parseFade(fade.value)
+    if (v === null) {
+      toast(`El fundido va de 0 a ${FADE_MAX} segundos (por ejemplo 2,5).`)
+      fade.value = fadeText(m.scenes[m.activeScene]!.fade)
+      return
+    }
+    store.dispatch(setSceneFade(m.activeScene, v))
+    fade.value = fadeText(v)
+  })
+  fade.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') fade.blur()
   })
 
   render()
