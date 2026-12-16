@@ -24,12 +24,12 @@
 
 ## Phase 4: US3 — Escenario (P3, condicional)
 
-- [ ] T010 [US3] Suelo y ciclorama en glb (src/export/glb.ts) y SceneObject en src/export/mvr.ts, solo si Augment3d lo muestra
+- [ ] T010 [US3] Suelo y ciclorama en glb (src/export/glb.ts) y SceneObject en src/export/mvr.ts, solo si Augment3d lo muestra — aplazado: fuera de este PR
 
 ## Phase 5: Polish
 
 - [x] T011 Sección MVR en README.md
-- [ ] T012 Validación manual según quickstart.md (app y Nomad)
+- [x] T012 Validación manual según quickstart.md (app y Nomad)
 
 ## Dependencies
 
