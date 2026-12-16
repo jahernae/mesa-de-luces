@@ -1,5 +1,6 @@
 import { CHANNEL_MAX, defaultState, STAGE_LIMITS } from './actions'
 import { ACTOR_COLORS, MAX_FIXTURES, typeDef } from './fixture-types'
+import { FADE_DEFAULT, clampFade } from './actions'
 import { SCHEMA_VERSION, type Actor, type Fixture, type FixtureState, type Montaje, type Scene, type Vec2, type Vec3 } from './types'
 
 /** Error de datos con mensaje en español, apto para mostrar al usuario. */
@@ -90,6 +91,11 @@ function actor(raw: unknown, where: string, i: number): Actor {
   }
 }
 
+/** Fundido guardado: si falta o no es válido vale 3 s; se recorta al rango. */
+function normalizeFade(v: unknown): number {
+  return isNum(v) ? clampFade(v) : FADE_DEFAULT
+}
+
 function scene(raw: unknown, i: number, fixtures: Fixture[]): Scene {
   const where = `escena ${i + 1}`
   const o = obj(raw, where)
@@ -104,7 +110,7 @@ function scene(raw: unknown, i: number, fixtures: Fixture[]): Scene {
   if (new Set(actors.map((a) => a.id)).size !== actors.length) {
     throw new MontajeError(`Datos no válidos: ${where} tiene personajes con el mismo id.`)
   }
-  return { name: name(o.name, `Escena ${i + 1}`), states, actors }
+  return { name: name(o.name, `Escena ${i + 1}`), fade: normalizeFade(o.fade), states, actors }
 }
 
 /**

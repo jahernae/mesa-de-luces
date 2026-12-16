@@ -1,4 +1,4 @@
-import { defaultState, makeDefaultActors, makeFixture } from './actions'
+import { FADE_DEFAULT, defaultState, makeDefaultActors, makeFixture } from './actions'
 import { SCHEMA_VERSION, type Fixture, type Montaje, type Scene } from './types'
 
 type Rules = Record<string, { color: string; intensity: number }>
@@ -14,7 +14,7 @@ function makeScene(name: string, fixtures: Fixture[], rules: Rules, counters: Mo
     }
     states[f.id] = s
   }
-  return { name, states, actors: makeDefaultActors(counters) }
+  return { name, fade: FADE_DEFAULT, states, actors: makeDefaultActors(counters) }
 }
 
 const SEED_TYPES = [
