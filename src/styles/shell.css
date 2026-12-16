@@ -678,6 +678,10 @@
 .sc-name input {
   width: 200px;
 }
+.sc-fade input {
+  width: 4.5em;
+  text-align: right;
+}
 .strip2 {
   display: flex;
   gap: 12px;
@@ -882,6 +886,34 @@
 .cap .btn2 {
   border-radius: var(--rp);
 }
+.cap .pri-ib {
+  background: var(--ac);
+  color: var(--ac-ink);
+  border-radius: 50%;
+}
+.shell .cap .pri-ib:hover:not(:disabled) {
+  background: var(--ac);
+  color: var(--ac-ink);
+  filter: brightness(1.08);
+}
+.cap-hold select {
+  height: 38px;
+  padding: 0 6px;
+  border-radius: var(--rc);
+  border: 1px solid var(--ln);
+  background: var(--s2);
+  color: var(--tx);
+  font: inherit;
+  font-size: 13px;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 .cap-t {
   display: flex;
   flex-direction: column;
@@ -895,6 +927,10 @@
 }
 .cap-t .mu {
   font-size: 12px;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 @media (max-width: 700px) {
   .shell[data-tool='presentar'] .sheet {
@@ -902,7 +938,7 @@
     right: 10px;
     transform: none;
   }
-  .cap [data-a='fs'] {
+  #app.shell .cap [data-a='fs'] {
     display: none;
   }
   .cap-t {

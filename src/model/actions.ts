@@ -216,11 +216,38 @@ export const addScene =
         s.on = false
       })
       scene.name = 'Escena nueva'
+      scene.fade = FADE_DEFAULT
     } else {
       scene.name = src.name + ' (copia)'
     }
     next.scenes.splice(next.activeScene + 1, 0, scene)
     next.activeScene += 1
+    return next
+  }
+
+export const FADE_DEFAULT = 3
+export const FADE_MAX = 300
+
+/** Recorta al rango 0–300 s y redondea a décimas. */
+export const clampFade = (s: number): number => Math.round(Math.min(FADE_MAX, Math.max(0, s)) * 10) / 10
+
+/** Lee un fundido escrito por el usuario («2,5», «10»). Devuelve null si no es válido. */
+export function parseFade(text: string): number | null {
+  const t = text.trim().replace(',', '.')
+  if (!/^\d+(\.\d+)?$/.test(t)) return null
+  const v = Number(t)
+  return v <= FADE_MAX ? clampFade(v) : null
+}
+
+export const setSceneFade =
+  (index: number, seconds: number): Action =>
+  (m) => {
+    const sc = m.scenes[index]
+    if (!sc || !Number.isFinite(seconds) || seconds < 0 || seconds > FADE_MAX) return m
+    const v = clampFade(seconds)
+    if (v === sc.fade) return m
+    const next = structuredClone(m)
+    next.scenes[index]!.fade = v
     return next
   }
 

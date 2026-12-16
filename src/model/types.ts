@@ -52,6 +52,8 @@ export interface Actor {
 
 export interface Scene {
   name: string
+  /** Tiempo de fundido del cue en segundos (0–300, décimas). */
+  fade: number
   states: Record<string, FixtureState>
   actors: Actor[]
 }

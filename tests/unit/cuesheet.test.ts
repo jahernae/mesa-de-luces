@@ -11,7 +11,7 @@ describe('hoja de cues', () => {
     m = setChannel(f.id, 99)(m)
     m = setFixtureState([f.id], { on: true, intensity: 42, color: '#ffb066' })(m)
     const csv = cueSheetCsv(m)
-    expect(csv.startsWith('\ufeff"cue";"nombre_cue";"canal"')).toBe(true)
+    expect(csv.startsWith('\ufeff"cue";"nombre_cue";"fundido_s";"canal"')).toBe(true)
     const rows = csv.trim().split('\r\n')
     expect(rows).toHaveLength(1 + m.scenes.length * m.fixtures.length)
     const cue = m.activeScene + 1
