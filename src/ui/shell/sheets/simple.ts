@@ -9,6 +9,7 @@ import { icon2 } from '../../icons'
 export function mountExportSheet(root: HTMLElement, commands: () => Command[]): () => void {
   const ids = [
     'exportar.mesa',
+    'exportar.mvr',
     'exportar.hoja-pdf',
     'exportar.hoja-csv',
     'exportar.pdf',
