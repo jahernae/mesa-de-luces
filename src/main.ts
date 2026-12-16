@@ -132,6 +132,9 @@ if (app) {
     viewport.setStage(store.getState().stage)
     const fixtures = new FixtureLayer(viewport, store, () => ({ ids: ui.selected, primary: ui.primary }))
     fixtureLayer = fixtures
+    // En Presentar, los cambios de escena duran el fundido de cada escena, como en la mesa.
+    fixtures.fadeScenes = t.get() === 'presentar'
+    t.onChange((tool) => (fixtures.fadeScenes = tool === 'presentar'))
     const actors = new ActorLayer(viewport, store, () => ui.actor)
     ui.subscribe(() => actors.refresh())
     const interaction = new Interaction({

@@ -53,6 +53,13 @@ export class FixtureLayer {
   /** Luz de sala objetivo (0–1). La real se acerca a ella con suavidad. */
   houseTarget = 0.55
   private house = 0.55
+  /**
+   * Fundidos de escena (Presentar): al cambiar de escena, la transición es lineal y dura el
+   * fundido de la escena de destino. Si no, se usa el suavizado rápido de siempre.
+   */
+  fadeScenes = false
+  private fade: { from: Map<string, Anim>; dur: number; t: number } | null = null
+  private lastActive = -1
 
   private model: Montaje
   private key = ''
@@ -70,9 +77,14 @@ export class FixtureLayer {
     this.marker = new SelectionMarker(vp)
     vp.fixturesGroup.add(this.group)
     this.rebuild()
+    this.lastActive = this.model.activeScene
     store.subscribe((m) => {
       this.model = m
       if (fixturesKey(m) !== this.key) this.rebuild()
+      if (m.activeScene !== this.lastActive) {
+        this.lastActive = m.activeScene
+        this.startFade()
+      }
     })
     vp.onFrame((dt) => this.update(1 - Math.exp(-dt * 5), dt))
   }
@@ -82,8 +94,25 @@ export class FixtureLayer {
     return [...this.objs.values()].map((o) => o.box)
   }
 
+  /** Empieza el fundido hacia la escena activa desde lo que se ve ahora. */
+  private startFade(): void {
+    if (!this.fadeScenes) {
+      this.fade = null
+      return
+    }
+    const from = new Map<string, Anim>()
+    for (const [id, o] of this.objs) if (o.cur) from.set(id, { ...o.cur, col: o.cur.col.clone() })
+    this.fade = { from, dur: getActive(this.model).fade, t: 0 }
+  }
+
+  /** True mientras dura un fundido de escena. */
+  get fading(): boolean {
+    return this.fade !== null
+  }
+
   /** Salta las animaciones al estado final (exportar imágenes). */
   snap(): void {
+    this.fade = null
     this.objs.forEach((o) => (o.cur = null))
     this.house = this.houseTarget
     this.update(1, 0)
@@ -131,7 +160,12 @@ export class FixtureLayer {
     }
   }
 
-  private update(k: number, _dt: number): void {
+  private update(k: number, dt: number): void {
+    let fp = -1
+    if (this.fade) {
+      this.fade.t += dt
+      fp = this.fade.dur > 0 ? Math.min(1, this.fade.t / this.fade.dur) : 1
+    }
     this.house += (this.houseTarget - this.house) * k
     this.vp.setHouseLight(this.house)
     const scene = getActive(this.model)
@@ -145,11 +179,21 @@ export class FixtureLayer {
       const tc = new THREE.Color(s.color)
       let c = o.cur
       if (!c) c = o.cur = { i: 0, a: s.beam, tx: s.target.x, tz: s.target.z, col: tc.clone() }
-      c.i += ((s.on ? s.intensity : 0) - c.i) * k
-      c.a += (s.beam - c.a) * k
-      c.tx += (s.target.x - c.tx) * k
-      c.tz += (s.target.z - c.tz) * k
-      c.col.lerp(tc, k)
+      const from = fp >= 0 ? this.fade!.from.get(id) : undefined
+      if (from) {
+        // Fundido lineal desde lo que se veía al cambiar de escena.
+        c.i = from.i + ((s.on ? s.intensity : 0) - from.i) * fp
+        c.a = from.a + (s.beam - from.a) * fp
+        c.tx = from.tx + (s.target.x - from.tx) * fp
+        c.tz = from.tz + (s.target.z - from.tz) * fp
+        c.col.copy(from.col).lerp(tc, fp)
+      } else {
+        c.i += ((s.on ? s.intensity : 0) - c.i) * k
+        c.a += (s.beam - c.a) * k
+        c.tx += (s.target.x - c.tx) * k
+        c.tz += (s.target.z - c.tz) * k
+        c.col.lerp(tc, k)
+      }
 
       const L = o.light
       L.intensity = (c.i / 100) * LIGHT_GAIN
@@ -176,6 +220,7 @@ export class FixtureLayer {
       ;(o.box.material as THREE.MeshBasicMaterial).color.setHex(picked ? AMBER : BODY)
       o.box.scale.setScalar(picked ? 1.6 : 1)
     }
+    if (fp >= 1) this.fade = null
 
     const p = showSel && sel.primary ? this.objs.get(sel.primary) : undefined
     const pf = sel.primary ? this.byId.get(sel.primary) : undefined
