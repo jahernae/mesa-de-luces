@@ -4,6 +4,7 @@ import { jsonToMontaje, montajeToJson } from '../export/json'
 import { montajeToPdf } from '../export/pdf'
 import { cueSheetCsv, cueSheetPdf } from '../export/cuesheet'
 import { montajeToUsitt } from '../export/usitt'
+import { montajeToMvr } from '../export/mvr'
 import { addActor, addScene, allOff, deleteActiveScene, removeActor, replaceMontaje, setActiveScene } from '../model/actions'
 import type { Store } from '../model/store'
 import { MontajeError } from '../model/validate'
@@ -150,6 +151,23 @@ export function buildCommands(d: CommandDeps): Command[] {
         try {
           downloadFile('cues-mesa.asc', montajeToUsitt(store.getState()), 'text/plain;charset=us-ascii')
           toast('Archivo de cues descargado: impórtalo en la mesa del teatro')
+        } catch (e) {
+          toast(e instanceof Error ? e.message : 'No se pudo generar el archivo')
+        }
+      },
+    },
+    {
+      id: 'exportar.mvr',
+      label: 'Planta de focos para el visualizador (MVR)',
+      group: 'Exportar',
+      keywords: ['mvr', 'planta', 'posiciones', 'visualizador', 'augment3d', '3d', 'patch'],
+      run: () => {
+        try {
+          const m = store.getState()
+          const data = montajeToMvr(m)
+          downloadFile('planta-de-focos.mvr', data.buffer as ArrayBuffer, 'application/zip')
+          const sc = m.scenes[m.activeScene]?.name ?? ''
+          toast(`Planta de focos descargada, enfocada como en «${sc}»`)
         } catch (e) {
           toast(e instanceof Error ? e.message : 'No se pudo generar el archivo')
         }
