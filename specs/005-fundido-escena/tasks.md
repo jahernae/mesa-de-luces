@@ -8,3 +8,9 @@
 - [x] T006 [US2] Tests de exportación en tests/unit/fade.test.ts y ajustes en tests/unit/cuesheet.test.ts
 - [x] T007 [US1] Campo «Fundido (s)» en src/ui/shell/sheets/scenes.ts
 - [ ] T008 README y validación según quickstart.md
+
+## US3 — Reproducir en Presentar (P2)
+
+- [ ] T009 [US3] Transición lineal con el fundido de destino (fadeScenes) en src/render3d/fixtures.ts y activarla solo en Presentar en src/main.ts
+- [ ] T010 [US3] Reproductor (espera + fundido, parada en la última, pausa si se cambia a mano) en src/ui/player.ts con tests en tests/unit/player.test.ts
+- [ ] T011 [US3] Botón Reproducir/Pausa, selector de espera y barra espaciadora en Presentar en src/ui/shell/sheets/simple.ts

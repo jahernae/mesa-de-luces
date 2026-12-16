@@ -31,6 +31,10 @@ src/export/usitt.ts       # Up/Down por escena
 src/export/cuesheet.ts    # fundido en el PDF y columna fundido_s en el CSV
 src/ui/shell/sheets/scenes.ts  # campo «Fundido (s)»
 tests/unit/fade.test.ts   # NUEVO
+src/render3d/fixtures.ts  # fadeScenes: transición lineal con la duración del fundido de destino
+src/ui/player.ts          # NUEVO: reproducción (espera, fundido, avance, parada) con temporizador inyectable
+src/ui/shell/sheets/simple.ts  # Presentar: reproducir/pausa, espera, barra espaciadora
+tests/unit/player.test.ts # NUEVO
 ```
 
 ## Commits

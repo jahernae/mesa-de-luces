@@ -38,6 +38,25 @@ El archivo de cues (USITT ASCII) y la hoja de cues (PDF y CSV) usan el fundido d
 2. **Given** una escena con 0 s, **When** se exporta, **Then** el cue es un corte seco (tiempo 0).
 3. **Given** la hoja de cues, **When** se genera, **Then** cada cue muestra su fundido en el PDF y en una columna del CSV.
 
+---
+
+### User Story 3 - Reproducir la obra en Presentar (Priority: P2)
+
+En Presentar hay un botón de reproducir. Al pulsarlo, la escena actual se mantiene unos segundos y después pasa sola a la siguiente con su fundido, así hasta la última. En Presentar, el paso entre escenas (también el manual) dura el fundido de la escena a la que se entra, como en la mesa.
+
+**Why this priority**: permite enseñar la obra al director o al equipo sin ir escena por escena, y ver cómo quedan los fundidos antes de llegar al teatro.
+
+**Independent Test**: en Presentar, con fundidos de 0, 3 y 10 s, pulsar reproducir: cada escena entra en su tiempo, se mantiene el tiempo elegido y la reproducción se detiene en la última.
+
+**Acceptance Scenarios**:
+
+1. **Given** Presentar en la escena 1, **When** se pulsa reproducir, **Then** tras el tiempo de espera entra la escena 2 con su fundido, y así sucesivamente.
+2. **Given** la reproducción en marcha, **When** llega a la última escena, **Then** se detiene y el botón vuelve a «Reproducir».
+3. **Given** la última escena, **When** se pulsa reproducir, **Then** empieza de nuevo desde la escena 1.
+4. **Given** la reproducción en marcha, **When** se pulsa pausa, la barra espaciadora, ← o →, o se sale de Presentar, **Then** se detiene.
+5. **Given** Presentar, **When** se pasa de escena a mano, **Then** la transición dura el fundido de la escena de destino (0 s = corte).
+6. **Given** cualquier otra herramienta, **When** se cambia de escena, **Then** la transición sigue siendo rápida, como ahora, para no esperar al editar.
+
 ### Edge Cases
 
 - Montajes guardados antes de este cambio: todas sus escenas cargan con 3 s, el valor que se exportaba hasta ahora.
@@ -52,6 +71,8 @@ El archivo de cues (USITT ASCII) y la hoja de cues (PDF y CSV) usan el fundido d
 - **FR-003**: Las escenas nuevas MUST empezar con 3 s y las duplicadas MUST copiar el fundido.
 - **FR-004**: El archivo de cues MUST usar el fundido de cada escena como tiempo de subida y de bajada.
 - **FR-005**: La hoja de cues MUST mostrar el fundido de cada cue (PDF) e incluirlo como columna (CSV).
+- **FR-007**: Presentar MUST ofrecer reproducir y pausar (botón y barra espaciadora), con un tiempo de espera por escena elegible (3, 5, 10, 20 o 30 s; por defecto 5 s), que cuenta desde que termina el fundido.
+- **FR-008**: En Presentar, las transiciones entre escenas MUST durar el fundido de la escena de destino, de forma lineal. Fuera de Presentar no cambian.
 - **FR-006**: Los montajes y copias de seguridad sin fundido MUST cargar con 3 s en cada escena.
 
 ### Key Entities
@@ -67,4 +88,5 @@ El archivo de cues (USITT ASCII) y la hoja de cues (PDF y CSV) usan el fundido d
 ## Assumptions
 
 - Un único tiempo por cue: la subida y la bajada son iguales. Tiempos separados, esperas (delay) y follows quedan fuera.
-- El fundido no cambia cómo se ve el paso entre escenas dentro de la app. Solo se exporta.
+- El fundido solo se ve en Presentar. Al editar, las transiciones siguen siendo rápidas.
+- La reproducción se detiene en la última escena, sin repetir en bucle. El tiempo de espera no se guarda en el montaje.
