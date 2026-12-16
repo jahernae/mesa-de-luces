@@ -23,6 +23,7 @@ export const icon2 = {
   light: line('<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>'),
   scenes: line('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8 5v14"/>'),
   play: line('<path d="M7 4l13 8-13 8z"/>'),
+  pause: line('<path d="M8 5v14M16 5v14"/>'),
   export: line('<path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 21h14"/>'),
   close: line('<path d="M6 6l12 12M18 6L6 18"/>'),
   plus: line('<path d="M12 5v14M5 12h14"/>'),

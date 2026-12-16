@@ -13,7 +13,7 @@ Manejo básico: el escenario ocupa la pantalla y un carril a la izquierda (abajo
 - **Montar**: «+ Foco» abre la galería del catálogo y «+ Personaje» añade uno. Al pulsar un personaje, la hoja muestra una fila con su nombre, su color y «Quitar»; arrástralo para moverlo.
 - **Luz**: al pulsar un foco se abre la hoja Luz en una fila: encendido, intensidad, color y «Quitar»; «Más ajustes» muestra la apertura del haz con un dibujo y un plano visto desde arriba para elegir a dónde apunta. Arrastrando el círculo ámbar del suelo cambias a dónde apunta.
 - **Escenas**: tira de miniaturas para crear, duplicar, renombrar y eliminar escenas.
-- **Presentar**: pasar escenas a pantalla completa.
+- **Presentar**: pasar escenas a pantalla completa, a mano (← →) o con **Reproducir** (barra espaciadora): cada escena entra con su fundido, se mantiene el tiempo elegido (3–30 s) y pasa a la siguiente hasta la última.
 - **Exportar**: archivo de cues para la mesa, hoja de cues (PDF y CSV), PDF con imagen de cada escena, CSV con todos los datos y copia de seguridad.
 
 ### Pasar las escenas a la mesa de luces

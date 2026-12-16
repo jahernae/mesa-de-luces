@@ -93,7 +93,13 @@ if (app) {
     }
     prevTool = tool
   })
-  mountPresentSheet(shell.sheets.presentar, store, () => void exitPresent())
+  const player = mountPresentSheet(
+    shell.sheets.presentar,
+    store,
+    () => void exitPresent(),
+    () => t.get() === 'presentar',
+  )
+  t.onChange((tool) => tool !== 'presentar' && player.pause())
   const renderExport = mountExportSheet(shell.sheets.exportar, () => commands)
   t.onChange((tool) => tool === 'exportar' && renderExport())
   const pops = mountTopbar(shell.bar, {
