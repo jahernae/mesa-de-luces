@@ -15,6 +15,7 @@ export function mountPopover(
   items: () => Array<Command | '-'>,
   align: 'left' | 'right' | 'rail' = 'right',
   onOpenChange?: (open: boolean) => void,
+  footer?: string,
 ): Popover {
   const menu = document.createElement('div')
   menu.className = `pop glass pop-${align}`
@@ -27,14 +28,15 @@ export function mountPopover(
 
   const open = (): void => {
     list = items()
-    menu.innerHTML = list
-      .map((c, i) =>
-        c === '-'
-          ? '<hr>'
-          : `<button type="button" role="menuitem${c.checked ? 'checkbox' : ''}" data-i="${i}"${c.checked ? ` aria-checked="${c.checked()}"` : ''}${c.enabled?.() === false ? ' disabled' : ''}>` +
-            `<span>${c.checked?.() ? '✓ ' : ''}${esc(c.label)}</span>${c.shortcut?.[0] ? `<kbd>${esc(shortcutLabel(c.shortcut[0]))}</kbd>` : ''}</button>`,
-      )
-      .join('')
+    menu.innerHTML =
+      list
+        .map((c, i) =>
+          c === '-'
+            ? '<hr>'
+            : `<button type="button" role="menuitem${c.checked ? 'checkbox' : ''}" data-i="${i}"${c.checked ? ` aria-checked="${c.checked()}"` : ''}${c.enabled?.() === false ? ' disabled' : ''}>` +
+              `<span>${c.checked?.() ? '✓ ' : ''}${esc(c.label)}</span>${c.shortcut?.[0] ? `<kbd>${esc(shortcutLabel(c.shortcut[0]))}</kbd>` : ''}</button>`,
+        )
+        .join('') + (footer ? `<p class="pop-foot">${esc(footer)}</p>` : '')
     menu.hidden = false
     button.setAttribute('aria-expanded', 'true')
     onOpenChange?.(true)

@@ -130,7 +130,7 @@ export function mvrXml(m: Montaje): string {
           </Fixture>`
   })
   return `<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
-<GeneralSceneDescription verMajor="1" verMinor="5" provider="Mesa de luces" providerVersion="1">
+<GeneralSceneDescription verMajor="1" verMinor="5" provider="Mesa de luces" providerVersion="${__APP_VERSION__}">
   <UserData/>
   <Scene>
     <Layers>

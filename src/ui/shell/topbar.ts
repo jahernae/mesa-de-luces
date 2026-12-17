@@ -52,7 +52,15 @@ export function mountTopbar(bar: HTMLElement, d: TopbarDeps): Popover[] {
   d.store.subscribe(sync)
   sync()
 
-  return [mountPopover(d.moreButton, () => commandMenu(d.commands(), (c) => c.menu === true), 'rail', d.onMoreToggle)]
+  return [
+    mountPopover(
+      d.moreButton,
+      () => commandMenu(d.commands(), (c) => c.menu === true),
+      'rail',
+      d.onMoreToggle,
+      `Mesa de luces ${__APP_VERSION__}`,
+    ),
+  ]
 }
 
 /** Lista de comandos para un menú, con separadores entre grupos. */
