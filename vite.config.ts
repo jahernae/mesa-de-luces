@@ -3,11 +3,13 @@ import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 import { viteSingleFile } from 'vite-plugin-singlefile'
+import pkg from './package.json' with { type: 'json' }
 
 // `vite build --mode single` produce un único HTML autocontenido, sin service worker.
 export default defineConfig(({ mode }) => {
   const single = mode === 'single'
   return {
+    define: { __APP_VERSION__: JSON.stringify(pkg.version) },
     base: single ? './' : (process.env.VITE_BASE ?? './'),
     build: single ? { assetsInlineLimit: 100_000_000, outDir: 'dist-single' } : {},
     resolve: single ? { alias: { 'virtual:pwa-register': fileURLToPath(new URL('./src/pwa-stub.ts', import.meta.url)) } } : {},
